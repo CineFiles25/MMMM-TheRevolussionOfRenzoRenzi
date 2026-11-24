@@ -248,7 +248,7 @@
       if (room.transition) {
         const p = document.createElement("p");
         p.className = "room-transition";
-        p.textContent = room.transition;
+        p.innerHTML = Exhibition.formatInline(room.transition);
         host.appendChild(p);
       }
     });
@@ -277,7 +277,7 @@
     if (intro) {
       const p = document.createElement("p");
       p.className = "room-intro";
-      p.textContent = intro;
+      p.innerHTML = Exhibition.formatInline(intro);
       section.appendChild(p);
     }
     if (list) {

@@ -298,8 +298,7 @@ const Exhibition = (function () {
     return String(content)
       .split(/\n{2,}/)
       .map((para) => {
-        const html = escapeHtml(para.trim())
-          .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+        const html = emphasis(escapeHtml(para.trim()))
           .replace(/\n/g, "<br>");
         return `<p>${html}</p>`;
       })
@@ -308,12 +307,22 @@ const Exhibition = (function () {
 
   /** Inline version of formatText for titles: *word* = <em>, no <p> wrapper. */
   function formatInline(str) {
-    return escapeHtml(str).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    return emphasis(escapeHtml(str));
   }
 
-  /** Title without the *italics* markers, for attributes and document.title. */
+  /**
+   * *word* = <em>word</em>. A language code right after the closing asterisk marks the
+   * language of the phrase for screen readers: *La strada*{it} = <em lang="it">La strada</em>
+   * (it = Italian, fr = French, egl = Emilian/Bolognese dialect).
+   */
+  function emphasis(html) {
+    return html.replace(/\*([^*]+)\*(?:\{([a-z]{2,3})\})?/g, (all, words, lang) =>
+      lang ? `<em lang="${lang}">${words}</em>` : `<em>${words}</em>`);
+  }
+
+  /** Title without the *italics* markers (and their {lang} codes), for attributes and document.title. */
   function plainTitle(str) {
-    return String(str || "").replace(/\*/g, "");
+    return String(str || "").replace(/\*([^*]+)\*(?:\{[a-z]{2,3}\})?/g, "$1").replace(/\*/g, "");
   }
 
   /**

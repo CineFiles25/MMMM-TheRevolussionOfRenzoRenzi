@@ -35,7 +35,10 @@
 
   fillItem();
   fillMedia();
+  fillRoomTexts();
   wireNavButtons();
+  wireNarrativeSelect();
+  wireStrip();
   Exhibition.wireTextSelector($("text-selector"), (voiceId) => {
     showText(voiceId);
     const radio = document.querySelector(`input[name="text-voice"][value="${voiceId}"]`);
@@ -134,6 +137,92 @@
       box.appendChild(note);
     }
     box.classList.toggle("multi", box.children.length > 1);   // several media: the box scrolls
+  }
+
+  /**
+   * Room texts of the chosen narrative. In the order of the narrative, the FIRST item of a room
+   * shows the room's intro in #item-room-intro; the LAST item of a room (when another item follows)
+   * shows the room's transition text in #item-next-room. Both come from rooms[] in items.json.
+   */
+  function fillRoomTexts() {
+    const intro = $("item-room-intro");
+    const nextRoom = $("item-next-room");
+    if (intro) { intro.hidden = true; intro.replaceChildren(); }
+    if (nextRoom) { nextRoom.hidden = true; nextRoom.replaceChildren(); }
+
+    const narrative = Exhibition.getNarrative(narrativeId);
+    const rooms = Exhibition.getRooms();
+    const roomOf = (it) => (it && it.mapPosition ? rooms.find((r) => r.id === it.mapPosition.area) : null);
+    const stops = narrative ? narrative.order.map((id) => Exhibition.getItem(id)).filter(Boolean) : [];
+    const here = stops.findIndex((s) => s.id === item.id);
+    const room = roomOf(item);
+    if (here < 0 || !room) return;
+
+    const sameRoom = (s) => roomOf(s) === room;
+    const first = stops.findIndex(sameRoom);
+    const last = stops.length - 1 - [...stops].reverse().findIndex(sameRoom);
+
+    if (intro && here === first && room.intro) {
+      const name = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = room.title;
+      name.appendChild(strong);
+      intro.append(name);
+      intro.insertAdjacentHTML("beforeend", Exhibition.formatText(room.intro));
+      intro.hidden = false;
+    }
+    if (nextRoom && here === last && here < stops.length - 1 && room.transition) {
+      nextRoom.innerHTML = Exhibition.formatInline(room.transition);
+      nextRoom.hidden = false;
+    }
+  }
+
+  /** <select id="narrative-select"> (if the page has one): one option per narrative; choosing one opens its first item. */
+  function wireNarrativeSelect() {
+    const select = $("narrative-select");
+    if (!select) return;
+    Exhibition.getNarratives().forEach((n) => {
+      const option = document.createElement("option");
+      option.value = n.id;
+      option.textContent = Exhibition.plainTitle(n.title);
+      select.appendChild(option);
+    });
+    select.value = narrativeId;
+    select.addEventListener("change", () => {
+      const chosen = Exhibition.getNarrative(select.value);
+      if (chosen && chosen.order.length) window.location.href = Exhibition.buildItemUrl(chosen.id, chosen.order[0]);
+    });
+  }
+
+  /**
+   * Film strip: #strip-toggle shows / hides #item-strip (closed at the start). Inside it only the strip of
+   * the narrative in the URL (#strip-<narrative id>) is shown, and its slides that open the current item get
+   * aria-current="true". The strips themselves are written in the HTML.
+   */
+  function wireStrip() {
+    const toggle = $("strip-toggle");
+    const panel = $("item-strip");
+    if (!toggle || !panel) return;
+    const strip = $(`strip-${narrativeId}`);
+    panel.querySelectorAll("nav.indexslider").forEach((nav) => { nav.hidden = nav !== strip; });
+    if (strip) {
+      strip.querySelectorAll("a.index-slide").forEach((link) => {
+        const query = (link.getAttribute("href") || "").split("?")[1] || "";
+        if (new URLSearchParams(query).get("item") === item.id) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    const showLabel = toggle.textContent.trim();
+    const hideLabel = toggle.dataset.hideLabel || "HIDE ITEMS";
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? hideLabel : showLabel;
+    }
+    toggle.disabled = !strip;
+    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    setOpen(false);
   }
 
   function makePdfViewer(path) {

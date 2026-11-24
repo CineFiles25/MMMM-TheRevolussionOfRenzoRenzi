@@ -13,7 +13,7 @@
     {
       "id": "book_il_primo_fellini",
       "order": 1,
-      "title": "*La Strada* (screenplay)",
+      "title": "*La Strada*{it} (screenplay)",
       "creator": "Federico Fellini",
       "metadata": {
         "subject": "Screenplays; Italian cinema; Neorealism; Federico Fellini; Lo sceicco bianco; I vitelloni; La strada; Il bidone",
@@ -63,7 +63,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "Films begin on a page before going to the screen. Published in 1969, *Il primo Fellini* brings together the screenplays of four films by Federico Fellini, including *La strada*. Renzo Renzi wrote the introduction, while Liliana Betti and Eschilo Tarquini edited the volume.\n\nThe book invites us to explore cinema through writing: a scene can be read, imagined and then compared with the film. In this exhibition, a selected sequence from *La strada* offers one way into that conversation between page and screen.",
+          "content": "Films begin on a page before going to the screen. Published in 1969, *Il primo Fellini*{it} brings together the screenplays of four films by Federico Fellini, including *La strada*{it}. Renzo Renzi wrote the introduction, while Liliana Betti and Eschilo Tarquini edited the volume.\n\nThe book invites us to explore cinema through writing: a scene can be read, imagined and then compared with the film. In this exhibition, a selected sequence from *La strada*{it} offers one way into that conversation between page and screen.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -72,7 +72,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "Published by Cappelli in Bologna in 1969, *Il primo Fellini* gathers the screenplays of *Lo sceicco bianco*, *I vitelloni*, *La strada* and *Il bidone*. Federico Fellini is credited with the screenplays, Liliana Betti and Eschilo Tarquini as editors, and Renzo Renzi with the introduction. The illustrated volume runs to 326 pages and measures 25 centimetres.\n\nIt is the first volume of a retrospective series, *From Subject to Film*. Its focus on scripts relates to Renzi's interest in the documents behind filmmaking. Readers can compare the published writing with the films while keeping the book's 1969 publication date distinct from their production dates.",
+          "content": "Published by Cappelli in Bologna in 1969, *Il primo Fellini*{it} gathers the screenplays of *Lo sceicco bianco*{it}, *I vitelloni*{it}, *La strada*{it} and *Il bidone*{it}. Federico Fellini is credited with the screenplays, Liliana Betti and Eschilo Tarquini as editors, and Renzo Renzi with the introduction. The illustrated volume runs to 326 pages and measures 25 centimetres.\n\nIt is the first volume of a retrospective series, *From Subject to Film*. Its focus on scripts relates to Renzi's interest in the documents behind filmmaking. Readers can compare the published writing with the films while keeping the book's 1969 publication date distinct from their production dates.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -228,7 +228,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "Gelsomina, the character played by Giulietta Masina in Fellini's *La strada*, appears here with her small drum. Renzo Renzi drew her in pencil and coloured markers on cardboard.\n\nThe portrait takes a character from a moving film and lets us spend time with her on a still page. The drawing is dated to around the 1950s, but its exact date is unknown.",
+          "content": "Gelsomina, the character played by Giulietta Masina in Fellini's *La strada*{it}, appears here with her small drum. Renzo Renzi drew her in pencil and coloured markers on cardboard.\n\nThe portrait takes a character from a moving film and lets us spend time with her on a still page. The drawing is dated to around the 1950s, but its exact date is unknown.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -237,7 +237,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "Renzo Renzi's portrait shows Giulietta Masina as Gelsomina, the character she plays in Federico Fellini's *La strada*. Gelsomina appears with a small drum, a detail that connects the drawing to the film's world of itinerant performance. Renzi used pencil and coloured markers on cardboard measuring 25.2 by 17.2 centimetres.\n\nThe work is dated to around the 1950s; a more precise date is unknown. The drawing belongs to the Renzo Renzi Collection at the Cineteca di Bologna. Exactly when or why Renzi made it remains uncertain.",
+          "content": "Renzo Renzi's portrait shows Giulietta Masina as Gelsomina, the character she plays in Federico Fellini's *La strada*{it}. Gelsomina appears with a small drum, a detail that connects the drawing to the film's world of itinerant performance. Renzi used pencil and coloured markers on cardboard measuring 25.2 by 17.2 centimetres.\n\nThe work is dated to around the 1950s; a more precise date is unknown. The drawing belongs to the Renzo Renzi Collection at the Cineteca di Bologna. Exactly when or why Renzi made it remains uncertain.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -246,7 +246,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "Who is Gelsomina? A gentle young woman travelling with a strongman.\nPlayed by Giulietta Masina in *La strada*, she carries a little drum.\nI drew her here. Let's meet her.",
+          "content": "Who is Gelsomina? A gentle young woman travelling with a strongman.\nPlayed by Giulietta Masina in *La strada*{it}, she carries a little drum.\nI drew her here. Let's meet her.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -260,7 +260,7 @@
     {
       "id": "ferrari_set_photo",
       "order": 4,
-      "title": "Ferrari on the set of *Le Notti del Melodramma*",
+      "title": "Ferrari on the set of *Le Notti del Melodramma*{it}",
       "creator": "Aldo Ferrari",
       "metadata": {
         "subject": "Renzo Renzi",
@@ -309,7 +309,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "This photograph takes us behind the scenes of *Le Notti del Melodramma*, a documentary associated with Renzo Renzi. Taken by Aldo Ferrari in 1959, it depicts Renzi on the film set in Bologna.\n\nThe black-and-white photograph brings together two ways of recording a moment: Ferrari's still image and the moving pictures being made on set. The original print is part of the Cineteca di Bologna's photographic collections.",
+          "content": "This photograph takes us behind the scenes of *Le Notti del Melodramma*{it}, a documentary associated with Renzo Renzi. Taken by Aldo Ferrari in 1959, it depicts Renzi on the film set in Bologna.\n\nThe black-and-white photograph brings together two ways of recording a moment: Ferrari's still image and the moving pictures being made on set. The original print is part of the Cineteca di Bologna's photographic collections.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -318,7 +318,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "This 1959 photograph by Aldo Ferrari shows Renzo Renzi on the set of *Le Notti del Melodramma* in Bologna. The original is a black-and-white gelatin silver print. It is held in the Cineteca di Bologna's Fototeca, within the Fondo Aldo Ferrari, donated by Costantino and Lucia Della Casa.\n\nThe available digital image provides access to a photographic record of filmmaking. Ferrari is also credited among the photographers in Renzi's *Bologna, una città*.",
+          "content": "This 1959 photograph by Aldo Ferrari shows Renzo Renzi on the set of *Le Notti del Melodramma*{it} in Bologna. The original is a black-and-white gelatin silver print. It is held in the Cineteca di Bologna's Fototeca, within the Fondo Aldo Ferrari, donated by Costantino and Lucia Della Casa.\n\nThe available digital image provides access to a photographic record of filmmaking. Ferrari is also credited among the photographers in Renzi's *Bologna, una città*{it}.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -327,7 +327,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "Who is looking at whom?\nAldo Ferrari's camera finds me behind the scenes of *Le Notti del Melodramma* in 1959.\nFor once, I'm part of a photograph instead of making a film.",
+          "content": "Who is looking at whom?\nAldo Ferrari's camera finds me behind the scenes of *Le Notti del Melodramma*{it} in 1959.\nFor once, I'm part of a photograph instead of making a film.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -341,7 +341,7 @@
     {
       "id": "guida_documentary",
       "order": 5,
-      "title": "*Guida per camminare all'ombra*",
+      "title": "*Guida per camminare all'ombra*{it}",
       "creator": "Renzo Renzi",
       "metadata": {
         "subject": "Portici of Bologna; Urban documentary",
@@ -391,7 +391,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "What would a walk through Bologna look like on film? In *Guida per camminare all'ombra*, Renzo Renzi turns his attention to the city's porticoes: the covered walkways that shape its streets.\n\nDirected by Renzi and produced by Columbus Film in 1954, this short documentary was presented at the Venice Film Festival. It offers an invitation to look more closely at a familiar part of the city.",
+          "content": "What would a walk through Bologna look like on film? In *Guida per camminare all'ombra*{it}, Renzo Renzi turns his attention to the city's porticoes: the covered walkways that shape its streets.\n\nDirected by Renzi and produced by Columbus Film in 1954, this short documentary was presented at the Venice Film Festival. It offers an invitation to look more closely at a familiar part of the city.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -400,7 +400,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "*Guida per camminare all'ombra* is a 1954 short documentary directed by Renzo Renzi and produced by Columbus Film. It explores Bologna's porticoes and runs for approximately eleven minutes. It is a colour film with sound on 35 mm and was presented at the Venice Film Festival.\n\nThe film connects Renzi's filmmaking to Bologna's built environment. It is associated with the Renzo Renzi Fund at the Cineteca di Bologna; Archivio Luce also has a record for the film. Columbus Film, founded by Renzi and collaborators in 1950, produced short documentaries, including this one.",
+          "content": "*Guida per camminare all'ombra*{it} is a 1954 short documentary directed by Renzo Renzi and produced by Columbus Film. It explores Bologna's porticoes and runs for approximately eleven minutes. It is a colour film with sound on 35 mm and was presented at the Venice Film Festival.\n\nThe film connects Renzi's filmmaking to Bologna's built environment. It is associated with the Renzo Renzi Fund at the Cineteca di Bologna; Archivio Luce also has a record for the film. Columbus Film, founded by Renzi and collaborators in 1950, produced short documentaries, including this one.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -409,7 +409,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "Take a walk with me through the porticoes of *Bulåggna* (Bologna) and look up.\nIn my documentary, I turn the camera towards these covered walkways and tell you their story and why they exist. Are you a student? Then you're one of the reasons.\nFollow the arches and see the city with fresh eyes.",
+          "content": "Take a walk with me through the porticoes of *Bulåggna*{egl} (Bologna) and look up.\nIn my documentary, I turn the camera towards these covered walkways and tell you their story and why they exist. Are you a student? Then you're one of the reasons.\nFollow the arches and see the city with fresh eyes.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -423,7 +423,7 @@
     {
       "id": "la_strada_film",
       "order": 6,
-      "title": "*La strada*",
+      "title": "*La strada*{it}",
       "creator": "Federico Fellini",
       "metadata": {
         "subject": null,
@@ -471,7 +471,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "Federico Fellini's *La strada* follows Gelsomina, played by Giulietta Masina, as she travels with the strongman Zampanò. Its story brings together performance, hardship and moments of kindness.\n\nReleased in 1954, the film is one of the works through which this exhibition explores Renzi's connection with Fellini. Drawings, photographs, a screenplay and a record offer other ways of encountering its characters and world.",
+          "content": "Federico Fellini's *La strada*{it} follows Gelsomina, played by Giulietta Masina, as she travels with the strongman Zampanò. Its story brings together performance, hardship and moments of kindness.\n\nReleased in 1954, the film is one of the works through which this exhibition explores Renzi's connection with Fellini. Drawings, photographs, a screenplay and a record offer other ways of encountering its characters and world.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -480,7 +480,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "*La strada* (international title: *The Road*) is a 1954 feature film directed by Federico Fellini, with Giulietta Masina as Gelsomina and Anthony Quinn as Zampanò.\nIts story follows the two travelling performers and is accompanied by music by Nino Rota.\n\nIt is produced by the Ponti–De Laurentiis Cinematografica company.\nThe film is black and white, with sound, on 35 mm, and has a running time of 108 minutes. At the 1957 Academy Awards it received the Foreign Language Film award. The film's screenplay, photographs and music also circulated in forms separate from the moving image. A particular surviving print has not been identified for this entry.",
+          "content": "*La strada*{it} (international title: *The Road*) is a 1954 feature film directed by Federico Fellini, with Giulietta Masina as Gelsomina and Anthony Quinn as Zampanò.\nIts story follows the two travelling performers and is accompanied by music by Nino Rota.\n\nIt is produced by the Ponti–De Laurentiis Cinematografica company.\nThe film is black and white, with sound, on 35 mm, and has a running time of 108 minutes. At the 1957 Academy Awards it received the Foreign Language Film award. The film's screenplay, photographs and music also circulated in forms separate from the moving image. A particular surviving print has not been identified for this entry.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -489,7 +489,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "What kind of journey takes Gelsomina onto the road with a strongman?\nIn Fellini's *La strada*, Giulietta Masina plays Gelsomina, travelling with Zampanò, played by Anthony Quinn. Their road takes them from one performance to another, through moments of hardship and kindness.\nI believed in Federico's talent early on, before Venezia and Hollywood: this is one of the many great films he went on to make.",
+          "content": "What kind of journey takes Gelsomina onto the road with a strongman?\nIn Fellini's *La strada*{it}, Giulietta Masina plays Gelsomina, travelling with Zampanò, played by Anthony Quinn. Their road takes them from one performance to another, through moments of hardship and kindness.\nI believed in Federico's talent early on, before Venezia and Hollywood: this is one of the many great films he went on to make.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -511,7 +511,7 @@
     {
       "id": "la_strada_soundtrack_original",
       "order": 7,
-      "title": "*La strada* (original soundtrack)",
+      "title": "*La strada*{it} (original soundtrack)",
       "creator": "Nino Rota",
       "metadata": {
         "subject": "Film music; Italian cinema",
@@ -559,7 +559,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "You can encounter *La strada* with your ears as well as your eyes. This small record contains four pieces connected to the film, with music by Nino Rota performed by the Grand Orchestre Jo Moutet.\n\nReleased in 1954, the disc has two sides: one includes “Gelsomina”, named after the film's central character. The record lets the music travel beyond the cinema screen and into a listener's home.",
+          "content": "You can encounter *La strada*{it} with your ears as well as your eyes. This small record contains four pieces connected to the film, with music by Nino Rota performed by the Grand Orchestre Jo Moutet.\n\nReleased in 1954, the disc has two sides: one includes “Gelsomina”, named after the film's central character. The record lets the music travel beyond the cinema screen and into a listener's home.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -568,7 +568,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "*La strada : [musique du film]* is a 1954 sound disc issued by Ducretet Thomson. It contains music by Nino Rota, performed by the Grand Orchestre Jo Moutet. The 17.5-centimetre record plays at 45 rpm. Side A contains “Gelsomina” and “Dona-Manolita”; side B contains “La strada” and “Comprate i miei fiori”.\n\nThe recording is linked to Fellini's film. As a physical recording, the disc offers evidence of film music circulating separately from the film itself. Its format and track list identify this particular release; a different online recording would not necessarily represent the same performance or pressing.",
+          "content": "*La strada : [musique du film]*{fr} is a 1954 sound disc issued by Ducretet Thomson. It contains music by Nino Rota, performed by the Grand Orchestre Jo Moutet. The 17.5-centimetre record plays at 45 rpm. Side A contains “Gelsomina” and “Dona-Manolita”; side B contains “La strada” and “Comprate i miei fiori”.\n\nThe recording is linked to Fellini's film. As a physical recording, the disc offers evidence of film music circulating separately from the film itself. Its format and track list identify this particular release; a different online recording would not necessarily represent the same performance or pressing.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -577,7 +577,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "Let me ask you: can a film tell a story when the screen is silent?\nThis little record carries four pieces of music from *La strada*.\nTurn it over: Nino Rota's music has another side to share.",
+          "content": "Let me ask you: can a film tell a story when the screen is silent?\nThis little record carries four pieces of music from *La strada*{it}.\nTurn it over: Nino Rota's music has another side to share.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -599,7 +599,7 @@
     {
       "id": "photo_lastrada_premiere",
       "order": 8,
-      "title": "Premiere of *La Strada* at the Cinema Fulgor",
+      "title": "Premiere of *La Strada*{it} at the Cinema Fulgor",
       "creator": "Libero Grandi",
       "metadata": {
         "subject": "Federico Fellini; Giulietta Masina",
@@ -648,7 +648,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "In 1954, *La strada* came to Bologna's Cinema Fulgor (Pop Up Cinema Medica 4k today).\nLibero Grandi's photograph records the occasion with Renzo Renzi, Federico Fellini - the film's director - and Giulietta Masina - the leading actress.\n\nThe picture shifts our attention from the story on screen to the people and place around a screening. It is also a glimpse of Bologna's cinema culture: a film becomes an event shared with a local audience.",
+          "content": "In 1954, *La strada*{it} came to Bologna's Cinema Fulgor (Pop Up Cinema Medica 4k today).\nLibero Grandi's photograph records the occasion with Renzo Renzi, Federico Fellini - the film's director - and Giulietta Masina - the leading actress.\n\nThe picture shifts our attention from the story on screen to the people and place around a screening. It is also a glimpse of Bologna's cinema culture: a film becomes an event shared with a local audience.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -657,7 +657,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "This photograph by Libero Grandi records the 1954 premiere of *La strada* at Cinema Fulgor with Renzo Renzi, Federico Fellini and Giulietta Masina. It is a black-and-white vintage press photograph and a gelatin silver print, held in the Fondo Iniziative Cineteca. The inventory number is FIC0414.\n\nThe photograph records the film's public presentation in Bologna. Its identifier is IT-CINETECABOLOGNA-FT0001-050499.",
+          "content": "This photograph by Libero Grandi records the 1954 premiere of *La strada*{it} at Cinema Fulgor with Renzo Renzi, Federico Fellini and Giulietta Masina. It is a black-and-white vintage press photograph and a gelatin silver print, held in the Fondo Iniziative Cineteca. The inventory number is FIC0414.\n\nThe photograph records the film's public presentation in Bologna. Its identifier is IT-CINETECABOLOGNA-FT0001-050499.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -666,7 +666,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "It's 1954, and *La strada* has come to Bologna's Cinema Fulgor for its premiere.\nLibero Grandi photographs me, Federico and Giulietta, celebrating my dear friend's great achievement.",
+          "content": "It's 1954, and *La strada*{it} has come to Bologna's Cinema Fulgor for its premiere.\nLibero Grandi photographs me, Federico and Giulietta, celebrating my dear friend's great achievement.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -687,7 +687,7 @@
     {
       "id": "photo_la_strada_fighter",
       "order": 9,
-      "title": "Circus performance from *La Strada*",
+      "title": "Circus performance from *La Strada*{it}",
       "creator": "Unknown photographer",
       "metadata": {
         "subject": "Giulietta Masina; Anthony Quinn",
@@ -736,7 +736,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "This photograph takes us into a circus performance in Fellini's *La strada*. Giulietta Masina and Anthony Quinn appear as Gelsomina and Zampanò, two characters who travel and perform together.\n\nThe image remains as a record of the film's visual world. Unlike a moving scene, this still gives us time to look at one moment of the performance.",
+          "content": "This photograph takes us into a circus performance in Fellini's *La strada*{it}. Giulietta Masina and Anthony Quinn appear as Gelsomina and Zampanò, two characters who travel and perform together.\n\nThe image remains as a record of the film's visual world. Unlike a moving scene, this still gives us time to look at one moment of the performance.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -745,7 +745,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "Dated 1954, this black-and-white set photograph shows a circus performance scene from Federico Fellini's *La strada*, with Giulietta Masina and Anthony Quinn as the subjects.\nThe image is a gelatin silver print.\nThe photographer is not credited.\n\nThe image belongs to the Fondo Fotografie Cineteca and carries inventory number 26004-11. It documents a scene created for a fiction film, rather than an independently recorded circus event. As a still image, it isolates an instant from the moving work and allows viewers to compare its representation of performance with the film and Renzi's drawing of Gelsomina.",
+          "content": "Dated 1954, this black-and-white set photograph shows a circus performance scene from Federico Fellini's *La strada*{it}, with Giulietta Masina and Anthony Quinn as the subjects.\nThe image is a gelatin silver print.\nThe photographer is not credited.\n\nThe image belongs to the Fondo Fotografie Cineteca and carries inventory number 26004-11. It documents a scene created for a fiction film, rather than an independently recorded circus event. As a still image, it isolates an instant from the moving work and allows viewers to compare its representation of performance with the film and Renzi's drawing of Gelsomina.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -754,7 +754,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "Let's take a peak at *La strada*: a circus scene with Zampanò.\nGiulietta Masina and Anthony Quinn appear in a moment made for the film.\nThe photographer is unknown, but the picture still has a story to tell.",
+          "content": "Let's take a peak at *La strada*{it}: a circus scene with Zampanò.\nGiulietta Masina and Anthony Quinn appear in a moment made for the film.\nThe photographer is unknown, but the picture still has a story to tell.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -771,7 +771,7 @@
     {
       "id": "photo_la_strada_woman",
       "order": 10,
-      "title": "Gelsomina eating bread from *La Strada*",
+      "title": "Gelsomina eating bread from *La Strada*{it}",
       "creator": "Unknown photographer",
       "metadata": {
         "subject": "Giulietta Masina",
@@ -820,7 +820,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "Gelsomina pauses to eat bread in this photograph from *La strada*. Played by Giulietta Masina, she appears in a rural landscape, away from the noise of the film's performances.\n\nThe image captures a small, ordinary action within a story of life on the road. Its photographer and exact location are unknown, reminding us that even an evocative image can leave questions unanswered.",
+          "content": "Gelsomina pauses to eat bread in this photograph from *La strada*{it}. Played by Giulietta Masina, she appears in a rural landscape, away from the noise of the film's performances.\n\nThe image captures a small, ordinary action within a story of life on the road. Its photographer and exact location are unknown, reminding us that even an evocative image can leave questions unanswered.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -829,7 +829,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "This photograph from Federico Fellini's *La strada* depicts Giulietta Masina as Gelsomina eating bread in a rural landscape. Dated to around 1954, it is a black-and-white gelatin silver print; neither the photographer nor the exact location is known. The original physical description is incomplete; the listed inventory number is OLA309977.\n\nHeld in the Fondo Fotografie Cineteca, the image preserves a scene associated with a fictional work. Its stillness invites attention to an everyday gesture within Gelsomina's journey. The precise location and the circumstances of the photograph remain unidentified.",
+          "content": "This photograph from Federico Fellini's *La strada*{it} depicts Giulietta Masina as Gelsomina eating bread in a rural landscape. Dated to around 1954, it is a black-and-white gelatin silver print; neither the photographer nor the exact location is known. The original physical description is incomplete; the listed inventory number is OLA309977.\n\nHeld in the Fondo Fotografie Cineteca, the image preserves a scene associated with a fictional work. Its stillness invites attention to an everyday gesture within Gelsomina's journey. The precise location and the circumstances of the photograph remain unidentified.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -838,7 +838,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "Come with me: what can a quiet moment tell us about a journey?\nGelsomina pauses to eat bread in this still from *La strada*.",
+          "content": "Come with me: what can a quiet moment tell us about a journey?\nGelsomina pauses to eat bread in this still from *La strada*{it}.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -855,7 +855,7 @@
     {
       "id": "po_screenplay",
       "order": 11,
-      "title": "*Quando il Po è dolce* (manuscript screenplay)",
+      "title": "*Quando il Po è dolce*{it} (manuscript screenplay)",
       "creator": "Renzo Renzi",
       "metadata": {
         "subject": "Po Delta; Documentary screenplay",
@@ -904,7 +904,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "Before a film reaches an audience, it often begins with words on a page. This handwritten manuscript is connected to *Quando il Po è dolce*, a documentary project about the Po Delta.\n\nRenzo Renzi wrote and annotated the page in ink. Kept in his archive, it gives us a glimpse of filmmaking as a process of writing and preparation, not just of working with a camera.",
+          "content": "Before a film reaches an audience, it often begins with words on a page. This handwritten manuscript is connected to *Quando il Po è dolce*{it}, a documentary project about the Po Delta.\n\nRenzo Renzi wrote and annotated the page in ink. Kept in his archive, it gives us a glimpse of filmmaking as a process of writing and preparation, not just of working with a camera.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -913,7 +913,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "This manuscript leaf, dated approximately to 1952, belongs to Renzo Renzi's documentary project *Quando il Po è dolce*. It is a handwritten page in ink on paper, with autograph notes, about the Po Delta. It is held in the Renzo Renzi Fund at the Cineteca di Bologna under identifier IT-CB-0016-4-3_0021.\n\nThe documentary is one of the short films produced by Columbus Film, the company Renzi founded with Enzo Biagi, Luigi Pizzi and Renato Zambonelli in 1950. This single leaf offers evidence of the film's written preparation; it should not be treated as the complete screenplay.",
+          "content": "This manuscript leaf, dated approximately to 1952, belongs to Renzo Renzi's documentary project *Quando il Po è dolce*{it}. It is a handwritten page in ink on paper, with autograph notes, about the Po Delta. It is held in the Renzo Renzi Fund at the Cineteca di Bologna under identifier IT-CB-0016-4-3_0021.\n\nThe documentary is one of the short films produced by Columbus Film, the company Renzi founded with Enzo Biagi, Luigi Pizzi and Renato Zambonelli in 1950. This single leaf offers evidence of the film's written preparation; it should not be treated as the complete screenplay.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -922,7 +922,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "These handwritten notes are mine, for *Quando il Po è dolce*, the documentary I wrote, directed and produced through Columbus Film, the production company I founded with other friends.\nThrough my camera, I show you the lives of the honest people that live on the Po's delta.",
+          "content": "These handwritten notes are mine, for *Quando il Po è dolce*{it}, the documentary I wrote, directed and produced through Columbus Film, the production company I founded with other friends.\nThrough my camera, I show you the lives of the honest people that live on the Po's delta.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -995,7 +995,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "The Cineteca di Bologna produced this video interview, titled *Il cinema a Bologna: Renzo Renzi e la Columbus film*, in 2000. It records Renzi discussing his work and the history of Columbus Film. The colour VHS recording runs for 5.25 minutes and has sound; neither a director nor an interviewer is credited.\n\nColumbus Film was founded in 1950 by Renzi, Enzo Biagi, Luigi Pizzi and Renato Zambonelli. The interview offers a later account of that work from one of its participants. The recording belongs to the Renzo Renzi Collection.",
+          "content": "The Cineteca di Bologna produced this video interview, titled *Il cinema a Bologna: Renzo Renzi e la Columbus film*{it}, in 2000. It records Renzi discussing his work and the history of Columbus Film. The colour VHS recording runs for 5.25 minutes and has sound; neither a director nor an interviewer is credited.\n\nColumbus Film was founded in 1950 by Renzi, Enzo Biagi, Luigi Pizzi and Renato Zambonelli. The interview offers a later account of that work from one of its participants. The recording belongs to the Renzo Renzi Collection.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -1078,7 +1078,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "*Lettera al padre* is a three-page handwritten letter dated 24 July 1942. Written by Renzo Renzi to his father during the Second World War, it describes his intellectual life at the front. It belongs to the Renzo Renzi Collection at the Cineteca di Bologna and has the identifier IT-CB-0016-2-9_0001.\n\nThe letter provides a personal point of entry into Renzi's wartime experience. Its date precedes the 1953 publication of his film idea *L'armata s'agapò*, though the two documents should not be assumed to express an unchanged position. A close reading and transcription would be needed to make more specific claims about the letter's contents.",
+          "content": "*Lettera al padre*{it} is a three-page handwritten letter dated 24 July 1942. Written by Renzo Renzi to his father during the Second World War, it describes his intellectual life at the front. It belongs to the Renzo Renzi Collection at the Cineteca di Bologna and has the identifier IT-CB-0016-2-9_0001.\n\nThe letter provides a personal point of entry into Renzi's wartime experience. Its date precedes the 1953 publication of his film idea *L'armata s'agapò*{it}, though the two documents should not be assumed to express an unchanged position. A close reading and transcription would be needed to make more specific claims about the letter's contents.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -1087,7 +1087,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "In 1942, I wrote to my father about books, my studies and the life I was living: sometimes monotonous, sometimes eventful (*“un po' monotona, un po' movimentata”*). I wondered where he was, and thought of the distance between us.\nEven in wartime, a letter could showcase ordinary concerns and affection. I ended mine with a simple *“Baci”*: kisses, Renzo.",
+          "content": "In 1942, I wrote to my father about books, my studies and the life I was living: sometimes monotonous, sometimes eventful (*“un po' monotona, un po' movimentata”*{it}). I wondered where he was, and thought of the distance between us.\nEven in wartime, a letter could showcase ordinary concerns and affection. I ended mine with a simple *“Baci”*: kisses, Renzo.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -1182,7 +1182,7 @@
     {
       "id": "l_armata_s_agapo",
       "order": 15,
-      "title": "*L'armata s'agapò*",
+      "title": "*L'armata s'agapò*{it}",
       "zoomable": true,
       "creator": "Renzo Renzi",
       "metadata": {
@@ -1232,7 +1232,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "This handwritten page is the first page of Renzo Renzi's manuscript for *L'armata s'agapò*, an article containing a film outline about the Italian occupation of Greece. It was later published in *Cinema Nuovo* in 1953. Its criticism of the war led to serious consequences: Renzi and the magazine's editor, Guido Aristarco, were charged with insulting the armed forces.\n\nBoth were imprisoned at Peschiera del Garda. The case sparked a wider debate about war, freedom of expression and the role of cinema.",
+          "content": "This handwritten page is the first page of Renzo Renzi's manuscript for *L'armata s'agapò*{it}, an article containing a film outline about the Italian occupation of Greece. It was later published in *Cinema Nuovo*{it} in 1953. Its criticism of the war led to serious consequences: Renzi and the magazine's editor, Guido Aristarco, were charged with insulting the armed forces.\n\nBoth were imprisoned at Peschiera del Garda. The case sparked a wider debate about war, freedom of expression and the role of cinema.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -1241,7 +1241,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "This is the first page of Renzo Renzi's manuscript for *L'armata s'agapò*, an article containing a film outline that appeared in issue 4 of *Cinema Nuovo* in February 1953. Drawing on the Italian occupation of Greece, its antimilitarist perspective prompted charges of insulting the armed forces against Renzi and the journal's editor, Guido Aristarco. The case became the subject of public legal and cultural debate.\n\nThe two men were held in the fortress of Peschiera for forty days. This manuscript page has the archival identifier IT-CB-0016-5-8-001. The length of detention should not be confused with the sentence.",
+          "content": "This is the first page of Renzo Renzi's manuscript for *L'armata s'agapò*{it}, an article containing a film outline that appeared in issue 4 of *Cinema Nuovo*{it} in February 1953. Drawing on the Italian occupation of Greece, its antimilitarist perspective prompted charges of insulting the armed forces against Renzi and the journal's editor, Guido Aristarco. The case became the subject of public legal and cultural debate.\n\nThe two men were held in the fortress of Peschiera for forty days. This manuscript page has the archival identifier IT-CB-0016-5-8-001. The length of detention should not be confused with the sentence.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -1250,7 +1250,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "This is the first page of my manuscript for *L'armata s'agapò*, a film idea about the Italian occupation of Greece.\nWhen it appeared in *Cinema Nuovo* in 1953, its criticism of war led to charges against me and the magazine's editor, Guido Aristarco.\nWe were both imprisoned in Peschiera del Garda, and our case sparked a public debate about war and freedom of expression.",
+          "content": "This is the first page of my manuscript for *L'armata s'agapò*{it}, a film idea about the Italian occupation of Greece.\nWhen it appeared in *Cinema Nuovo*{it} in 1953, its criticism of war led to charges against me and the magazine's editor, Guido Aristarco.\nWe were both imprisoned in Peschiera del Garda, and our case sparked a public debate about war and freedom of expression.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -1264,7 +1264,7 @@
     {
       "id": "bologna_book",
       "order": 16,
-      "title": "*Bologna, una città*",
+      "title": "*Bologna, una città*{it}",
       "creator": "Renzo Renzi",
       "metadata": {
         "subject": "Bologna",
@@ -1313,7 +1313,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "What makes a city a city? In *Bologna, una città*, Renzo Renzi brings writing and photographs together to present Bologna, his beloved city, on the page. Aldo Ferrari and other photographers contributed the images.\n\nThis expanded edition was printed in 1964. It gives the Bologna stroll another kind of stop: after walking and filming the city, we can sit down and read it.",
+          "content": "What makes a city a city? In *Bologna, una città*{it}, Renzo Renzi brings writing and photographs together to present Bologna, his beloved city, on the page. Aldo Ferrari and other photographers contributed the images.\n\nThis expanded edition was printed in 1964. It gives the Bologna stroll another kind of stop: after walking and filming the city, we can sit down and read it.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -1322,7 +1322,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "*Bologna, una città* is a book by Renzo Renzi, illustrated with photographs by Aldo Ferrari and others. This is the expanded second edition, printed by Cappelli in Bologna in 1964. It contains 413 illustrated pages and measures 29 centimetres. Its shelfmark is Renzi.bi.L 0640 and its OCLC identifier is 964227634.\n\nThe volume offers a way to study Renzi's relationship with Bologna through both text and photography. Ferrari also photographed Renzi on a documentary set, although it is not established that the set photograph appeared in this book.",
+          "content": "*Bologna, una città*{it} is a book by Renzo Renzi, illustrated with photographs by Aldo Ferrari and others. This is the expanded second edition, printed by Cappelli in Bologna in 1964. It contains 413 illustrated pages and measures 29 centimetres. Its shelfmark is Renzi.bi.L 0640 and its OCLC identifier is 964227634.\n\nThe volume offers a way to study Renzi's relationship with Bologna through both text and photography. Ferrari also photographed Renzi on a documentary set, although it is not established that the set photograph appeared in this book.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -1331,7 +1331,7 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "Come for a walk with me through Bologna: beneath its porticoes, along its streets and into its squares.\nMy city has many names: *la dotta, la grassa, la rossa*—the learned, the well-fed and the red.\nIn *Bologna, una città*, my words meet photographs, inviting you to wander through its pages.",
+          "content": "Come for a walk with me through Bologna: beneath its porticoes, along its streets and into its squares.\nMy city has many names: *la dotta, la grassa, la rossa*{it}—the learned, the well-fed and the red.\nIn *Bologna, una città*{it}, my words meet photographs, inviting you to wander through its pages.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
@@ -1350,7 +1350,7 @@
       "title": "Renzo Renzi, the man / soldier",
       "theme": "Who was Renzo Renzi? The volunteer, then the trial",
       "intro": "Before the critic and the filmmaker, there is a young man in uniform. Here Renzi is a volunteer, then a man facing a trial, and his letters and portraits show who he was behind the pen.",
-            "transition": "Leaving the soldier behind, Renzi turns to the camera. Walk on, and the filmmaker takes the stage.",
+      "transition": "Leaving the soldier behind, Renzi turns to the camera. Walk on, and the filmmaker takes the stage.",
       "color": "#cdd4db"
     },
     {
@@ -1359,7 +1359,7 @@
       "title": "Renzo Renzi, the filmmaker",
       "theme": "Pen and camera",
       "intro": "The pen gives way to the camera. Renzi writes screenplays, directs short documentaries and photographs the city he loves, where its porticoes become his set.",
-            "transition": "Scripts, sets and photographs lead to the last room. Walk on, and the story turns to Fellini and La strada.",
+      "transition": "Scripts, sets and photographs lead to the last room. Walk on, and the story turns to Fellini and *La strada*{it}.",
       "color": "#bbcbc2"
     },
     {
@@ -1367,7 +1367,7 @@
       "order": 3,
       "title": "Renzo Renzi, the friend: Renzi & Fellini",
       "theme": "La Strada and the friendship",
-      "intro": "The last room follows a friendship. Renzi and Federico Fellini share the story of La strada, and Fellini can even tease his friend: his caricature of Renzi asks what Federico is waiting for to make the revolution.",
+      "intro": "The last room follows a friendship. Renzi and Federico Fellini share the story of *La strada*{it}, and Fellini can even tease his friend: his caricature of Renzi asks what Federico is waiting for to make the revolution.",
       "color": "#f2f2d7"
     }
   ]
