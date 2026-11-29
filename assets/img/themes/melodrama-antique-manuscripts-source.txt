@@ -1,0 +1,5 @@
+Vintage Handwritten Letters Collection
+Source: https://www.pexels.com/photo/vintage-handwritten-letters-collection-37947889/
+License: https://www.pexels.com/license/
+Downloaded at 2800px width. Real photographed letters; a visible page is dated 1897.
+Warm translucent colour layer is applied in CSS; no generated paper texture.

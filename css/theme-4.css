@@ -696,7 +696,7 @@ body #map-page {
 /* Use Claudia's actual links/animation, retaining the 220px slide pitch
    that matches the existing --shift value. No duplicated fake items. */
 
-body > .indexslider {
+body .indexslider {
   flex: 0 0 132px;
   height: 132px;
   min-height: 0;
@@ -775,7 +775,7 @@ body > .indexslider {
     font-size: 24px;
   }
 
-  body > .indexslider {
+  body .indexslider {
     flex-basis: 100px;
     height: 100px;
     margin: 0 12px 10px;
@@ -794,7 +794,7 @@ body > .indexslider {
     margin-top: 10px;
   }
 
-  body > .indexslider {
+  body .indexslider {
     flex-basis: 108px;
     height: 108px;
   }
@@ -840,7 +840,7 @@ body > header #theme-select:focus-visible {
 /* The old premiere still becomes the background of the real collection
    strip. The dark overlay separates moving exhibits from the archive photo. */
 
-body > .indexslider {
+body .indexslider {
   background-image: url("../assets/img/themes/fellini-film-grain-soft.svg"), linear-gradient(#101719b3, #101719d9), url("../assets/items/photo_lastrada_premiere.png");
   background-size: 240px 240px, cover, cover;
   background-position: left top, center 35%, center 35%;
@@ -1275,7 +1275,7 @@ body > header {
   filter: brightness(.85);
   box-shadow: 0 7px 22px #0009;
 }
-body > .indexslider {
+body .indexslider {
   filter: brightness(.8);
 }
 #map-page #map-stage {

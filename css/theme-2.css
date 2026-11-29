@@ -847,7 +847,7 @@ header nav {
 /* The old writing-desk ribbon becomes the moving collection's background.
    Its muted illustration is decorative; the foreground collection stays real. */
 
-body > .indexslider {
+body .indexslider {
   height: 132px;
   flex-shrink: 0;
   margin: 0 20px 12px;
@@ -856,12 +856,12 @@ body > .indexslider {
   color: #442e25;
 }
 
-body > .indexslider .indexslide-track {
+body .indexslider .indexslide-track {
   height: 100%;
   padding-top: 0;
 }
 
-body > .indexslider .index-slide {
+body .indexslider .index-slide {
   position: relative;
   width: 220px;
   height: 100%;
@@ -869,16 +869,16 @@ body > .indexslider .index-slide {
   border-right: 3px double #9b805c88;
 }
 
-body > .indexslider .index-slide:nth-child(4n/**/+2) {
+body .indexslider .index-slide:nth-child(4n/**/+2) {
   border-right: 1px solid #b9a78b66;
 }
 
-body > .indexslider .index-slide:hover {
+body .indexslider .index-slide:hover {
   background: #fff5dc80;
   color: #7c322b;
 }
 
-body > .indexslider .index-caption {
+body .indexslider .index-caption {
   font: 700 11px/1.5 "Libretto Bodoni", Georgia, serif;
 }
 
@@ -959,7 +959,7 @@ body > .indexslider .index-caption {
 }
 
 @media (max-width: 700px) {
-  body > .indexslider {
+  body .indexslider {
     height: 108px;
     margin: 0 12px 10px;
   }
@@ -1014,11 +1014,11 @@ body > .indexslider .index-caption {
   padding-bottom: 46px;
 }
 
-body > .indexslider .index-slide:nth-child(4n/**/+2) {
+body .indexslider .index-slide:nth-child(4n/**/+2) {
   background-color: #ddcaa517;
 }
 
-body > .indexslider .index-slide:nth-child(4n/**/+3)::after {
+body .indexslider .index-slide:nth-child(4n/**/+3)::after {
   content: "";
   position: absolute;
   right: -15px;
@@ -1092,15 +1092,15 @@ body > .indexslider .index-slide:nth-child(4n/**/+3)::after {
   background: #f4ecdd;
 }
 
-body > .indexslider {
+body .indexslider {
   box-shadow: 2px 3px 0 #a58d7026;
 }
 
-body > .indexslider .index-slide:nth-child(4n/**/+2) {
+body .indexslider .index-slide:nth-child(4n/**/+2) {
   background: transparent;
 }
 
-body > .indexslider .index-caption {
+body .indexslider .index-caption {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
   font-weight: 400;
@@ -1123,7 +1123,7 @@ body > .indexslider .index-caption {
   }
 }
 
-body > .indexslider .index-caption {
+body .indexslider .index-caption {
   padding: 2px 5px;
   border-top: 1px solid #ac916b66;
   background: #fff9edeb url("../assets/img/themes/melodrama-bound-paper.svg");
@@ -1317,7 +1317,7 @@ body > .indexslider .index-caption {
   color: #785d44;
 }
 
-body > .indexslider {
+body .indexslider {
   background-image: url("../assets/img/themes/melodrama-laid-paper-v6.svg"), linear-gradient(#fff7e652, #f3e6ce70), url("../assets/img/themes/melodrama-desk-ribbon.svg");
   background-size: 180px 180px, 100% 100%, 100% 100%;
   background-color: #e9d9b9;

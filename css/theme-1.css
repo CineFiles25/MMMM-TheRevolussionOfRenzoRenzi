@@ -893,7 +893,7 @@ header nav {
 /* The former static theatre ribbon now sits behind the live collection.
    The 220px slide pitch preserves the existing scrolling animation. */
 
-body > .indexslider {
+body .indexslider {
   height: 132px;
   flex-shrink: 0;
   margin: 0 20px 12px;
@@ -907,24 +907,24 @@ body > .indexslider {
   box-shadow: 0 4px 12px #17060c77;
 }
 
-body > .indexslider .indexslide-track {
+body .indexslider .indexslide-track {
   height: 100%;
   padding-top: 0;
 }
 
-body > .indexslider .index-slide {
+body .indexslider .index-slide {
   width: 220px;
   height: 100%;
   padding: 6px 16px;
   border-right: 3px double #bd995c66;
 }
 
-body > .indexslider .index-slide:hover {
+body .indexslider .index-slide:hover {
   background: #f2d39118;
   color: #fff4d8;
 }
 
-body > .indexslider .index-caption {
+body .indexslider .index-caption {
   font: 12px/1.5 "Theatre Bodoni", Georgia, serif;
   color: #fff0cc;
 }
@@ -1036,7 +1036,7 @@ body > .indexslider .index-caption {
 }
 
 @media (max-width: 700px) {
-  body > .indexslider {
+  body .indexslider {
     height: 108px;
     margin: 0 12px 10px;
     border-width: 7px;
@@ -1068,11 +1068,11 @@ body > .indexslider .index-caption {
 /* River: the existing real-mask accents appear at every second slide join, alternating two designs.
    Keep the collection background and images unchanged; never intercept links. */
 
-body > .indexslider .index-slide {
+body .indexslider .index-slide {
   position: relative;
 }
 
-body > .indexslider .index-slide:nth-child(2n)::after {
+body .indexslider .index-slide:nth-child(2n)::after {
   content: "";
   position: absolute;
   right: -14px;
@@ -1084,7 +1084,7 @@ body > .indexslider .index-slide:nth-child(2n)::after {
   pointer-events: none;
 }
 
-body > .indexslider .index-slide:nth-child(4n)::after {
+body .indexslider .index-slide:nth-child(4n)::after {
   background-image: url("../assets/img/themes/baroque-strip-mask-ivory.png");
 }
 
@@ -1105,7 +1105,7 @@ body > .indexslider .index-slide:nth-child(4n)::after {
 /* River: fill the previously empty joins with a faint full-length opera-stage figure.
    Even joins keep the existing masks; odd joins add the singer behind the exhibits.
    Do not change slide dimensions, the scrolling pitch, or link hit areas. */
-body > .indexslider .index-slide:nth-child(2n+1)::after {
+body .indexslider .index-slide:nth-child(2n+1)::after {
   content: "";
   position: absolute;
   right: -16px;
@@ -1117,8 +1117,8 @@ body > .indexslider .index-slide:nth-child(2n+1)::after {
   opacity: .38;
   pointer-events: none;
 }
-body > .indexslider .index-slide > img,
-body > .indexslider .index-caption {
+body .indexslider .index-slide > img,
+body .indexslider .index-caption {
   position: relative;
   z-index: 1;
 }

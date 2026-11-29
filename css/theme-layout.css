@@ -1,0 +1,1881 @@
+/* River / layout adapter for the November 2026 team markup.
+   Theme files retain the artwork, textures, frames, colours and animations.
+   This file places the new navigation, route thumbnails and collapsible strip.
+   !important is limited to temporary inline layouts and hidden UI states.
+*/
+
+@font-face {
+  font-family: "Libretto Hand";
+  src: url("../assets/fonts/Caveat-Variable.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+html[data-theme="theme-1"] {
+  --layout-surface: #fff5df;
+  --layout-ink: #593628;
+  --layout-accent: #ad8544;
+  --layout-controls: #491729ed;
+  --layout-control-ink: #f4e4bd;
+  --layout-header-ink: #f4e4bd;
+  --layout-header-shadow: 0 1px 3px #17060c;
+}
+
+html[data-theme="theme-2"] {
+  --layout-surface: #fff8e9;
+  --layout-ink: #624235;
+  --layout-accent: #ae8370;
+  --layout-controls: #fff4e3ed;
+  --layout-control-ink: #624235;
+  --layout-header-ink: #35241c;
+  --layout-header-shadow: -1px -1px 1px #fff8e9, 1px 1px 1px #fff8e9, 0 0 5px #fff8e9;
+}
+
+html[data-theme="theme-3"] {
+  --masthead-ratio: 1850 / 240;
+  --layout-surface: #faf7ec;
+  --layout-ink: #264138;
+  --layout-accent: #b4a17c;
+  --layout-controls: #faf7eceb;
+  --layout-control-ink: #264138;
+  --layout-header-ink: #faf7ec;
+  --layout-header-shadow: 0 1px 3px #14251f;
+}
+
+html[data-theme="theme-4"] {
+  --layout-surface: #f3f0e5;
+  --layout-ink: #262b2d;
+  --layout-accent: #b24b39;
+  --layout-controls: #11191de3;
+  --layout-control-ink: #f3e7cc;
+  --layout-header-ink: #f3e7cc;
+  --layout-header-shadow: 0 1px 3px #10181b;
+}
+
+html[data-theme="theme-5"] {
+  --masthead-ratio: 1850 / 160;
+  --layout-surface: #fffced;
+  --layout-ink: #713c73;
+  --layout-accent: #c47fab;
+  --layout-controls: #fffcedeb;
+  --layout-control-ink: #713c73;
+  --layout-header-ink: #fffced;
+  --layout-header-shadow: 0 1px 2px #462747, 0 0 4px #462747;
+}
+
+html[data-theme="theme-6"] {
+  --layout-surface: #102639;
+  --layout-ink: #d7f7f7;
+  --layout-accent: #69c9d0;
+  --layout-controls: #081729e6;
+  --layout-control-ink: #d7f7f7;
+  --layout-header-ink: #d7f7f7;
+  --layout-header-shadow: 0 1px 4px #071426;
+}
+
+/* The new footer is reachable by scrolling the page. */
+body:has(> #map-page),
+body:has(> #item-main),
+body:is(:has(> main #documentation), :has(#preview-map)) {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  padding: 18px 20px;
+}
+
+body:has(> #item-main),
+body:is(:has(> main #documentation), :has(#preview-map)) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+body:has(> #map-page) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 29vw, 530px);
+  grid-template-rows: 240px minmax(580px, calc(100vh - 280px)) auto;
+  grid-template-areas: "masthead reading" "plan reading" "footer footer";
+  gap: 20px;
+}
+
+body:has(> #map-page) #map-page {
+  display: contents !important;
+}
+
+body:has(> #map-page) > header { grid-area: masthead; }
+body:has(> #map-page) #map-stage { grid-area: plan; }
+body:has(> #map-page) #map-side { grid-area: reading; }
+body:has(> #map-page) > footer { grid-area: footer; }
+
+/* Keep each existing illustrated masthead; place real controls along its foot. */
+body:has(> #map-page) > header,
+body:has(> #item-main) > header,
+body:is(:has(> main #documentation), :has(#preview-map)) > header {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-rows: auto auto;
+  align-content: end !important;
+  gap: 4px 8px !important;
+  width: 100%;
+  min-width: 0;
+  height: 240px;
+  flex: none;
+  margin: 0;
+  padding: 0 10px 10px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+body > header > p,
+body > header > div {
+  position: relative;
+  z-index: 2;
+  color: var(--layout-header-ink);
+  background-color: transparent;
+  text-shadow: var(--layout-header-shadow);
+  min-width: 0;
+}
+
+body > header > p {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 5px 9px;
+  font-size: 12px !important;
+  line-height: 1.3;
+}
+
+body > header > div:first-of-type {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: stretch !important;
+  padding: 5px 9px;
+}
+
+body > header > div:last-of-type {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  padding: 6px;
+  align-self: stretch;
+}
+
+body > header .site-links {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+body > header .site-links a { color: inherit; }
+
+body:has(> #map-page) > header #theme-select,
+body:has(> #item-main) > header #theme-select,
+body:is(:has(> main #documentation), :has(#preview-map)) > header #theme-select {
+  max-width: 100%;
+  min-height: 38px;
+  padding: 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--layout-header-ink);
+  text-shadow: var(--layout-header-shadow);
+}
+
+body > header #theme-select option {
+  color: var(--layout-ink);
+  background: var(--layout-surface);
+  text-shadow: none;
+}
+
+body > header details > summary {
+  border: 0 !important;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+
+body > header details > div {
+  left: auto !important;
+  right: 0;
+  color: var(--layout-ink) !important;
+  background: var(--layout-surface) !important;
+  border-color: var(--layout-accent) !important;
+  box-shadow: 0 6px 20px #0003;
+}
+
+html[data-theme="theme-3"] body:has(> #item-main) > header::after {
+  top: 164px;
+  font-size: 10px;
+}
+
+/* Readable text on the libretto illustration, without an opaque menu panel. */
+html[data-theme="theme-2"] body > header .site-links,
+html[data-theme="theme-2"] body:has(> #map-page) > header #theme-select,
+html[data-theme="theme-2"] body:has(> #item-main) > header #theme-select {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Match the translucent PAROLE paper caption, without a control-box outline. */
+html[data-theme="theme-2"] body:has(#theme-select) > header #theme-select {
+  color: #6d3930;
+  background: #f5e9d2e8;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: "Libretto Bodoni", Georgia, serif;
+  font-style: italic;
+  text-shadow: none;
+  font-weight: 700;
+}
+
+/* Map geometry, projection effects and decorative layers stay in theme CSS. */
+body:has(> #map-page) #map-stage {
+  min-width: 0;
+  min-height: 580px;
+  margin: 0;
+}
+
+#map-page #map-stage #map-svg {
+  flex: 1 1 auto !important;
+  height: 0 !important;
+  min-height: 310px;
+  width: 100% !important;
+}
+
+body:has(> #map-page) #map-side {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: none !important;
+  margin: 0;
+  overflow-y: auto;
+  /* Scrollable reading content must not enlarge the masthead grid row. */
+  contain: size;
+}
+
+#map-side #map-heading {
+  font-size: clamp(26px, 2.4vw, 38px) !important;
+  line-height: 1.15;
+  margin-bottom: 20px !important;
+}
+
+#map-side .map-tab > label {
+  padding: 10px !important;
+  color: var(--layout-ink);
+  background: var(--layout-surface);
+  border-color: var(--layout-accent) !important;
+}
+
+#map-side .map-tab:has(> input:checked) > label {
+  box-shadow: inset 0 -3px var(--layout-accent);
+}
+
+#map-side #route-title {
+  font-size: 24px !important;
+  line-height: 1.3;
+  margin-top: 24px !important;
+}
+
+/* The new legends are screen-reader labels, not printed programme headings. */
+#map-side legend.visually-hidden {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+}
+
+/* Plain, transparent route thumbnails: the map artwork stays visible beneath.
+   Elaborate strip backgrounds and frames belong only to SHOW ITEMS. */
+#map-page #map-stage #route-stops {
+  flex: none !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  height: 122px;
+  max-width: 100%;
+  margin: 14px 0 0 !important;
+  padding: 5px !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--layout-accent) transparent;
+}
+
+#map-stage #route-stops:empty { display: none !important; }
+
+/* Theme 3: animated archive prints = 0, live map = 1, route thumbnails = 2.
+   No opaque backdrop is needed to keep the real thumbnails in front. */
+html[data-theme="theme-3"] #map-stage #route-stops {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+html[data-theme="theme-3"] #map-page #map-stage #route-stops a {
+  font-weight: 600;
+  text-shadow: -1px -1px 1px #fffaf0, 1px 1px 1px #fffaf0, 0 0 3px #fffaf0;
+}
+
+#map-page #map-stage #route-stops li,
+#map-page #map-stage #route-stops li:hover,
+#map-page #map-stage #route-stops li:focus-within {
+  flex: 0 0 150px;
+  width: 150px;
+  min-height: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  text-align: center;
+}
+
+#map-page #map-stage #route-stops li::before,
+#map-page #map-stage #route-stops li::after {
+  content: none;
+  display: none;
+}
+
+#map-page #map-stage #route-stops img {
+  width: auto;
+  height: 66px;
+  max-width: 125px;
+  margin: auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#map-page #map-stage #route-stops a {
+  display: block;
+  color: var(--layout-ink);
+  font-size: 11px;
+  line-height: 1.3;
+  max-height: 2.6em;
+  overflow: hidden;
+}
+
+/* Existing item frames, typography and image treatments remain intact. */
+body:has(> #item-main) #item-main {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+#item-main #item-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  gap: 24px;
+  width: 100%;
+  height: auto;
+  min-height: 75vh;
+  max-width: none;
+  margin: 0;
+}
+
+#item-layout #item-media,
+#item-layout #item-info {
+  height: 75vh;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+#item-layout #item-info { padding: 8px 12px; }
+
+#item-info nav { display: flex; flex-wrap: wrap; gap: 8px; }
+
+#item-info [hidden],
+body #item-strip[hidden],
+body .indexslider[hidden] { display: none !important; }
+
+/* The strip's existing theme selectors now target this new wrapper too. */
+body #item-strip {
+  flex: none;
+  min-width: 0;
+  width: 100%;
+}
+
+body #item-strip .indexslider {
+  width: 100%;
+  margin: 0;
+}
+
+body #strip-bar { flex: none; }
+
+body #strip-toggle {
+  max-width: 100%;
+  padding: 10px 24px;
+}
+
+body > hr { display: none; }
+
+body > footer {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+}
+
+body > footer a { color: inherit; }
+
+@media (max-width: 900px) {
+  body:has(> #map-page) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body:has(> #map-page) #map-page {
+    display: flex !important;
+    flex-direction: column;
+    height: auto !important;
+    padding: 0 !important;
+    gap: 20px !important;
+  }
+
+  body:has(> #map-page) #map-stage {
+    flex: none !important;
+    height: 580px;
+    min-height: 0;
+  }
+
+  body:has(> #map-page) #map-side {
+    flex: none !important;
+    height: auto;
+    max-height: 75vh;
+    contain: none;
+  }
+
+  body > header { height: 240px; }
+
+  #item-main #item-layout { grid-template-columns: minmax(0, 1fr); }
+
+  #item-layout #item-media { height: 55vh; }
+
+  #item-layout #item-info { height: auto; overflow: visible; }
+}
+
+@media (max-width: 560px) {
+  body:has(> #map-page), body:has(> #item-main), body:is(:has(> main #documentation), :has(#preview-map)) { padding: 10px; gap: 14px; }
+  body:has(> #map-page) > header,
+  body:has(> #item-main) > header,
+  body:is(:has(> main #documentation), :has(#preview-map)) > header {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: 270px;
+    padding: 0 7px 7px;
+  }
+  body > header > p { grid-column: 1; grid-row: 1; }
+  body > header > div:first-of-type { grid-column: 1; grid-row: 2; }
+  body > header > div:last-of-type { grid-column: 1; grid-row: 3; justify-self: stretch !important; }
+  body > header #theme-select { width: 100% !important; }
+  #map-page #map-stage #map-svg { min-height: 220px; }
+  #item-main #item-layout { gap: 14px; padding: 14px; }
+  #item-layout #item-info { padding: 0; }
+}
+
+/* Themes 3 and 5: original image aspect ratios determine the masthead height.
+   Only the gradient fills its box; photographs use contain, never 100% 100%.
+   The native brand stays in the left title area; navigation runs along the foot. */
+html[data-theme="theme-3"] body:has(> #map-page),
+html[data-theme="theme-5"] body:has(> #map-page) {
+  grid-template-rows: min-content minmax(580px, calc(100vh - 280px)) auto;
+}
+
+html[data-theme="theme-3"] body:has(> #map-page) > header,
+html[data-theme="theme-3"] body:has(> #item-main) > header,
+html[data-theme="theme-3"] body:is(:has(> main #documentation), :has(#preview-map)) > header,
+html[data-theme="theme-5"] body:has(> #map-page) > header,
+html[data-theme="theme-5"] body:has(> #item-main) > header,
+html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: var(--masthead-ratio);
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-rows: auto;
+  padding: 0 8px 5px;
+}
+
+html[data-theme="theme-3"] body > header > p,
+html[data-theme="theme-5"] body > header > p {
+  position: absolute;
+  top: auto;
+  bottom: 38px;
+  left: 14px;
+  right: auto;
+  max-width: 26%;
+  padding: 0;
+  font-size: 9px !important;
+}
+
+html[data-theme="theme-3"] body > header > div:first-of-type,
+html[data-theme="theme-5"] body > header > div:first-of-type {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+html[data-theme="theme-3"] body > header > div:last-of-type,
+html[data-theme="theme-5"] body > header > div:last-of-type {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0 4px;
+}
+
+html[data-theme="theme-3"] body > header {
+  background-size: 100% 100%, contain;
+  background-position: center, center;
+}
+
+html[data-theme="theme-3"] body:has(#theme-select) > header::before {
+  top: 8px;
+  left: 14px;
+  font-size: 34px;
+  white-space: pre-line;
+}
+
+html[data-theme="theme-3"] body:has(#theme-select) > header::after,
+html[data-theme="theme-3"] body:has(> #item-main) > header::after {
+  content: "TELEFONI BIANCHI / NEOREALISMO\A SCIUSCIA / IL SIGNOR MAX / LADRI DI BICICLETTE";
+  white-space: pre-line;
+  top: 74px;
+  left: 18px;
+  right: auto;
+  width: 26%;
+  line-height: 1.4;
+  letter-spacing: .5px;
+  font-size: 7px;
+}
+
+/* Keep the film captions in the left title area, not above the theme menu. */
+html[data-theme="theme-3"] body:has(#theme-select) > header nav::before {
+  display: none;
+}
+
+html[data-theme="theme-3"] body > header > p { bottom: 10px; }
+
+html[data-theme="theme-5"] body:has(#theme-select) > header::before {
+  inset: 0;
+  border-radius: inherit;
+  background-size: contain;
+}
+
+html[data-theme="theme-5"] body:has(#theme-select) > header::after {
+  top: 8px;
+  font-size: 22px;
+}
+
+@media (min-width: 701px) and (max-width: 1600px) {
+  html[data-theme="theme-3"] { --masthead-ratio: 1440 / 240; }
+  html[data-theme="theme-5"] { --masthead-ratio: 1440 / 125; }
+}
+
+@media (min-width: 901px) {
+  html[data-theme="theme-5"] body:has(> #map-page) > header { --masthead-ratio: 1260 / 145; }
+}
+
+@media (min-width: 901px) and (max-width: 1600px) {
+  html[data-theme="theme-5"] body:has(> #map-page) > header { --masthead-ratio: 948 / 145; }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  html[data-theme="theme-5"] body:has(> #map-page) > header { --masthead-ratio: 680 / 145; }
+  html[data-theme="theme-3"] body:has(> #map-page) > header::before { font-size: 26px; }
+  html[data-theme="theme-3"] body:has(> #map-page) > header::after { top: 58px; font-size: 6px; }
+}
+
+@media (max-width: 700px) {
+  html[data-theme="theme-3"] { --masthead-ratio: 476 / 105; }
+  html[data-theme="theme-5"] { --masthead-ratio: 500 / 140; }
+  html[data-theme="theme-3"] body:has(#theme-select) > header::before { top: 4px; left: 8px; font-size: 22px; }
+  html[data-theme="theme-3"] body:has(#theme-select) > header::after,
+  html[data-theme="theme-3"] body:has(> #item-main) > header::after { top: 45px; left: 10px; width: 45%; font-size: 6px; }
+  html[data-theme="theme-5"] body:has(#theme-select) > header::after { top: 5px; font-size: 16px; }
+  html[data-theme="theme-3"] body > header > p,
+  html[data-theme="theme-5"] body > header > p { font-size: 8px !important; max-width: 45%; bottom: 34px; left: 8px; }
+  html[data-theme="theme-3"] body > header .site-links,
+  html[data-theme="theme-5"] body > header .site-links { font-size: 10px; gap: 8px !important; }
+  html[data-theme="theme-3"] body > header > div:first-of-type,
+  html[data-theme="theme-5"] body > header > div:first-of-type { padding: 3px; }
+  html[data-theme="theme-3"] body:has(#theme-select) > header #theme-select,
+  html[data-theme="theme-5"] body:has(#theme-select) > header #theme-select { width: 8rem !important; min-height: 30px; }
+}
+
+/* Theme 4 retains its compact 170px contact sheet, rather than the shared
+   240px masthead. This restores the earlier crop and film-edge composition. */
+html[data-theme="theme-4"] body:has(> #map-page) {
+  grid-template-rows: 170px minmax(580px, calc(100vh - 280px)) auto;
+}
+
+html[data-theme="theme-4"] body:has(> #map-page) > header,
+html[data-theme="theme-4"] body:has(> #item-main) > header,
+html[data-theme="theme-4"] body:is(:has(> main #documentation), :has(#preview-map)) > header {
+  height: 170px;
+}
+
+html[data-theme="theme-4"] body > header > p {
+  position: absolute;
+  left: 16px;
+  bottom: 10px;
+  max-width: 30%;
+  padding: 0;
+  font-size: 10px !important;
+}
+
+/* Luminous projection lettering stays legible over the monochrome stills. */
+html[data-theme="theme-4"] body > header > p,
+html[data-theme="theme-4"] body > header > div {
+  color: #fffdf3;
+  text-shadow: 0 1px 2px #000, 0 0 5px #000, 0 0 12px #000;
+  filter: brightness(1.35);
+  font-weight: 700;
+}
+
+html[data-theme="theme-4"] body:has(#theme-select) > header #theme-select {
+  color: #fffdf3;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000, 0 0 5px #000;
+}
+
+html[data-theme="theme-1"] {
+  --page-ink: #f8e7c4;
+  --page-font: "Theatre Bodoni", Georgia, serif;
+  --page-heading: "Theatre Cinzel", Georgia, serif;
+  --page-text-shadow: 0 1px 3px #210b14, 0 0 8px #210b14;
+  --home-art: url("../assets/img/themes/baroque-map-stage-left.svg"), url("../assets/img/themes/bibiena-stage-design.jpg");
+}
+html[data-theme="theme-2"] {
+  --page-ink: #553c30;
+  --page-font: "Libretto Bodoni", Georgia, serif;
+  --page-heading: "Libretto Bodoni", Georgia, serif;
+  --page-text-shadow: 0 1px 2px #fff9ec, 0 0 6px #fff9ec;
+}
+html[data-theme="theme-3"] {
+  --page-ink: #f8f1df;
+  --page-font: "Cinema Bodoni", Georgia, serif;
+  --page-heading: "Cinema Bodoni", Georgia, serif;
+  --page-text-shadow: 0 1px 2px #14251f, 0 0 6px #14251f;
+  --home-art: url("../assets/img/themes/cinema-weathered-paper.svg"), url("../assets/img/themes/cinema-memory-ballroom.png");
+}
+html[data-theme="theme-4"] {
+  --page-ink: #f3e7cc;
+  --page-font: Georgia, serif;
+  --page-heading: "Album Condensed", Impact, sans-serif;
+  --page-text-shadow: 0 1px 3px #080b0e, 0 0 7px #080b0e;
+  --home-art: url("../assets/img/themes/fellini-film-grain-soft.svg"), url("../assets/items/photo_lastrada_premiere.png");
+}
+html[data-theme="theme-5"] {
+  --page-ink: #713c73;
+  --page-font: Arial, sans-serif;
+  --page-heading: "Commedia Lilita", Arial, sans-serif;
+  --page-text-shadow: 0 1px 2px #f3fffa, 0 0 6px #f3fffa;
+  --home-art: url("../assets/img/themes/commedia-sapore-group-1983.jpg");
+  --home-art-size: cover;
+  --home-art-position: center center;
+  --home-art-repeat: no-repeat;
+  --home-art-opacity: .30;
+}
+html[data-theme="theme-6"] {
+  --page-ink: #d7f7f7;
+  --page-font: Arial, sans-serif;
+  --page-heading: "Future Display", Arial, sans-serif;
+  --page-text-shadow: 0 1px 3px #071426, 0 0 8px #071426;
+  --home-art: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-vr-entry-sequence.svg");
+  --home-art-size: 100% 700px, 100% auto;
+  --home-art-opacity: .50;
+}
+
+/* Home borrows the map's scenery as a quiet atmosphere, behind all content.
+   Separate opacity leaves the text, links and preview map fully opaque. */
+body:has(#preview-map) > main {
+  position: relative;
+  isolation: isolate;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+body:has(#preview-map) > main::before {
+  content: "";
+  position: absolute;
+  inset: 0 -20px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--home-art);
+  background-size: var(--home-art-size, auto 260px, 100% auto);
+  background-position: var(--home-art-position, right 4% top 160px, center top);
+  background-repeat: var(--home-art-repeat, no-repeat);
+  opacity: var(--home-art-opacity, .14);
+}
+
+html[data-theme="theme-5"] body:has(#preview-map) {
+  background-image: linear-gradient(135deg, #d5f3f1, #c5e9ed 62%, #f5dce8);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* The first seven Home elements end with the museum preview. The background
+   occupies those grid rows only, and fades before the following Items section. */
+html[data-theme="theme-2"] body:has(#preview-map) > main,
+html[data-theme="theme-3"] body:has(#preview-map) > main,
+html[data-theme="theme-5"] body:has(#preview-map) > main,
+html[data-theme="theme-6"] body:has(#preview-map) > main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-theme="theme-2"] body:has(#preview-map) > main::before,
+html[data-theme="theme-3"] body:has(#preview-map) > main::before,
+html[data-theme="theme-5"] body:has(#preview-map) > main::before,
+html[data-theme="theme-6"] body:has(#preview-map) > main::before {
+  grid-area: 1 / 1 / 8 / 2;
+  inset: 0 -20px;
+  mask-image: linear-gradient(transparent, #000 7%, #000 68%, transparent 100%);
+}
+html[data-theme="theme-2"] body:has(#preview-map) > main > a,
+html[data-theme="theme-3"] body:has(#preview-map) > main > a,
+html[data-theme="theme-5"] body:has(#preview-map) > main > a,
+html[data-theme="theme-6"] body:has(#preview-map) > main > a { justify-self: center; }
+
+/* Home-only photographed antique manuscripts fill the background.
+   The original collection ribbon remains entirely in theme-2.css. */
+html[data-theme="theme-2"] body:has(#preview-map) {
+  --page-ink: #593b29;
+  --page-text-shadow: 0 1px 2px #fff3d8, 0 0 6px #fff3d8;
+  background-color: #dec49c;
+  background-image: linear-gradient(110deg, #f3dfbdad, #e9d8bb9c),
+    url("../assets/img/themes/melodrama-dense-manuscripts.png");
+  /* Many small, softly overlapping photographic sheets, rather than giant pages. */
+  background-size: cover, 1600px auto;
+  background-repeat: no-repeat, repeat;
+  background-position: center, left top;
+  background-attachment: fixed;
+}
+html[data-theme="theme-2"] body:has(#preview-map) > main::before {
+  display: none;
+}
+
+/* Balance the engraved masthead with the photographic desk on Home only. */
+html[data-theme="theme-2"] body:has(#preview-map) > header {
+  filter: sepia(.22) contrast(.76) brightness(1.08);
+  border-color: #ab8e6b66;
+  box-shadow: none;
+}
+
+/* River / irregular comic panels. Only the atmosphere animates, not the page.
+   The word cloud grows inside its own clipped layer, leaving links usable. */
+html[data-theme="theme-5"] body:has(#preview-map) > main {
+  max-width: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main::before {
+  top: -48px;
+  left: -56px;
+  right: -56px;
+  background-image: url("../assets/img/themes/commedia-home-irregular-comic-quotes.png");
+  /* Fit the entire six-panel page; never crop its lower row to fill the width. */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center top;
+  opacity: .30;
+  animation: none;
+  mask-image: linear-gradient(#000 0%, #000 94%, #0009 100%);
+}
+/* Comic speech stays entirely in the decorative background layer. */
+html[data-theme="theme-5"] body:has(#preview-map) > main::after {
+  content: "";
+  position: absolute;
+  grid-area: 1 / 1 / 8 / 2;
+  inset: 0 -20px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("../assets/img/themes/commedia-home-bubble-stream-small.png");
+  background-size: 900px 234px;
+  background-repeat: repeat;
+  background-position: 0 center;
+  opacity: .14;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  animation: home-comedy-bubble-stream 22s linear infinite;
+}
+@keyframes home-comedy-bubble-stream {
+  from { background-position: 0 center; }
+  to { background-position: -900px center; }
+}
+/* TV-caption hierarchy: solid, weighty reading text above the quiet bubbles. */
+html[data-theme="theme-5"] body:has(#preview-map) > main p {
+  font-family: "Arial Rounded MT Bold", Arial, sans-serif;
+  font-size: clamp(19px, 1.55vw, 23px);
+  font-weight: 700;
+  line-height: 1.7;
+  color: #64335f;
+  text-shadow: -1px -1px 0 #fffbed, 1px -1px 0 #fffbed, -1px 1px 0 #fffbed, 1px 1px 0 #fffbed, 0 2px 5px #fffbed;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main h1,
+html[data-theme="theme-5"] body:has(#preview-map) > main h2 {
+  font-family: "Commedia Lilita", Impact, sans-serif;
+  color: #a52d79;
+  line-height: 1.2;
+  text-shadow: 2px 2px 0 #fffbed, -2px -2px 0 #fffbed, 0 3px 0 #77bfc5;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main h1 { font-size: clamp(34px, 3.5vw, 50px); }
+html[data-theme="theme-5"] body:has(#preview-map) > main h2 { font-size: clamp(28px, 2.6vw, 38px); }
+
+@media (max-width: 560px) {
+  html[data-theme="theme-5"] body:has(#preview-map) > main::before {
+    top: -34px;
+    left: -30px;
+    right: -30px;
+    background-size: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-5"] body:has(#preview-map) > main::after {
+    animation: none;
+    opacity: .18;
+  }
+}
+
+/* Full-width VR scenery: preserve both image edges instead of cover-cropping.
+   Extend only the decorative layer; text and map retain their content width. */
+html[data-theme="theme-6"] body:has(#preview-map) > main {
+  max-width: none;
+}
+html[data-theme="theme-6"] body:has(#preview-map) > main::before {
+  /* Include the main padding and header gap; reveal the image from its top. */
+  top: -48px;
+  left: -56px;
+  right: -56px;
+  background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor.png");
+  background-size: 100% 100%, 100% auto;
+  background-position: center top, center top;
+  opacity: .55;
+  mask-image: linear-gradient(#000 0%, #000 82%, transparent 100%);
+  animation: home-vr-first-memory 15s ease-in-out infinite;
+}
+/* River / same three memories and timing as the exhibition VR background.
+   Only scenery fades; the preview map, text and controls never change opacity. */
+html[data-theme="theme-6"] body:has(#preview-map) > main::after {
+  content: "";
+  position: absolute;
+  grid-area: 1 / 1 / 8 / 2;
+  top: -48px;
+  bottom: 0;
+  left: -56px;
+  right: -56px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor-2.png");
+  background-size: 100% 100%, 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(#000 0%, #000 82%, transparent 100%);
+  opacity: 0;
+  animation: home-vr-other-memories 15s ease-in-out infinite;
+}
+@keyframes home-vr-first-memory {
+  0%, 26%, 100% { opacity: .55; }
+  34%, 92% { opacity: 0; }
+}
+@keyframes home-vr-other-memories {
+  0%, 26% { opacity: 0; background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor-2.png"); }
+  34%, 59% { opacity: .55; background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor-2.png"); }
+  63% { opacity: 0; background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor-2.png"); }
+  63.01% { opacity: 0; background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor-3.png"); }
+  67%, 92% { opacity: .55; background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor-3.png"); }
+  100% { opacity: 0; background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor-3.png"); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-6"] body:has(#preview-map) > main::before { animation: none; }
+  html[data-theme="theme-6"] body:has(#preview-map) > main::after { display: none; }
+}
+@media (max-width: 560px) {
+  html[data-theme="theme-6"] body:has(#preview-map) > main::before,
+  html[data-theme="theme-6"] body:has(#preview-map) > main::after {
+    top: -34px;
+    left: -30px;
+    right: -30px;
+  }
+}
+
+/* Theme 3 has cool ink-blue/green shadows; Theme 4 keeps its warm charcoal. */
+html[data-theme="theme-3"] body:has(#preview-map) {
+  --page-ink: #ececdf;
+  --page-text-shadow: 0 1px 3px #071d23, 0 0 7px #071d23;
+  --layout-controls: #0b2529e8;
+  --layout-control-ink: #e4ebdf;
+  background-color: #091e26;
+  background-image: radial-gradient(ellipse at 22% 38%, #25473f88, transparent 65%),
+    radial-gradient(ellipse at 88% 56%, #213e5388, transparent 70%),
+    linear-gradient(135deg, #10292d, #0b1d2a 60%, #102e2b);
+  background-size: cover;
+}
+html[data-theme="theme-3"] body:has(#preview-map) > main::before {
+  top: -48px;
+  left: -56px;
+  right: -56px;
+  background-image: url("../assets/img/themes/cinema-home-two-worlds.png");
+  background-size: cover;
+  background-position: center;
+  opacity: .40;
+  filter: none;
+  mask-image: linear-gradient(#000 0%, #000 84%, transparent 100%);
+}
+html[data-theme="theme-3"] body:has(#preview-map) > main { max-width: none; }
+@media (max-width: 560px) {
+  html[data-theme="theme-3"] body:has(#preview-map) > main::before {
+    top: -34px;
+    left: -30px;
+    right: -30px;
+    background-size: auto 100%;
+  }
+}
+
+html[data-theme="theme-3"] body:has(> main #documentation) {
+  --page-ink: #ececdf;
+  --page-text-shadow: 0 1px 3px #071d23;
+  --layout-controls: #0b2529e8;
+  --layout-control-ink: #e4ebdf;
+  background-color: #10292d;
+  background-image: url("../assets/img/themes/cinema-about-poster.png"),
+    linear-gradient(135deg, #18382f, #102733 65%, #14382f);
+  background-size: 100% auto, cover;
+  background-position: center 240px, center;
+  background-repeat: no-repeat;
+}
+
+
+body:has(#preview-map) > main > p {
+  max-width: 46rem;
+  margin: 1rem auto 1.5rem;
+}
+body:has(#preview-map) #preview-map { margin: 25px auto !important; }
+body:has(#preview-map) > main > hr { opacity: .25; margin: 30px auto; max-width: 24rem; }
+
+html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header nav::before {
+  bottom: auto;
+  top: -40px;
+  left: 0;
+  width: 22%;
+  font-size: 5px;
+}
+
+/* Home/About retain the taller original TV composition; controls overlay it. */
+html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header {
+  aspect-ratio: auto;
+  height: calc((100vw - 55px) * 240 / 1850);
+  min-height: 0;
+}
+html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header::before {
+  bottom: 0;
+  background-image: url("../assets/img/themes/commedia-tv-hero-v6.png");
+  background-position: center top;
+  background-size: contain;
+}
+html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header::after {
+  top: 14px;
+  font-size: 30px;
+}
+html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header > p {
+  bottom: 38px;
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header {
+    height: calc((100vw - 35px) * 140 / 500);
+    min-height: 0;
+  }
+  html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header::before {
+    background-image: url("../assets/img/themes/commedia-tv-hero-v6-mobile.png");
+  }
+  html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header::after { font-size: 20px; }
+  html[data-theme="theme-5"] body:is(:has(> main #documentation), :has(#preview-map)) > header nav::before { display: none; }
+}
+
+/* About and Home: typography sits directly in the themed environment.
+   No opaque reading card; text shadows protect the letter edges. */
+body:is(:has(> main #documentation), :has(#preview-map)) > main {
+  width: 100%;
+  padding: 28px 36px !important;
+  color: var(--page-ink);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-shadow: var(--page-text-shadow);
+  font-family: var(--page-font);
+  font-size: 17px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+body:is(:has(> main #documentation), :has(#preview-map)) > main h1,
+body:is(:has(> main #documentation), :has(#preview-map)) > main h2,
+body:is(:has(> main #documentation), :has(#preview-map)) > main p,
+body:is(:has(> main #documentation), :has(#preview-map)) > main li {
+  color: inherit;
+}
+
+body:is(:has(> main #documentation), :has(#preview-map)) > main a,
+body:is(:has(> main #documentation), :has(#preview-map)) > main a:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body:is(:has(> main #documentation), :has(#preview-map)) > main h1 { font-family: var(--page-heading); font-size: 32px; line-height: 1.3; }
+body:is(:has(> main #documentation), :has(#preview-map)) > main h2 { font-family: var(--page-heading); font-size: 24px; line-height: 1.4; margin-top: 26px; }
+
+@media (max-width: 560px) {
+  body:is(:has(> main #documentation), :has(#preview-map)) > main { padding: 20px !important; font-size: 16px; }
+}
+
+/* About reads like an informal manuscript, with a clear rather than ornate hand. */
+html[data-theme="theme-2"] body:is(:has(> main #documentation), :has(#preview-map)) {
+  --page-ink: #50392b;
+  --page-font: "Libretto Hand", Georgia, serif;
+  --page-heading: "Libretto Script", Georgia, serif;
+  --page-text-shadow: 0 1px 1px #fff9ed;
+}
+html[data-theme="theme-2"] body:has(> main #documentation) {
+  gap: 0;
+  background-color: #f2e6cf;
+  /* Real fine paper photographed at high resolution, softened to writing-stock scale.
+     This is a visual material reference, not a dated nineteenth-century artifact. */
+  background-image: radial-gradient(ellipse at center, transparent 65%, #a9824920 100%),
+    linear-gradient(110deg, #fff6e4ad, #f1e1c2a6),
+    url("../assets/img/themes/melodrama-fine-writing-paper.jpg");
+  background-size: cover, cover, cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+html[data-theme="theme-2"] body:is(:has(> main #documentation), :has(#preview-map)) > main {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+html[data-theme="theme-2"] body:is(:has(> main #documentation), :has(#preview-map)) > main h1 { font-size: 48px; font-weight: 400; }
+html[data-theme="theme-2"] body:is(:has(> main #documentation), :has(#preview-map)) > main h2 { font-size: 38px; font-weight: 400; }
+@media (max-width: 560px) {
+  html[data-theme="theme-2"] body:is(:has(> main #documentation), :has(#preview-map)) > main { font-size: 22px; }
+}
+
+/* Formal contrasts of the cinema poster: dramatic Bodoni capitals and
+   condensed supporting titles. Reading paragraphs remain comfortably set. */
+html[data-theme="theme-3"] body:is(:has(> main #documentation), :has(#preview-map)) > main h1 {
+  font-family: "Cinema Bodoni", Georgia, serif;
+  font-size: clamp(40px, 4.8vw, 72px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 #a24a3f, 0 2px 5px #101c18;
+}
+html[data-theme="theme-3"] body:is(:has(> main #documentation), :has(#preview-map)) > main h2 {
+  font-family: "Cinema Bodoni", Georgia, serif;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+/* River / loose theatre studies falling above the existing letters.
+   Separate pseudo-elements leave every existing background list untouched.
+   No pointer events: links, reading and scrolling remain available. */
+html[data-theme="theme-2"] body:has(#preview-map)::before,
+html[data-theme="theme-2"] body:has(#preview-map)::after {
+  content: "";
+  position: fixed;
+  /* Overscan keeps tilted sheets inside their canvas until fully offscreen. */
+  inset: -50vh 0;
+  z-index: 3;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  opacity: .25;
+  filter: sepia(.35);
+  transform: perspective(1000px) rotateY(8deg) rotate(-4deg);
+  animation: libretto-falling-front 18s linear infinite;
+}
+
+/* River: the team's header has inline z-index: 3. Foreground must exceed it. */
+html[data-theme="theme-2"] body:has(#preview-map)::before {
+  z-index: 4;
+  background-image: url("../assets/img/themes/melodrama-lalla-roukh-1870.jpg"), url("../assets/img/themes/melodrama-manrico-1883.jpg"), url("../assets/img/themes/melodrama-stage-sketch.jpg"), url("../assets/img/themes/melodrama-romeo-juliette.png"), url("../assets/img/themes/melodrama-mimi-costume.jpg"), url("../assets/img/themes/melodrama-boheme-poster.png");
+  background-size: 175px auto, 128px auto, 235px auto, 160px auto, 145px auto, 140px auto;
+  background-position: 5% 5%, 82% 35%, 38% 75%, 57% 12%, 12% 60%, 66% 88%;
+  animation-delay: -5s;
+}
+
+html[data-theme="theme-2"] body:has(#preview-map)::after {
+  z-index: 1;
+  background-image: url("../assets/img/themes/melodrama-camelias.jpg"), url("../assets/img/themes/melodrama-playbill.jpg"), url("../assets/img/themes/melodrama-boheme-lovers.jpg");
+  background-size: 155px auto, 190px auto, 215px auto;
+  background-position: 94% 10%, 23% 67%, 66% 80%;
+  transform: perspective(1000px) rotateY(-10deg) rotate(5deg);
+  animation-name: libretto-falling-back;
+  animation-delay: -5s;
+}
+
+/* Each sheet wraps offscreen at its own time; front and back arrivals interleave. */
+@keyframes libretto-falling-front {
+  0% { background-position: 5% -15vh, 82% 30.1vh, 38% 75.2vh, 57% 97.75vh, 12% 142.85vh, 66% 187.95vh; }
+  0.999% { background-position: 5% -12.952vh, 82% 32.148vh, 38% 77.248vh, 57% 99.798vh, 12% 144.898vh, 66% 189.998vh; }
+  1% { background-position: 5% -12.95vh, 82% 32.15vh, 38% 77.25vh, 57% 99.8vh, 12% 144.9vh, 66% -15vh; }
+  22.999% { background-position: 5% 32.148vh, 82% 77.248vh, 38% 122.348vh, 57% 144.898vh, 12% 189.998vh, 66% 30.098vh; }
+  23% { background-position: 5% 32.15vh, 82% 77.25vh, 38% 122.35vh, 57% 144.9vh, 12% -15vh, 66% 30.1vh; }
+  44.999% { background-position: 5% 77.248vh, 82% 122.348vh, 38% 167.448vh, 57% 189.998vh, 12% 30.098vh, 66% 75.198vh; }
+  45% { background-position: 5% 77.25vh, 82% 122.35vh, 38% 167.45vh, 57% -15vh, 12% 30.1vh, 66% 75.2vh; }
+  55.999% { background-position: 5% 99.798vh, 82% 144.898vh, 38% 189.998vh, 57% 7.548vh, 12% 52.648vh, 66% 97.748vh; }
+  56% { background-position: 5% 99.8vh, 82% 144.9vh, 38% -15vh, 57% 7.55vh, 12% 52.65vh, 66% 97.75vh; }
+  77.999% { background-position: 5% 144.898vh, 82% 189.998vh, 38% 30.098vh, 57% 52.648vh, 12% 97.748vh, 66% 142.848vh; }
+  78% { background-position: 5% 144.9vh, 82% -15vh, 38% 30.1vh, 57% 52.65vh, 12% 97.75vh, 66% 142.85vh; }
+  99.999% { background-position: 5% 189.998vh, 82% 30.098vh, 38% 75.198vh, 57% 97.748vh, 12% 142.848vh, 66% 187.948vh; }
+  100% { background-position: 5% -15vh, 82% 30.1vh, 38% 75.2vh, 57% 97.75vh, 12% 142.85vh, 66% 187.95vh; }
+}
+
+@keyframes libretto-falling-back {
+  0% { background-position: 94% 7.55vh, 23% 52.65vh, 66% 120.3vh; }
+  33.999% { background-position: 94% 77.248vh, 23% 122.348vh, 66% 189.998vh; }
+  34% { background-position: 94% 77.25vh, 23% 122.35vh, 66% -15vh; }
+  66.999% { background-position: 94% 144.898vh, 23% 189.998vh, 66% 52.648vh; }
+  67% { background-position: 94% 144.9vh, 23% -15vh, 66% 52.65vh; }
+  88.999% { background-position: 94% 189.998vh, 23% 30.098vh, 66% 97.748vh; }
+  89% { background-position: 94% -15vh, 23% 30.1vh, 66% 97.75vh; }
+  100% { background-position: 94% 7.55vh, 23% 52.65vh, 66% 120.3vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-2"] body:has(#preview-map)::before,
+  html[data-theme="theme-2"] body:has(#preview-map)::after { display: none; }
+}
+
+/* Light projected into space: stronger glow on titles, restrained on prose. */
+html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main {
+  text-shadow: 0 0 4px #74e8e84d, 0 1px 3px #071426;
+}
+html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main h1,
+html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main h2 {
+  color: #e6ffff;
+  letter-spacing: .045em;
+  text-shadow: 0 0 3px #b7ffff, 0 0 12px #50dceaaa, 0 0 26px #7d7ad566, 0 4px 9px #020b18;
+  animation: home-holographic-type 5s ease-in-out infinite;
+}
+@keyframes home-holographic-type {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main h1,
+  html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main h2 { animation: none; }
+}
+
+/* Electronic reading text: a permanent cyan base under a passing scan light.
+   Background clipping illuminates glyphs only, without moving the paragraphs. */
+html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main p,
+html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main > nav:not(.indexslider),
+html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main #team ul {
+  font-family: "Future Mono", "Courier New", monospace;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: .015em;
+  color: #b9f3f6;
+  text-shadow: 0 0 5px #48dfe788, 0 0 12px #23a5c333;
+}
+@supports (background-clip: text) {
+  html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main p {
+    background-image: linear-gradient(100deg, #aee9ee 0%, #aee9ee 40%, #e6ffff 46%, #fff 49%, #78ffff 53%, #aee9ee 60%, #aee9ee 100%);
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: electronic-reading-scan 4.5s linear infinite;
+  }
+}
+@keyframes electronic-reading-scan {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@media (max-width: 560px) {
+  html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main p {
+    animation: none;
+    color: #b9f3f6;
+    background-image: none;
+  }
+}
+
+/* River / About as a film poster: real faces at the edges, existing copy as lead. */
+html[data-theme="theme-3"] body:has(> main #documentation) > main {
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.75;
+  text-shadow: 0 2px 4px #071e24, 0 0 12px #071e24;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main h1 {
+  font-size: clamp(42px, 6vw, 86px);
+  letter-spacing: -.045em;
+  margin: 32px 0 28px;
+  color: #f3e8cc;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  color: #d7e9dc;
+  margin: 38px 0 15px;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main section > p {
+  max-width: 38rem;
+  margin: 16px auto 28px;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main > nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 16px 0;
+  border-top: 1px solid #a8bfad66;
+  border-bottom: 1px solid #a8bfad66;
+  font-family: "Cinema Condensed", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) #team ul { justify-content: center; }
+@media (max-width: 560px) {
+  html[data-theme="theme-3"] body:has(> main #documentation) { background-size: auto 1600px, cover; }
+  html[data-theme="theme-3"] body:has(> main #documentation) > main { font-size: 18px; }
+}
+
+/* River / About: six period-specific reading formats, original copy and links.
+   Theme 3's poster above remains unchanged. No HTML or data edits. */
+body:has(> main #documentation) > main {
+  position: relative;
+  isolation: isolate;
+}
+body:has(> main #documentation) > main > nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 25px;
+  list-style: none;
+  padding: 12px 0;
+}
+body:has(> main #documentation) > main a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+/* 01: a ceremonial opera programme on a single warm paper sheet. */
+html[data-theme="theme-1"] body:has(> main #documentation) > main {
+  color: #633d2b;
+  background: url("../assets/img/themes/baroque-laid-paper.svg") center / 240px 240px repeat, #f6e8c6;
+  padding: 60px clamp(24px, 6vw, 90px) !important;
+  text-shadow: 0 1px #fff4d8;
+  text-align: center;
+  border: 5px double #bc9657;
+  font-size: 20px;
+}
+html[data-theme="theme-1"] body:has(> main #documentation) > main a {
+  color: #713743;
+  text-shadow: none;
+}
+html[data-theme="theme-1"] body:has(> main #documentation) > main h1 {
+  font: 400 clamp(32px, 4vw, 55px)/1.3 "Theatre Cinzel", Georgia, serif;
+  color: #782a39;
+}
+html[data-theme="theme-1"] body:has(> main #documentation) > main h2 {
+  padding-top: 38px;
+  background: url("../assets/img/themes/baroque-programme-flourish.svg") center top / 140px 30px no-repeat;
+  font-family: "Theatre Cinzel", Georgia, serif;
+  color: #782a39;
+  font-size: 27px;
+}
+html[data-theme="theme-1"] body:has(> main #documentation) #team ul { justify-content: center; }
+
+/* 02: a bound libretto; chapter headings, manuscript ink and quiet pen details. */
+html[data-theme="theme-2"] body:has(> main #documentation) > main {
+  counter-reset: libretto-chapter;
+  padding-bottom: 110px !important;
+  background: url("../assets/img/themes/melodrama-quill-ink.svg") right 30px bottom 10px / 120px 90px no-repeat;
+}
+html[data-theme="theme-2"] body:has(> main #documentation) > main h1 { text-align: center; }
+html[data-theme="theme-2"] body:has(> main #documentation) > main > section {
+  counter-increment: libretto-chapter;
+  padding-top: 15px;
+  margin-top: 24px;
+  border-top: 1px solid #8c654742;
+}
+html[data-theme="theme-2"] body:has(> main #documentation) > main > section h2::before {
+  content: counter(libretto-chapter, upper-roman) " / ";
+  font-family: "Libretto Bodoni", Georgia, serif;
+  font-size: .48em;
+  color: #9a6748;
+}
+
+/* 04: end credits projected in a dark auditorium, with the map's film reel. */
+html[data-theme="theme-4"] body:has(> main #documentation) {
+  --page-ink: #f4eddb;
+  --page-text-shadow: 0 1px 4px #000, 0 0 9px #000;
+  background: radial-gradient(ellipse at 50% 42%, #292b2a, #090c10 72%);
+}
+html[data-theme="theme-4"] body:has(> main #documentation) > main {
+  text-align: center;
+  padding: 65px 40px 85px !important;
+  font-size: 21px;
+  line-height: 1.9;
+  animation: about-credits-arrive 9s ease-out both;
+}
+html[data-theme="theme-4"] body:has(> main #documentation) > main::before,
+html[data-theme="theme-4"] body:has(> main #documentation) > main::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc((960px - 100vw) / 2);
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-theme="theme-4"] body:has(> main #documentation) > main::before {
+  background: url("../assets/img/themes/fellini-projection-reel.svg") center / cover;
+  opacity: .38;
+  mask-image: radial-gradient(ellipse, #000 30%, transparent 75%);
+}
+html[data-theme="theme-4"] body:has(> main #documentation) > main::after {
+  background: url("../assets/img/themes/fellini-film-grain-soft.svg") center / 230px 230px;
+  opacity: .10;
+  animation: about-projector-flicker 1.7s steps(3) infinite;
+}
+html[data-theme="theme-4"] body:has(> main #documentation) > main h1 {
+  font: 400 clamp(38px, 5vw, 64px)/1.3 "Album Condensed", Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+html[data-theme="theme-4"] body:has(> main #documentation) > main h2 {
+  font: 400 25px/1.4 "Album Condensed", Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #d4bf94;
+  margin-top: 50px;
+}
+html[data-theme="theme-4"] body:has(> main #documentation) > main section p {
+  max-width: 39rem;
+  margin: 20px auto;
+}
+html[data-theme="theme-4"] body:has(> main #documentation) #team ul {
+  flex-direction: column;
+  align-items: center;
+  gap: 20px !important;
+  font-size: 27px;
+  letter-spacing: .04em;
+}
+@keyframes about-credits-arrive {
+  from { transform: translateY(65px); opacity: .35; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes about-projector-flicker {
+  0%, 100% { opacity: .08; background-position: 0 0; }
+  35% { opacity: .13; background-position: 2px -3px; }
+  70% { opacity: .10; background-position: -3px 2px; }
+}
+
+/* 05: a television-comedy credit sequence, lively but stationary for reading. */
+html[data-theme="theme-5"] body:has(> main #documentation) {
+  background: linear-gradient(135deg, #c9f1ef, #f5d1e3 62%, #ccebef);
+}
+html[data-theme="theme-5"] body:has(> main #documentation) > main {
+  text-align: center;
+  font: 700 21px/1.8 "Arial Rounded MT Bold", Arial, sans-serif;
+  color: #71376d;
+  text-shadow: 1px 1px #fffce9, -1px -1px #fffce9;
+}
+html[data-theme="theme-5"] body:has(> main #documentation) > main::before {
+  content: "";
+  position: absolute;
+  inset: 0 -30px;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/img/themes/commedia-home-irregular-comic-quotes.png") center / contain no-repeat;
+  opacity: .12;
+  mask-image: radial-gradient(ellipse, transparent 25%, #000 85%);
+}
+html[data-theme="theme-5"] body:has(> main #documentation) > main h1 {
+  font: 400 clamp(36px, 5vw, 58px)/1.5 "Commedia Pacifico", cursive;
+  color: #c72c86;
+  text-shadow: 2px 2px #fff9d8, 3px 4px #81bec9;
+}
+html[data-theme="theme-5"] body:has(> main #documentation) > main h2 {
+  font: 400 33px/1.3 "Commedia Lilita", Arial, sans-serif;
+  color: #bf3185;
+  margin-top: 42px;
+}
+html[data-theme="theme-5"] body:has(> main #documentation) #team ul {
+  justify-content: center;
+  font-family: "Commedia Lilita", Arial, sans-serif;
+  font-size: 25px;
+}
+
+/* 06: a holographic archive; section numbers and slim light guides. */
+html[data-theme="theme-6"] body:has(> main #documentation) > main {
+  counter-reset: hologram-file;
+  background: url("../assets/img/themes/future-map-fireflies.svg") center / 100% 100%;
+}
+html[data-theme="theme-6"] body:has(> main #documentation) > main > section {
+  counter-increment: hologram-file;
+  border-left: 1px solid #70e7df66;
+  padding: 4px 0 8px 26px;
+  margin: 30px 0;
+}
+html[data-theme="theme-6"] body:has(> main #documentation) > main h1 {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-size: clamp(30px, 4vw, 50px);
+}
+html[data-theme="theme-6"] body:has(> main #documentation) > main h2 {
+  font-family: "Future Mono", monospace;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+html[data-theme="theme-6"] body:has(> main #documentation) > main h2::before {
+  content: counter(hologram-file, decimal-leading-zero) " / ";
+  font-size: .65em;
+  color: #88e9d6;
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-4"] body:has(> main #documentation) > main { padding: 35px 20px !important; font-size: 18px; }
+  html[data-theme="theme-4"] body:has(> main #documentation) > main::before,
+  html[data-theme="theme-4"] body:has(> main #documentation) > main::after { inset: 0 -10px; }
+  html[data-theme="theme-5"] body:has(> main #documentation) > main { font-size: 18px; }
+  html[data-theme="theme-5"] body:has(> main #documentation) > main::before { inset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-4"] body:has(> main #documentation) > main,
+  html[data-theme="theme-4"] body:has(> main #documentation) > main::after { animation: none; }
+}
+
+/* River / real theatrical drawings printed into the About paper margins.
+   Independent layer: the real paper, chapter rules and quill remain intact. */
+html[data-theme="theme-2"] body:has(> main #documentation) > main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(100vw - 40px);
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  /* Fit both dimensions: the bottom costumes must finish before the footer. */
+  background: url("../assets/img/themes/melodrama-about-stage-margins.png") center top / contain no-repeat;
+  mask-image: linear-gradient(#000 0%, #000 90%, transparent 100%);
+  opacity: .46;
+  filter: sepia(.25) saturate(.7);
+  mix-blend-mode: multiply;
+}
+@media (max-width: 900px) {
+  html[data-theme="theme-2"] body:has(> main #documentation) > main::before {
+    width: 100%;
+    background-size: contain;
+    opacity: .22;
+  }
+}
+
+/* River / About inherits Home's VR memories, in separate dimmed scenery layers.
+   Existing electronic text, file numbers, light guides and fireflies stay intact. */
+html[data-theme="theme-6"] body:has(> main #documentation) > main::before,
+html[data-theme="theme-6"] body:has(> main #documentation) > main::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  bottom: -25px;
+  left: 50%;
+  width: calc(100vw - 40px);
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background-size: 100% 100%, 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+  filter: brightness(.6) saturate(.85);
+  mask-image: linear-gradient(#000 0%, #000 80%, transparent 100%);
+}
+html[data-theme="theme-6"] body:has(> main #documentation) > main::before {
+  background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor.png");
+  animation: home-vr-first-memory 15s ease-in-out infinite;
+}
+html[data-theme="theme-6"] body:has(> main #documentation) > main::after {
+  background-image: url("../assets/img/themes/future-map-fireflies.svg"), url("../assets/img/themes/future-home-continuous-floor-2.png");
+  opacity: 0;
+  animation: home-vr-other-memories 15s ease-in-out infinite;
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-6"] body:has(> main #documentation) > main::before,
+  html[data-theme="theme-6"] body:has(> main #documentation) > main::after {
+    width: calc(100vw - 20px);
+    background-size: 100% 100%, auto 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-6"] body:has(> main #documentation) > main::before { animation: none; opacity: .45; }
+  html[data-theme="theme-6"] body:has(> main #documentation) > main::after { display: none; }
+}
+
+/* River / an exchange between two costume studies in the unused chapter space.
+   The same figures were removed from the outer margins, so nothing repeats. */
+html[data-theme="theme-2"] body:has(> main #documentation) #documentation {
+  position: relative;
+}
+html[data-theme="theme-2"] body:has(> main #documentation) #documentation::after {
+  content: "";
+  position: absolute;
+  inset: -12px 0 0 40%;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/img/themes/melodrama-about-dialogue-study.png") center / contain no-repeat;
+  mix-blend-mode: multiply;
+  filter: sepia(.2) saturate(.7);
+}
+@media (max-width: 560px) {
+  html[data-theme="theme-2"] body:has(> main #documentation) #documentation::after {
+    left: 55%;
+    opacity: .6;
+  }
+}
+
+/* River / About masthead shares the fine writing paper's ivory tone.
+   Tint only the image, leaving navigation text crisp and unchanged in size. */
+html[data-theme="theme-2"] body:has(> main #documentation) > header {
+  background-color: #f5ebd7;
+  background-image: linear-gradient(180deg, #f6edd95c 0%, #f8efde66 55%, #f2e6cfbf 85%, #f2e6cf 100%),
+    linear-gradient(90deg, #f2e6cfb3, #f2e6cf00 8%, #f2e6cf00 92%, #f2e6cfb3),
+    url("../assets/img/themes/melodrama-paper-narrative.png");
+  background-size: cover, cover, cover;
+  background-position: center, center, center 15%;
+  background-repeat: no-repeat;
+  background-blend-mode: normal, normal, luminosity;
+  border: 0;
+  box-shadow: none;
+}
+
+/* The annotations and controls belong to the manuscript, not separate labels. */
+html[data-theme="theme-2"] body:has(#theme-select) > header::before,
+html[data-theme="theme-2"] body:has(#theme-select) > header::after {
+  font-family: "Libretto Hand", Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: #78503b;
+  background: #f8efdd66;
+  border: 0;
+  box-shadow: none;
+}
+html[data-theme="theme-2"] body:has(#theme-select) > header > p,
+html[data-theme="theme-2"] body:has(#theme-select) > header .site-links,
+html[data-theme="theme-2"] body:has(#theme-select) > header #theme-select,
+html[data-theme="theme-2"] body:has(#theme-select) > header summary {
+  font-family: "Libretto Hand", Georgia, serif;
+  font-weight: 600;
+  color: #553d2e;
+  text-shadow: 0 1px 2px #fff5e5;
+}
+html[data-theme="theme-2"] body:has(#theme-select) > header > p { font-size: 20px !important; }
+html[data-theme="theme-2"] body:has(#theme-select) > header .site-links { font-size: 24px; }
+html[data-theme="theme-2"] body:has(#theme-select) > header #theme-select {
+  font-size: 22px;
+  background: #f8efdd66;
+  font-style: normal;
+}
+@media (max-width: 560px) {
+  html[data-theme="theme-2"] body:has(#theme-select) > header::before,
+  html[data-theme="theme-2"] body:has(#theme-select) > header::after { font-size: 16px; }
+  html[data-theme="theme-2"] body:has(#theme-select) > header > p { font-size: 16px !important; }
+  html[data-theme="theme-2"] body:has(#theme-select) > header .site-links { font-size: 20px; }
+}
+
+/* River / shared type roles across navigation and long reading in every theme.
+   Preserve each page's established sizes, colour effects and heading composition. */
+html[data-theme="theme-1"] { --reading-face: "Theatre Bodoni", Georgia, serif; --navigation-face: "Theatre Cinzel", Georgia, serif; }
+html[data-theme="theme-2"] { --reading-face: "Libretto Hand", Georgia, serif; --navigation-face: "Libretto Hand", Georgia, serif; }
+html[data-theme="theme-3"] { --reading-face: "Cinema Bodoni", Georgia, serif; --navigation-face: "Cinema Condensed", Arial, sans-serif; }
+html[data-theme="theme-4"] { --reading-face: Georgia, serif; --navigation-face: "Album Condensed", Impact, sans-serif; }
+html[data-theme="theme-5"] { --reading-face: "Arial Rounded MT Bold", Arial, sans-serif; --navigation-face: "Commedia Lilita", Arial, sans-serif; }
+html[data-theme="theme-6"] { --reading-face: "Future Mono", "Courier New", monospace; --navigation-face: "Future Mono", "Courier New", monospace; }
+
+html[data-theme] body:has(#theme-select) > header > p,
+html[data-theme] body:has(#theme-select) > header .site-links,
+html[data-theme] body:has(#theme-select) > header #theme-select {
+  font-family: var(--navigation-face);
+}
+html[data-theme] #item-info #item-text,
+html[data-theme] #item-info #item-room-intro,
+html[data-theme] #item-info > p,
+html[data-theme] #map-side #route-description,
+html[data-theme] #map-side #route-info > p,
+html[data-theme] #map-side .room-section p,
+html[data-theme] #map-side .room-transition,
+html[data-theme] #map-side #route-stops a {
+  font-family: var(--reading-face);
+}
+
+/* Handwritten libretto text stays large enough to read as continuous prose. */
+html[data-theme="theme-2"] #item-info #item-text,
+html[data-theme="theme-2"] #item-info #item-room-intro,
+html[data-theme="theme-2"] #item-info > p,
+html[data-theme="theme-2"] #map-side p,
+html[data-theme="theme-2"] #map-side li a,
+html[data-theme="theme-2"] #map-side label {
+  font-family: "Libretto Hand", Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+html[data-theme="theme-2"] #item-info h1,
+html[data-theme="theme-2"] #item-info h2,
+html[data-theme="theme-2"] #map-page #map-side h1,
+html[data-theme="theme-2"] #map-page #map-side h2 {
+  font-family: "Libretto Script", Georgia, serif;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+html[data-theme="theme-2"] #text-selector label,
+html[data-theme="theme-2"] #item-info button,
+html[data-theme="theme-2"] #map-side button {
+  font-family: "Libretto Hand", Georgia, serif;
+}
+html[data-theme="theme-2"] #map-page #map-side label span,
+html[data-theme="theme-2"] #map-page #map-side #start-link,
+html[data-theme="theme-2"] #map-page #route-stops a,
+html[data-theme="theme-2"] body .indexslider .index-slide a {
+  font-family: "Libretto Hand", Georgia, serif;
+  font-size: 20px;
+  line-height: 1.4;
+}
+@media (max-width: 560px) {
+  html[data-theme="theme-2"] #item-info #item-text,
+  html[data-theme="theme-2"] #item-info #item-room-intro,
+  html[data-theme="theme-2"] #item-info > p,
+  html[data-theme="theme-2"] #map-side p,
+  html[data-theme="theme-2"] #map-side li a,
+  html[data-theme="theme-2"] #map-side label { font-size: 21px; }
+}
+
+/* River / quieter handwritten scale on Home and item pages, with legible menus.
+   The About and map compositions retain their separately tuned typography. */
+html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header .site-links {
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: -1px -1px 1px #fff6e6, 1px -1px 1px #fff6e6, -1px 1px 1px #fff6e6, 1px 1px 1px #fff6e6, 0 0 6px #fff6e6;
+}
+html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header .site-links a {
+  color: #493124;
+  background: #fbf0dc66;
+  text-decoration-thickness: 1px;
+}
+html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header > p {
+  font-size: 17px !important;
+  text-shadow: 0 0 3px #fff8e8, 0 1px 1px #fff8e8;
+}
+html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header::before,
+html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header::after {
+  font-size: 16px;
+  background: #f8eddbb3;
+  color: #67432e;
+}
+html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header #theme-select {
+  font-size: 19px;
+  color: #493124;
+  background: #fbf0dcd9;
+  text-shadow: none;
+}
+html[data-theme="theme-2"] body:has(#preview-map) > header {
+  filter: none;
+  /* Home joins the actual letters beneath it through transparency;
+     it does not borrow About's uniform ivory sheet or desaturation. */
+  background-color: transparent;
+  background-image: url("../assets/img/themes/melodrama-home-paper-join.png");
+  /* A curated wide print: sharp central imagery, softly printed outer margins. */
+  height: auto;
+  aspect-ratio: 1850 / 420;
+  min-height: 0;
+  background-size: 100% auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: normal;
+  border: 0;
+  box-shadow: none;
+}
+html[data-theme="theme-2"] body:has(main #preview-map) > main { font-size: 21px; }
+html[data-theme="theme-2"] body:has(main #preview-map) > main h1 { font-size: clamp(32px, 3vw, 40px); }
+html[data-theme="theme-2"] body:has(main #preview-map) > main h2 { font-size: 32px; }
+html[data-theme="theme-2"] body:has(> #item-main) #item-info #item-text,
+html[data-theme="theme-2"] body:has(> #item-main) #item-info #item-room-intro,
+html[data-theme="theme-2"] body:has(> #item-main) #item-info > p { font-size: 20px; line-height: 1.6; }
+html[data-theme="theme-2"] body:has(> #item-main) #item-info h1 { font-size: clamp(30px, 3vw, 42px); }
+@media (max-width: 560px) {
+  html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header .site-links { font-size: 18px; }
+  html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header::before,
+  html[data-theme="theme-2"] body:is(:has(#preview-map), :has(> #item-main)) > header::after { font-size: 13px; }
+  html[data-theme="theme-2"] body:has(main #preview-map) > main { font-size: 20px; }
+}
+
+/* River / Home annotations are ink on the illustrated paper, not pasted labels. */
+html[data-theme="theme-2"] body:has(main #preview-map) > header::before,
+html[data-theme="theme-2"] body:has(main #preview-map) > header::after,
+html[data-theme="theme-2"] body:has(main #preview-map) > header > p,
+html[data-theme="theme-2"] body:has(main #preview-map) > header .site-links,
+html[data-theme="theme-2"] body:has(main #preview-map) > header .site-links a,
+html[data-theme="theme-2"] body:has(main #preview-map) > header #theme-select {
+  background: transparent;
+  text-shadow: none;
+  box-shadow: none;
+  color: #614331;
+  font-weight: 500;
+  mix-blend-mode: multiply;
+}
+html[data-theme="theme-2"] body:has(main #preview-map) > header::before,
+html[data-theme="theme-2"] body:has(main #preview-map) > header::after,
+html[data-theme="theme-2"] body:has(main #preview-map) > header #theme-select {
+  border: 0;
+}
+html[data-theme="theme-2"] body:has(main #preview-map) > header .site-links a {
+  text-decoration-color: #61433180;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+html[data-theme="theme-2"] body:has(main #preview-map) > header .site-links a:hover {
+  color: #873e34;
+  text-decoration-color: currentColor;
+}
+
+/* River / navigation shares the discreet paper-label treatment of DAL LIBRETTO. */
+html[data-theme="theme-2"] body:is(:has(> #item-main), :has(> #map-page)) > header .site-links {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 3px 9px;
+  background: #f8eddb73;
+  border: 0;
+  box-shadow: none;
+  font-size: 21px;
+}
+html[data-theme="theme-2"] body:is(:has(> #item-main), :has(> #map-page)) > header .site-links a {
+  color: #614331;
+  font-weight: 600;
+  background: transparent;
+  text-shadow: none;
+  text-decoration-color: #61433180;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+@media (max-width: 560px) {
+  html[data-theme="theme-2"] body:is(:has(> #item-main), :has(> #map-page)) > header .site-links {
+    font-size: 19px;
+    padding: 3px 7px;
+  }
+}
+
+/* River / isolate the Home theme control from overlapping printed poster text. */
+html[data-theme="theme-2"] body:has(main #preview-map) > header #theme-select {
+  background: #fff5e280;
+  color: #563a2a;
+  mix-blend-mode: normal;
+  text-shadow: none;
+  font-weight: 600;
+  padding: 4px 9px;
+  border: 0;
+  box-shadow: none;
+}
+html[data-theme="theme-2"] body:has(main #preview-map) > header::after {
+  background: #fff5e280;
+  mix-blend-mode: normal;
+  padding: 3px 8px;
+}
+
+/* River / readable native theme menus in all page layouts.
+   Only presentation changes: existing options, selection and theme JS stay intact. */
+html:is([data-theme="theme-3"], [data-theme="theme-4"], [data-theme="theme-5"]) body:has(#theme-select) > header #theme-select {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+html:is([data-theme="theme-3"], [data-theme="theme-4"], [data-theme="theme-5"]) body:has(#theme-select) > header #theme-select option {
+  font-family: var(--reading-face);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 7px 10px;
+  text-shadow: none;
+}
+
+/* River / navigation and theme control share one readable type scale. */
+html:is([data-theme="theme-3"], [data-theme="theme-4"], [data-theme="theme-5"]) body:has(#theme-select) > header .site-links {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+html:is([data-theme="theme-3"], [data-theme="theme-4"], [data-theme="theme-5"]) body:has(#theme-select) > header .site-links a {
+  font-size: inherit;
+}
+
+/* River / quiet page-end information: theme typography and a faint separator.
+   Keep auxiliary information readable without giving it an exhibition frame. */
+html[data-theme] body > footer {
+  position: relative;
+  padding: 24px 28px !important;
+  overflow-wrap: anywhere;
+  font-family: var(--reading-face);
+  font-size: 18px;
+  line-height: 1.55 !important;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--footer-rule);
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--footer-ink);
+}
+html[data-theme] body > footer > div {
+  align-items: center;
+  row-gap: 18px !important;
+}
+html[data-theme] body > footer h3 {
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+html[data-theme] body > footer a { text-underline-offset: 4px; }
+html[data-theme] body > footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+html[data-theme="theme-1"] { --footer-rule: #c5a36040; --footer-ink: #e3d1a9; }
+html[data-theme="theme-2"] { --footer-rule: #8a654c40; --footer-ink: #604635; }
+html[data-theme="theme-3"] { --footer-rule: #bacfc53d; --footer-ink: #c4d3ce; }
+html[data-theme="theme-4"] { --footer-rule: #c8c7bb33; --footer-ink: #cfccbf; }
+html[data-theme="theme-5"] { --footer-rule: #9d689a40; --footer-ink: #71376d; }
+html[data-theme="theme-6"] { --footer-rule: #75d7db38; --footer-ink: #add0d5; }
+html[data-theme="theme-1"] body > footer h3 { font-family: "Theatre Bodoni", Georgia, serif; }
+html[data-theme="theme-2"] body > footer h3 { font-family: "Libretto Script", Georgia, serif; }
+html[data-theme="theme-3"] body > footer h3 { font-family: "Cinema Bodoni", Georgia, serif; }
+html[data-theme="theme-4"] body > footer h3 { font-family: "Album Condensed", Arial, sans-serif; }
+html[data-theme="theme-5"] body > footer h3 { font-family: "Commedia Lilita", Arial, sans-serif; }
+html[data-theme="theme-6"] body > footer h3 { font-family: "Future Display", Arial, sans-serif; }
+@media (max-width: 560px) {
+  html[data-theme] body > footer { padding: 22px 16px !important; }
+}

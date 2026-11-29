@@ -834,7 +834,7 @@ body #map-page {
 
 /* The former decorative world ribbon now sits behind the real collection links. */
 
-body > .indexslider {
+body .indexslider {
   flex: 0 0 132px;
   height: 132px;
   min-height: 0;
@@ -964,7 +964,7 @@ body > .indexslider {
     font-size: 15px;
   }
 
-  body > .indexslider {
+  body .indexslider {
     flex-basis: 100px;
     height: 100px;
     margin: 0 12px 10px;
@@ -980,7 +980,7 @@ body > .indexslider {
     margin-top: 10px;
   }
 
-  body > .indexslider {
+  body .indexslider {
     flex-basis: 108px;
     height: 108px;
   }

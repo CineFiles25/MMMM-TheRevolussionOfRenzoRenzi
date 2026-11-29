@@ -913,7 +913,7 @@ body #map-page {
 
 /* The former static TV ribbon becomes a backdrop to the real moving objects. */
 
-body > .indexslider {
+body .indexslider {
   flex: 0 0 132px;
   height: 132px;
   min-height: 0;
@@ -1058,7 +1058,7 @@ body > .indexslider {
     font-size: 15px;
   }
 
-  body > .indexslider {
+  body .indexslider {
     flex-basis: 100px;
     height: 100px;
     margin: 0 12px 10px;
@@ -1082,7 +1082,7 @@ body > .indexslider {
     font-size: 24px;
   }
 
-  body > .indexslider {
+  body .indexslider {
     flex-basis: 108px;
     height: 108px;
   }
