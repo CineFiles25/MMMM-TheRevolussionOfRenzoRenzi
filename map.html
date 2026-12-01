@@ -11,8 +11,7 @@
   <link rel="stylesheet" href="css/theme-layout.css">
   <!-- Placeholder for the map tab switch; River should move this into the theme CSS. -->
   <style>
-    #map-side:has(#tab-room:checked) #panel-narrative,
-    #map-side:has(#tab-narrative:checked) #panel-room { display: none; }
+    .tab-input:not(:checked) ~ div { display: none; }
     .tab-input { position: absolute; opacity: 0; pointer-events: none; }
   </style>
 </head>
@@ -60,7 +59,7 @@
       <p id="map-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
       <div class="map-tab" style="margin: 0.5rem 0;">
-        <input type="radio" name="map-tab" id="tab-narrative" class="tab-input" checked>
+        <input type="checkbox" id="tab-narrative" class="tab-input">
         <label for="tab-narrative" style="display: block; text-align: center; padding: 0.4rem 0.6rem; border: 1px solid currentColor; cursor: pointer;">Browse by <strong>narrative</strong></label>
         <div id="panel-narrative">
           <fieldset id="itinerary-choice" style="border: 1px solid currentColor; margin: 0.5rem 0; padding: 0.3rem 0.6rem 0.5rem;">
@@ -77,7 +76,7 @@
       </div>
 
       <div class="map-tab" style="margin: 0.5rem 0;">
-        <input type="radio" name="map-tab" id="tab-room" class="tab-input">
+        <input type="checkbox" id="tab-room" class="tab-input">
         <label for="tab-room" style="display: block; text-align: center; padding: 0.4rem 0.6rem; border: 1px solid currentColor; cursor: pointer;">Browse by <strong>room</strong></label>
         <div id="panel-room">
           <fieldset id="room-choice" style="border: 1px solid currentColor; margin: 0.5rem 0; padding: 0.3rem 0.6rem 0.5rem;">

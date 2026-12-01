@@ -140,14 +140,11 @@
   }
 
   /**
-   * Room texts of the chosen narrative. In the order of the narrative, the FIRST item of a room
-   * shows the room's intro in #item-room-intro; the LAST item of a room (when another item follows)
-   * shows the room's transition text in #item-next-room. Both come from rooms[] in items.json.
+   * Room transition text of the chosen narrative: the LAST item of a room (when another item follows)
+   * shows the room's transition text in #item-next-room, from rooms[] in items.json.
    */
   function fillRoomTexts() {
-    const intro = $("item-room-intro");
     const nextRoom = $("item-next-room");
-    if (intro) { intro.hidden = true; intro.replaceChildren(); }
     if (nextRoom) { nextRoom.hidden = true; nextRoom.replaceChildren(); }
 
     const narrative = Exhibition.getNarrative(narrativeId);
@@ -159,18 +156,8 @@
     if (here < 0 || !room) return;
 
     const sameRoom = (s) => roomOf(s) === room;
-    const first = stops.findIndex(sameRoom);
     const last = stops.length - 1 - [...stops].reverse().findIndex(sameRoom);
 
-    if (intro && here === first && room.intro) {
-      const name = document.createElement("p");
-      const strong = document.createElement("strong");
-      strong.textContent = room.title;
-      name.appendChild(strong);
-      intro.append(name);
-      intro.insertAdjacentHTML("beforeend", Exhibition.formatText(room.intro));
-      intro.hidden = false;
-    }
     if (nextRoom && here === last && here < stops.length - 1 && room.transition) {
       nextRoom.innerHTML = Exhibition.formatInline(room.transition);
       nextRoom.hidden = false;

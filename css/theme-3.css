@@ -53,8 +53,9 @@ a:hover {
   color: #213a30;
 }
 
-a:focus-visible,
+a:focus-visible,
 button:focus-visible,
+.museum-button:focus-visible,
 select:focus-visible,
 input:focus-visible {
   outline: 3px solid #942f27;
@@ -161,6 +162,11 @@ header label {
   color: #282921;
   font-family: Arial, sans-serif;
   font-size: 12px;
+}
+
+#theme-select option {
+  background-color: #faf7ec;
+  color: #264138;
 }
 
 /* 3. Grid 明确划分两列：地图使用剩余空间，目录宽 330px。
@@ -280,7 +286,8 @@ body #map-page {
   text-transform: uppercase;
 }
 
-#map-page #itinerary-choice label {
+#map-page #itinerary-choice label,
+#map-page #room-choice label {
   display: flex;
   align-items: baseline;
   gap: 9px;
@@ -291,7 +298,8 @@ body #map-page {
   line-height: 1.4;
 }
 
-#map-page #itinerary-choice label:hover {
+#map-page #itinerary-choice label:hover,
+#map-page #room-choice label:hover {
   background-color: #e0d2b6;
 }
 
@@ -455,7 +463,8 @@ footer nav {
   gap: 12px;
 }
 
-button {
+button,
+.museum-button {
   min-height: 44px;
   padding: 8px 22px;
   border: 3px double #f5eedf;
@@ -466,8 +475,9 @@ button {
   font-size: 16px;
   cursor: pointer;
 }
-
-button:hover:not(:disabled) {
+
+button:hover:not(:disabled),
+.museum-button:hover:not(:disabled) {
   background-color: #942f27;
 }
 
@@ -513,17 +523,20 @@ button:disabled {
   text-shadow: 0 1px 3px #101815;
 }
 
-#map-page #itinerary-choice label {
+#map-page #itinerary-choice label,
+#map-page #room-choice label {
   transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
 
-#map-page #itinerary-choice label:has(input:checked) {
+#map-page #itinerary-choice label:has(input:checked),
+#map-page #room-choice label:has(input:checked) {
   border-left-color: #942f27;
   background-color: #e6e1d4;
   font-weight: bold;
 }
 
-#map-page #itinerary-choice label:focus-within {
+#map-page #itinerary-choice label:focus-within,
+#map-page #room-choice label:focus-within {
   outline: 2px solid #942f27;
   outline-offset: 2px;
 }
@@ -534,7 +547,8 @@ button:disabled {
 }
 
 #map-page #start-link,
-button {
+button,
+.museum-button {
   transition: background-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
 }
 
@@ -555,7 +569,8 @@ button {
 /* 只有具有鼠标悬停能力的设备才运行悬停效果，触屏不依赖 hover。 */
 
 @media (hover: hover) {
-  #map-page #itinerary-choice label:hover {
+  #map-page #itinerary-choice label:hover,
+  #map-page #room-choice label:hover {
     transform: translateX(3px);
   }
 
@@ -564,7 +579,8 @@ button {
   }
 
   #map-page #start-link:hover,
-  button:hover:not(:disabled) {
+  button:hover:not(:disabled),
+  .museum-button:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: 3px 4px 0 #bda77c;
   }
@@ -783,9 +799,11 @@ body > header::before {
   body > header,
   body > header::before,
   #map-page #itinerary-choice label,
+  #map-page #room-choice label,
   #map-side li a,
   #map-page #start-link,
   button,
+  .museum-button,
   #item-media img,
   #map-svg .marker-dot {
     transition: none;
@@ -796,9 +814,11 @@ body > header::before {
   }
 
   #map-page #itinerary-choice label:hover,
+  #map-page #room-choice label:hover,
   #map-side li a:hover,
   #map-page #start-link:hover,
   button:hover:not(:disabled),
+  .museum-button:hover:not(:disabled),
   #item-media img:hover {
     transform: none;
   }
@@ -971,12 +991,14 @@ header nav {
   line-height: 1.75;
 }
 
-#map-page #itinerary-choice label {
+#map-page #itinerary-choice label,
+#map-page #room-choice label {
   font-size: 15px;
   padding: 12px;
 }
 
-#map-page #itinerary-choice label:has(input:checked) {
+#map-page #itinerary-choice label:has(input:checked),
+#map-page #room-choice label:has(input:checked) {
   background: #213b32;
   color: #fff8e6;
   border-color: #afbeb4;

@@ -55,8 +55,9 @@ a:hover {
   color: #fff5dc;
 }
 
-a:focus-visible,
+a:focus-visible,
 button:focus-visible,
+.museum-button:focus-visible,
 select:focus-visible,
 input:focus-visible {
   outline: 3px solid #2e4b59;
@@ -135,6 +136,12 @@ header label {
   color: #302a22;
   font-family: Georgia, serif;
   font-size: 12px;
+}
+
+#theme-select option {
+  background-color: #fff4e3;
+  color: #624235;
+  font-family: Georgia, serif;
 }
 
 /* 2. 地图像夹在资料桌上的导览纸，目录像一张窄节目单。
@@ -261,7 +268,8 @@ body #map-page {
   text-align: center;
 }
 
-#map-page #itinerary-choice label {
+#map-page #itinerary-choice label,
+#map-page #room-choice label {
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -271,11 +279,13 @@ body #map-page {
   transition: background-color 200ms ease;
 }
 
-#map-page #itinerary-choice label:hover {
+#map-page #itinerary-choice label:hover,
+#map-page #room-choice label:hover {
   background-color: #ebd8bb;
 }
 
-#map-page #itinerary-choice label:has(input:checked) {
+#map-page #itinerary-choice label:has(input:checked),
+#map-page #room-choice label:has(input:checked) {
   color: #7c322b;
   background-color: #ead9b9;
   font-weight: 700;
@@ -486,7 +496,8 @@ footer nav {
   gap: 12px;
 }
 
-button {
+button,
+.museum-button {
   min-height: 44px;
   padding: 8px 20px;
   border: 3px double #504334;
@@ -498,8 +509,9 @@ button {
   cursor: pointer;
   transition: background-color 200ms ease, color 200ms ease;
 }
-
-button:hover:not(:disabled) {
+
+button:hover:not(:disabled),
+.museum-button:hover:not(:disabled) {
   background-color: #302a22;
   color: #fff5dc;
 }
@@ -611,10 +623,12 @@ button:disabled {
 
 @media (prefers-reduced-motion: reduce) {
   #map-page #itinerary-choice label,
+  #map-page #room-choice label,
   #map-page #start-link,
   #map-svg .marker-dot,
   #item-media img,
-  button {
+  button,
+    .museum-button {
     transition: none;
   }
 }
@@ -746,13 +760,15 @@ header nav {
   line-height: 1.8;
 }
 
-#map-page #itinerary-choice label {
+#map-page #itinerary-choice label,
+#map-page #room-choice label {
   padding: 13px 8px;
   font-size: 15px;
   line-height: 1.5;
 }
 
-#map-page #itinerary-choice label:has(input:checked) {
+#map-page #itinerary-choice label:has(input:checked),
+#map-page #room-choice label:has(input:checked) {
   border-left: 3px solid #7c322b;
   background: #d6bd922e;
 }
