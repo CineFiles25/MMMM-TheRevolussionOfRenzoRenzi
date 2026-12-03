@@ -1684,6 +1684,51 @@ html[data-theme="theme-4"] { --reading-face: Georgia, serif; --navigation-face: 
 html[data-theme="theme-5"] { --reading-face: "Arial Rounded MT Bold", Arial, sans-serif; --navigation-face: "Commedia Lilita", Arial, sans-serif; }
 html[data-theme="theme-6"] { --reading-face: "Future Mono", "Courier New", monospace; --navigation-face: "Future Mono", "Courier New", monospace; }
 
+/* Room cards shown on hover over the cover plan (see room-preview.css): colours and fonts of each theme. */
+html[data-theme] {
+  --room-card-face: var(--reading-face);
+  --room-card-title-face: var(--navigation-face);
+}
+html[data-theme="theme-1"] {
+  --room-card-bg: rgba(39, 13, 22, 0.97);
+  --room-card-text: #f8e7c4;
+  --room-card-title: #f8e7c4;
+  --room-card-border: #d7af68;
+}
+html[data-theme="theme-2"] {
+  --room-card-bg: rgba(243, 223, 189, 0.98);
+  --room-card-text: #302a22;
+  --room-card-title: #50392b;
+  --room-card-border: #50392b;
+}
+html[data-theme="theme-3"] {
+  --room-card-bg: rgba(9, 30, 38, 0.97);
+  --room-card-text: #ecece0;
+  --room-card-title: #ecece0;
+  --room-card-border: #ecece0;
+}
+html[data-theme="theme-4"] {
+  --room-card-bg: rgba(16, 19, 22, 0.97);
+  --room-card-text: #f3e7cc;
+  --room-card-title: #f3e7cc;
+  --room-card-border: #e0b36b;
+}
+html[data-theme="theme-5"] {
+  --room-card-bg: #fffbed;
+  --room-card-text: #352447;
+  --room-card-title: #a52d79;
+  --room-card-border: #713c73;
+  --room-card-radius: 60px;
+  --room-card-shadow: 16px 16px 0 #77bfc5;
+}
+html[data-theme="theme-6"] {
+  --room-card-bg: rgba(11, 24, 48, 0.96);
+  --room-card-text: #d7f7f7;
+  --room-card-title: #e6ffff;
+  --room-card-border: #61d5df;
+  --room-card-shadow: 0 0 60px rgba(80, 220, 234, 0.55);
+}
+
 html[data-theme] body:has(#theme-select) > header > p,
 html[data-theme] body:has(#theme-select) > header .site-links,
 html[data-theme] body:has(#theme-select) > header #theme-select {
@@ -1711,6 +1756,132 @@ html[data-theme="theme-5"] #how-to-visit li {
 }
 html[data-theme] .narratives [data-narrative-description] {
   font-size: 0.85rem;
+}
+html[data-theme="theme-5"] .narratives [data-narrative-description] {
+  font-size: 0.9rem;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main .narratives [data-narrative-description] p {
+  font-size: inherit;
+}
+
+/* Opening-page narrative cards: image and title, with the description behind "See more". */
+html[data-theme] .narratives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+html[data-theme] .narratives > article {
+  display: block;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+html[data-theme] .narratives figure {
+  margin: 0;
+}
+html[data-theme] .narratives h3 {
+  font-family: var(--page-heading);
+}
+
+/* Creator, type and date of an item page, as a small catalogue table. Rules, labels and text follow the theme. */
+html[data-theme] #item-info table.item-facts {
+  width: 100%;
+  margin: 0.4rem 0 0.8rem;
+  border-collapse: collapse;
+  font-family: var(--reading-face);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: left;
+  color: inherit;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+html[data-theme] #item-info table.item-facts th,
+html[data-theme] #item-info table.item-facts td {
+  padding: 0.35rem 0.6rem;
+  vertical-align: baseline;
+  text-align: left;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+html[data-theme] #item-info table.item-facts tr:first-child th,
+html[data-theme] #item-info table.item-facts tr:first-child td {
+  border-top: 0;
+}
+html[data-theme] #item-info table.item-facts th {
+  width: 26%;
+  font-family: var(--navigation-face);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-right: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+html[data-theme] #item-info table.item-facts tr:nth-child(even) {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+/* The handwriting face needs more size to stay readable. */
+html[data-theme="theme-2"] #item-info table.item-facts {
+  font-size: 1.25rem;
+}
+html[data-theme="theme-2"] #item-info table.item-facts th {
+  font-size: 1rem;
+}
+
+/* Quiet way back to the narratives, on the same line as the item context. */
+html[data-theme] .item-context-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+html[data-theme] .item-context-row #item-context {
+  margin: 0;
+}
+html[data-theme] a.back-to-narratives {
+  flex: none;
+  font-family: var(--navigation-face);
+  font-size: 0.8rem;
+  color: inherit;
+  opacity: 0.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+html[data-theme="theme-2"] a.back-to-narratives {
+  font-size: 1.05rem;
+}
+html[data-theme] a.back-to-narratives:hover,
+html[data-theme] a.back-to-narratives:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+}
+html[data-theme] .narratives img {
+  display: block;
+  margin: 0 auto 0.5rem;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 12rem;
+  border: 0;
+}
+html[data-theme] .narratives [data-narrative-description] {
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+html[data-theme] .narratives a.see-more {
+  display: inline-block;
+  margin: 0.4rem 0;
+  padding: 0.3rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--navigation-face);
+}
+html[data-theme] .narratives a.see-more:hover,
+html[data-theme] .narratives a.see-more:focus-visible {
+  text-decoration: underline;
 }
 
 /* Handwritten libretto text stays large enough to read as continuous prose. */

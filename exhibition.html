@@ -52,9 +52,19 @@
     <article id="item-layout">
       <div id="item-media" tabindex="0" role="region" aria-label="Media"></div>
       <div id="item-info" tabindex="0" role="region" aria-label="Text">
-        <p id="item-context"></p>
+        <div class="item-context-row">
+          <p id="item-context"></p>
+          <a class="back-to-narratives" href="index.html#narratives">Go back to narratives</a>
+        </div>
         <h1 id="item-title">Loading…</h1>
-        <p><strong id="item-creator"></strong> — <span id="item-type"></span> <span id="item-date"></span></p>
+        <table class="item-facts">
+          <caption class="sr-only">Item details</caption>
+          <tbody>
+            <tr><th scope="row">Creator</th><td id="item-creator"></td></tr>
+            <tr><th scope="row">Type</th><td id="item-type"></td></tr>
+            <tr><th scope="row">Date</th><td id="item-date"></td></tr>
+          </tbody>
+        </table>
         <div id="item-text" lang="en"></div>
         <fieldset id="text-selector">
           <legend class="sr-only">Text version</legend>

@@ -19,6 +19,7 @@
       element.innerHTML = Exhibition.formatText(narrative.description);
     });
     buildRoomPreview();
+    keepHashInView();
   } catch (err) {
     console.error("Could not initialize the index page:", err);
     descriptions.forEach((element) => {
@@ -26,6 +27,18 @@
     });
   }
 })();
+
+/**
+ * Links such as index.html#narratives are resolved before the theme stylesheet and the images have
+ * finished loading, so the target ends up far from the top. Once the page has settled, scroll to it again.
+ */
+function keepHashInView() {
+  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  const scrollToTarget = () => target.scrollIntoView();
+  scrollToTarget();
+  window.addEventListener("load", () => setTimeout(scrollToTarget, 300), { once: true });
+}
 
 /**
  * Room preview on the museum plan (#preview-map > #preview-rooms).

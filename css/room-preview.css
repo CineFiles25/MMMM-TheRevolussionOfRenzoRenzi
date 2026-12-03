@@ -54,9 +54,9 @@
   padding: 30px 60px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.94);
-  border: 8px solid #222;
-  border-radius: 28px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  border: 8px solid var(--room-card-border, #222);
+  border-radius: var(--room-card-radius, 28px);
+  box-shadow: var(--room-card-shadow, 0 30px 60px rgba(0, 0, 0, 0.35));
 }
 
 #preview-rooms .room-title {
@@ -127,14 +127,16 @@
 
 /* Legibility in every theme. The themes style every <p> of the page (blurred text-shadow, gradient text
    with a transparent colour, handwriting or mono fonts, tiny font sizes), which made the cards hard to
-   read. The cards (and the small-screen panel) are always dark text on white, in a plain font. */
+   read. The cards (and the small-screen panel) keep a flat, opaque look; each theme only picks the colours
+   and fonts through the --room-card-* variables (set in theme-layout.css). Without them the card is
+   dark text on white, in a plain font. */
 #preview-rooms .room-card-body,
 #preview-rooms .room-card-body *,
 #room-info,
 #room-info * {
-  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif !important;
-  color: #1b1b1b !important;
-  -webkit-text-fill-color: #1b1b1b !important;
+  font-family: var(--room-card-face, system-ui, "Segoe UI", Roboto, Arial, sans-serif) !important;
+  color: var(--room-card-text, #1b1b1b) !important;
+  -webkit-text-fill-color: var(--room-card-text, #1b1b1b) !important;
   background: none !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
@@ -147,7 +149,19 @@
 }
 
 #preview-rooms .room-card-body {
-  background: rgba(255, 255, 255, 0.97) !important;
+  background: var(--room-card-bg, rgba(255, 255, 255, 0.97)) !important;
+}
+
+#room-info {
+  background: var(--room-card-bg, rgba(255, 255, 255, 0.94)) !important;
+  border-color: var(--room-card-border, #222);
+}
+
+#preview-rooms .room-title,
+#room-info .room-info-title {
+  font-family: var(--room-card-title-face, var(--room-card-face, system-ui, "Segoe UI", Roboto, Arial, sans-serif)) !important;
+  color: var(--room-card-title, var(--room-card-text, #1b1b1b)) !important;
+  -webkit-text-fill-color: var(--room-card-title, var(--room-card-text, #1b1b1b)) !important;
 }
 
 #preview-rooms .room-card-body p,

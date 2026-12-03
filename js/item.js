@@ -56,7 +56,8 @@
     $("item-title").innerHTML = Exhibition.formatInline(item.title);
     $("item-creator").textContent = item.creator || "Unknown creator";
     $("item-type").textContent = meta.type || "unknown type";
-    $("item-date").textContent = meta.date ? `(${meta.date})` : "";
+    $("item-date").textContent = meta.date || "";
+    $("item-date").closest("tr").hidden = !meta.date;
     $("item-rights").textContent = meta.rights || "";
     $("item-rights").hidden = !meta.rights;
 
