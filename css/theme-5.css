@@ -120,7 +120,7 @@ header nav {
   align-items: center;
   gap: 12px;
   padding: 6px 12px;
-  border: 1px solid #a57a9b;
+  border: 0;
   border-radius: 15px;
   background-color: #fffced;
 }
@@ -702,7 +702,7 @@ header nav::before {
 
 body > header nav {
   background: #fffced9c;
-  border: 1px solid #87597e77;
+  border: 0;
   padding: 5px 10px;
   box-shadow: 0 1px 4px #82577619;
 }

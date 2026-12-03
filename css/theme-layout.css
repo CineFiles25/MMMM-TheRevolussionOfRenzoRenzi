@@ -36,8 +36,8 @@ html[data-theme="theme-3"] {
   --layout-surface: #faf7ec;
   --layout-ink: #264138;
   --layout-accent: #b4a17c;
-  --layout-controls: #faf7eceb;
-  --layout-control-ink: #264138;
+  --layout-controls: #14251fed;
+  --layout-control-ink: #f1eee3;
   --layout-header-ink: #faf7ec;
   --layout-header-shadow: 0 1px 3px #14251f;
 }
@@ -161,10 +161,8 @@ body > header .site-links {
   width: 100%;
   min-width: 0;
   padding: 0;
-  border: 0;
   border-image: none;
   border-radius: 0;
-  background: none;
   box-shadow: none;
   font-size: 12px;
   line-height: 1.4;
@@ -472,6 +470,8 @@ body > main .museum-button {
   box-sizing: border-box;
   line-height: normal;
   text-decoration: none !important;
+  position: relative;
+  z-index: 2;
 }
 
 body #strip-toggle {
@@ -966,8 +966,8 @@ html[data-theme="theme-6"] body:has(#preview-map) > main::after {
 html[data-theme="theme-3"] body:has(#preview-map) {
   --page-ink: #ececdf;
   --page-text-shadow: 0 1px 3px #071d23, 0 0 7px #071d23;
-  --layout-controls: #0b2529e8;
-  --layout-control-ink: #e4ebdf;
+  --layout-controls: #14251fed;
+  --layout-control-ink: #f1eee3;
   background-color: #091e26;
   background-image: radial-gradient(ellipse at 22% 38%, #25473f88, transparent 65%),
     radial-gradient(ellipse at 88% 56%, #213e5388, transparent 70%),
@@ -998,8 +998,8 @@ html[data-theme="theme-3"] body:has(#preview-map) > main { max-width: none; }
 html[data-theme="theme-3"] body:has(> main #documentation) {
   --page-ink: #ececdf;
   --page-text-shadow: 0 1px 3px #071d23;
-  --layout-controls: #0b2529e8;
-  --layout-control-ink: #e4ebdf;
+  --layout-controls: #14251fed;
+  --layout-control-ink: #f1eee3;
   background-color: #10292d;
   background-image: url("../assets/img/themes/cinema-about-poster.png"),
     linear-gradient(135deg, #18382f, #102733 65%, #14382f);
