@@ -135,8 +135,13 @@ header nav {
   align-items: center;
   gap: 14px;
   padding: 6px 12px;
-  border: 1px solid #b8b3a3;
-  background-color: #f1eee3;
+  border: 0;
+  background-color: #14251f;
+  color: #f1eee3;
+}
+
+header nav a {
+  color: #f1eee3;
 }
 
 header nav::before {
@@ -169,8 +174,8 @@ header label {
   border: 0;
   border-bottom: 1px solid #b8b3a3;
   border-radius: 0;
-  background-color: #f1eee3;
-  color: #282921;
+  background-color: #14251f;
+  color: #f1eee3;
   font-family: Arial, sans-serif;
   font-size: 12px;
 }

@@ -142,7 +142,7 @@ header nav {
   align-items: center;
   gap: 15px;
   padding: 6px 12px;
-  border: 1px solid #bfa05d;
+  border: 0;
   background-color: #491729;
   color: #f4e4bd;
 }

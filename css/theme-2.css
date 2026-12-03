@@ -126,7 +126,7 @@ header nav {
   align-items: center;
   gap: 12px;
   padding: 6px 10px;
-  border-top: 1px solid #ab9774;
+  border: 0;
   background-color: #f5eacf;
 }
 
