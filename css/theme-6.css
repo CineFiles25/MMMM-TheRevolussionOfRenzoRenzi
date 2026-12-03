@@ -240,7 +240,7 @@ body #map-page {
 }
 
 #map-side::before {
-  content: "STORY ENGINE / 06";
+  content: "";
   display: block;
   margin-bottom: 12px;
   font: 10px "Future Mono", monospace;
@@ -333,7 +333,7 @@ body #map-page {
    使用普通文档流，必须滑到目录最底部才看到，不覆盖链接。 */
 
 #map-side::after {
-  content: "OLTRE LO SCHERMO / MEMORIE CONDIVISE";
+  content: "";
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -658,7 +658,7 @@ body #map-page {
 }
 
 #map-stage::before {
-  content: "2035 / SPAZIO NARRATIVO — RENZO RENZI";
+  content: "";
   padding: 4px 0 11px;
   font-size: 10px;
   letter-spacing: .1em;
@@ -784,7 +784,7 @@ body #map-page {
 }
 
 #route-stops li::before {
-  content: counter(scene, decimal-leading-zero);
+  content: "";
   position: absolute;
   top: 15px;
   left: 10px;
@@ -925,7 +925,7 @@ body .indexslider {
   }
 
   body > header::before {
-    content: "CINEMA\A SENZA SCHERMO";
+    content: "";
   }
 
   header nav {
@@ -1080,7 +1080,7 @@ body > header #theme-select:focus-visible {
 }
 
 #map-page #map-side::after {
-  content: "MEMORIE DA ABITARE / CINEMA 2035";
+  content: "";
   height: 260px;
   padding: 14px 10px;
   margin-top: 26px;

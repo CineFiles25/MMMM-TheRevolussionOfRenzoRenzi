@@ -177,7 +177,7 @@ body #map-page {
 }
 
 #map-stage::before {
-  content: "CH 05 / LA MAPPA DELLA MOSTRA";
+  content: "";
   flex-shrink: 0;
   padding: 0 5px 10px;
   color: #963465;
@@ -338,7 +338,7 @@ input[type="radio"] {
 /* 侧栏底部使用真实的 Fantozzi 开车剧照。 */
 
 #map-side::after {
-  content: "FANTOZZI / MEMORIA DI CINEMA";
+  content: "";
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -855,7 +855,7 @@ body #map-page {
 }
 
 #route-stops li::before {
-  content: counter(channel, decimal-leading-zero);
+  content: "";
   position: absolute;
   left: 9px;
   top: 14px;

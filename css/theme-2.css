@@ -376,7 +376,7 @@ input[type="radio"] {
 }
 
 #map-side::after {
-  content: "Musetta e Marcello · Rodolfo e Mimì\A La Bohème / illustrazione, 1897";
+  content: "";
   white-space: pre-line;
   display: flex;
   align-items: flex-end;
@@ -806,7 +806,7 @@ header nav {
 }
 
 #route-stops li::before {
-  content: counter(playbill, upper-roman);
+  content: "";
   position: absolute;
   top: 14px;
   left: 7px;
@@ -1061,7 +1061,7 @@ body .indexslider .index-slide:nth-child(4n/**/+3)::after {
    Flourished script is reserved for the short, mixed-case programme heading. */
 
 #map-stage::before {
-  content: "Renzo Renzi / Itinerario della mostra";
+  content: "";
   font-family: "Libretto Bodoni", Georgia, serif;
   font-size: 20px;
   font-style: italic;
@@ -1075,11 +1075,24 @@ body .indexslider .index-slide:nth-child(4n/**/+3)::after {
 }
 
 #map-side::before {
-  content: "Renzo Renzi\A Programma della mostra\A Itinerari e opere";
+  content: "";
   font-family: "Libretto Script", Georgia, serif;
   font-size: 31px;
   line-height: 1.35;
   color: #734a40;
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding: 0 5px;
+}
+
+html[data-theme="theme-2"] #map-page #map-side {
+  padding-top: 8px;
+}
+
+#map-page #map-side h1 {
+  padding: 12px 0;
+  margin-bottom: 18px;
+  border-bottom: 4px double #705446;
 }
 
 #map-page #map-side h1,
@@ -1187,7 +1200,7 @@ body .indexslider .index-caption {
 
 #map-side .room-section::after,
 #map-side .room-section:nth-of-type(even)::after {
-  content: "Appunti di scena";
+  content: "";
   display: block;
   position: absolute;
   top: auto;
@@ -1211,15 +1224,15 @@ body .indexslider .index-caption {
 }
 
 #map-side .room-section:nth-of-type(4n/**/+2)::after {
-  content: "Parole e musica";
+  content: "";
 }
 
 #map-side .room-section:nth-of-type(4n/**/+3)::after {
-  content: "Studio del gesto";
+  content: "";
 }
 
 #map-side .room-section:nth-of-type(4n/**/+4)::after {
-  content: "Prove di scena";
+  content: "";
 }
 
 #map-stage #map-svg {

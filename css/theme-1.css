@@ -200,7 +200,7 @@ body #map-page {
 }
 
 #map-stage::before {
-  content: "La scena della mostra";
+  content: "";
   flex-shrink: 0;
   color: #6b2636;
   font-family: "Theatre Cinzel", Georgia, serif;
@@ -254,7 +254,7 @@ body #map-page {
 }
 
 #map-side::before {
-  content: "❦  IL PROGRAMMA  ❦";
+  content: "";
   display: block;
   margin-bottom: 12px;
   color: #d5b56f;
@@ -371,7 +371,7 @@ input[type="radio"] {
 }
 
 #map-side::after {
-  content: "Scenografie · Galli Bibiena";
+  content: "";
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -843,7 +843,7 @@ header nav {
 }
 
 #route-stops li::before {
-  content: counter(opera-stop, upper-roman);
+  content: "";
   position: absolute;
   left: 6px;
   top: 15px;

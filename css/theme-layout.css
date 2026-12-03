@@ -605,7 +605,7 @@ html[data-theme="theme-3"] body:has(#theme-select) > header::before {
 
 html[data-theme="theme-3"] body:has(#theme-select) > header::after,
 html[data-theme="theme-3"] body:has(> #item-main) > header::after {
-  content: "TELEFONI BIANCHI / NEOREALISMO\A SCIUSCIA / IL SIGNOR MAX / LADRI DI BICICLETTE";
+  content: "";
   white-space: pre-line;
   top: 74px;
   left: 18px;
@@ -1371,7 +1371,7 @@ html[data-theme="theme-2"] body:has(> main #documentation) > main > section {
   border-top: 1px solid #8c654742;
 }
 html[data-theme="theme-2"] body:has(> main #documentation) > main > section h2::before {
-  content: counter(libretto-chapter, upper-roman) " / ";
+  content: "";
   font-family: "Libretto Bodoni", Georgia, serif;
   font-size: .48em;
   color: #9a6748;
@@ -1500,7 +1500,7 @@ html[data-theme="theme-6"] body:has(> main #documentation) > main h2 {
   letter-spacing: .06em;
 }
 html[data-theme="theme-6"] body:has(> main #documentation) > main h2::before {
-  content: counter(hologram-file, decimal-leading-zero) " / ";
+  content: "";
   font-size: .65em;
   color: #88e9d6;
 }
@@ -2038,6 +2038,27 @@ body:has(#preview-map) > main > section > p {
 @media (min-width: 701px) {
   html:is([data-theme="theme-3"], [data-theme="theme-5"]) body:has(#theme-select) > header {
     min-height: 170px !important;
+  }
+}
+
+/* Map pages keep the three-column header: title left, nav centred, picker right. */
+@media (min-width: 701px) {
+  html[data-theme="theme-3"] body:has(> #map-page) > header,
+  html[data-theme="theme-5"] body:has(> #map-page) > header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+}
+
+/* Between 701px and 1100px the nav and theme picker shrink so they fit beside the title. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  html[data-theme="theme-3"] body:has(> #map-page) > header .site-links,
+  html[data-theme="theme-5"] body:has(> #map-page) > header .site-links {
+    font-size: 14px;
+  }
+  html[data-theme="theme-3"] body:has(> #map-page) > header #theme-select,
+  html[data-theme="theme-5"] body:has(> #map-page) > header #theme-select {
+    font-size: 14px;
+    width: 8rem !important;
   }
 }
 

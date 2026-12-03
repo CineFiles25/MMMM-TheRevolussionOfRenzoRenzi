@@ -224,7 +224,7 @@ body #map-page {
 }
 
 #map-side::before {
-  content: "REEL 04 / INDICE DELL’ALBUM";
+  content: "";
   display: block;
   margin-bottom: 15px;
   font-family: "Album Mono", monospace;
@@ -901,7 +901,7 @@ body .indexslider {
 }
 
 #map-stage::before {
-  content: "04 / PROIEZIONE — FELLINI × RENZI";
+  content: "";
   padding: 5px 0 10px;
   border-bottom: 1px solid #9b927a;
   font-size: 10px;
@@ -1025,7 +1025,7 @@ body .indexslider {
 }
 
 #route-stops li::before {
-  content: counter(film-frame, decimal-leading-zero);
+  content: "";
   position: absolute;
   left: 9px;
   top: 15px;
