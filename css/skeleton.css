@@ -41,6 +41,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: cent
 .item-pdf-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .item-pdf-viewport { flex: 1 1 auto; min-height: 0; overflow: auto; }
 .item-pdf-viewport canvas { display: block; margin: auto; }
+#item-media .item-pdf-viewport img { display: block; margin: 0 auto; max-width: none; max-height: none; height: auto; object-fit: initial; }
 #item-context { margin: 0 0 0.5rem; }
 #item-title { margin-top: 0; }
 
