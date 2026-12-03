@@ -1689,6 +1689,9 @@ html[data-theme] body:has(#theme-select) > header .site-links,
 html[data-theme] body:has(#theme-select) > header #theme-select {
   font-family: var(--navigation-face);
 }
+html[data-theme] #text-selector label {
+  font-family: var(--navigation-face);
+}
 html[data-theme] #item-info #item-text,
 html[data-theme] #item-info #item-room-intro,
 html[data-theme] #item-info > p,
