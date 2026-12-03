@@ -11,8 +11,90 @@
   ],
   "items": [
     {
-      "id": "caricature_fellini_renzi",
+      "id": "book_il_primo_fellini",
       "order": 1,
+      "title": "*La Strada*{it} (screenplay)",
+      "creator": "Federico Fellini",
+      "metadata": {
+        "subject": "Screenplays; Italian cinema; Neorealism; Federico Fellini; Lo sceicco bianco; I vitelloni; La strada; Il bidone",
+        "publisher": "Cappelli Editore",
+        "contributor": "Renzo Renzi; Liliana Betti; Eschilo Tarquini | Introduction by Renzo Renzi; edited by Liliana Betti and Eschilo Tarquini; screenplays by Federico Fellini",
+        "date": "1969",
+        "type": "Book",
+        "format": "326 p. : ill. ; 25 cm",
+        "source": null,
+        "language": "it",
+        "relation": "lo_sceicco_bianco_film; i_vitelloni_film; la_strada_film; il_bidone_film",
+        "coverage": "Bologna",
+        "rights": "© Cappelli Editore",
+        "standard": "ISBD(G)",
+        "other_title_information": "Lo sceicco bianco; I vitelloni; La strada; Il bidone. From Subject to Film",
+        "series": "From Subject to Film. Retrospective series, 1",
+        "extent": "326 p. : ill. ; 25 cm",
+        "dimensions": null,
+        "physical_description": null,
+        "colour": null,
+        "sound": null,
+        "duration": null,
+        "length": null,
+        "inscription": null,
+        "institution": null,
+        "collection": null,
+        "current_location": null,
+        "depicted_event": null,
+        "depicted_place": null,
+        "inventory_number": null,
+        "catalogue_number": null,
+        "identifiers": null,
+        "archival_description": null,
+        "edition": null,
+        "pages": null,
+        "conditions_governing_access": null,
+        "conditions_governing_reproduction": null
+      },
+      "images": [
+        "assets/items/La strada pagg. 209_244.pdf"
+      ],
+      "poster": "assets/items/la_strada_pag_8.png",
+      "texts": [
+        {
+          "voice": "museum",
+          "length": "medium",
+          "competence": "average",
+          "audience": "general adult",
+          "lang": "en",
+          "content": "Films begin on a page before going to the screen. Published in 1969, *Il primo Fellini*{it} brings together the screenplays of four films by Federico Fellini, including *La strada*{it}. Renzo Renzi wrote the introduction, while Liliana Betti and Eschilo Tarquini edited the volume.\n\nThe book invites us to explore cinema through writing: a scene can be read, imagined and then compared with the film. In this exhibition, a selected sequence from *La strada*{it} offers one way into that conversation between page and screen.",
+          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
+        },
+        {
+          "voice": "archival",
+          "length": "long",
+          "competence": "advanced",
+          "audience": "scholar",
+          "lang": "en",
+          "content": "Published by Cappelli in Bologna in 1969, *Il primo Fellini*{it} gathers the screenplays of *Lo sceicco bianco*{it}, *I vitelloni*{it}, *La strada*{it} and *Il bidone*{it}. Federico Fellini is credited with the screenplays, Liliana Betti and Eschilo Tarquini as editors, and Renzo Renzi with the introduction. The illustrated volume runs to 326 pages and measures 25 centimetres.\n\nIt is the first volume of a retrospective series, *From Subject to Film*. Its focus on scripts relates to Renzi's interest in the documents behind filmmaking. Readers can compare the published writing with the films while keeping the book's 1969 publication date distinct from their production dates.",
+          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
+        },
+        {
+          "voice": "renzo",
+          "length": "very brief",
+          "competence": "introductory",
+          "audience": "young",
+          "lang": "en",
+          "content": "What does a film look like before we watch it? Let me show you.\nThis book brings four Fellini screenplays onto the page.\nI wrote the introduction. The screen can wait a moment.",
+          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
+        }
+      ],
+      "mapPosition": {
+        "area": "room-3",
+        "x": 34.6,
+        "y": 63.4
+      },
+      "externalLinks": []
+    },
+    {
+      "id": "caricature_fellini_renzi",
+      "order": 2,
       "title": "Caricature of Renzi by Fellini",
       "creator": "Federico Fellini",
       "metadata": {
@@ -95,88 +177,6 @@
       "_todo": [
         "copy-editing note from text_grid.md: Italian inscription (tentative transcription): *Cosa aspetta Federico a fare la rivolussione?* — “What is Federico waiting for to make the revolution?” The catalogue gives the English title “Fellini caricature”; the inscription's exact spelling should be checked against the original."
       ],
-      "externalLinks": []
-    },
-    {
-      "id": "book_il_primo_fellini",
-      "order": 2,
-      "title": "*La Strada*{it} (screenplay)",
-      "creator": "Federico Fellini",
-      "metadata": {
-        "subject": "Screenplays; Italian cinema; Neorealism; Federico Fellini; Lo sceicco bianco; I vitelloni; La strada; Il bidone",
-        "publisher": "Cappelli Editore",
-        "contributor": "Renzo Renzi; Liliana Betti; Eschilo Tarquini | Introduction by Renzo Renzi; edited by Liliana Betti and Eschilo Tarquini; screenplays by Federico Fellini",
-        "date": "1969",
-        "type": "Book",
-        "format": "326 p. : ill. ; 25 cm",
-        "source": null,
-        "language": "it",
-        "relation": "lo_sceicco_bianco_film; i_vitelloni_film; la_strada_film; il_bidone_film",
-        "coverage": "Bologna",
-        "rights": "© Cappelli Editore",
-        "standard": "ISBD(G)",
-        "other_title_information": "Lo sceicco bianco; I vitelloni; La strada; Il bidone. From Subject to Film",
-        "series": "From Subject to Film. Retrospective series, 1",
-        "extent": "326 p. : ill. ; 25 cm",
-        "dimensions": null,
-        "physical_description": null,
-        "colour": null,
-        "sound": null,
-        "duration": null,
-        "length": null,
-        "inscription": null,
-        "institution": null,
-        "collection": null,
-        "current_location": null,
-        "depicted_event": null,
-        "depicted_place": null,
-        "inventory_number": null,
-        "catalogue_number": null,
-        "identifiers": null,
-        "archival_description": null,
-        "edition": null,
-        "pages": null,
-        "conditions_governing_access": null,
-        "conditions_governing_reproduction": null
-      },
-      "images": [
-        "assets/items/La strada pagg. 209_244.pdf"
-      ],
-      "poster": "assets/items/la_strada_pag_8.png",
-      "texts": [
-        {
-          "voice": "museum",
-          "length": "medium",
-          "competence": "average",
-          "audience": "general adult",
-          "lang": "en",
-          "content": "Films begin on a page before going to the screen. Published in 1969, *Il primo Fellini*{it} brings together the screenplays of four films by Federico Fellini, including *La strada*{it}. Renzo Renzi wrote the introduction, while Liliana Betti and Eschilo Tarquini edited the volume.\n\nThe book invites us to explore cinema through writing: a scene can be read, imagined and then compared with the film. In this exhibition, a selected sequence from *La strada*{it} offers one way into that conversation between page and screen.",
-          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
-        },
-        {
-          "voice": "archival",
-          "length": "long",
-          "competence": "advanced",
-          "audience": "scholar",
-          "lang": "en",
-          "content": "Published by Cappelli in Bologna in 1969, *Il primo Fellini*{it} gathers the screenplays of *Lo sceicco bianco*{it}, *I vitelloni*{it}, *La strada*{it} and *Il bidone*{it}. Federico Fellini is credited with the screenplays, Liliana Betti and Eschilo Tarquini as editors, and Renzo Renzi with the introduction. The illustrated volume runs to 326 pages and measures 25 centimetres.\n\nIt is the first volume of a retrospective series, *From Subject to Film*. Its focus on scripts relates to Renzi's interest in the documents behind filmmaking. Readers can compare the published writing with the films while keeping the book's 1969 publication date distinct from their production dates.",
-          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
-        },
-        {
-          "voice": "renzo",
-          "length": "very brief",
-          "competence": "introductory",
-          "audience": "young",
-          "lang": "en",
-          "content": "What does a film look like before we watch it? Let me show you.\nThis book brings four Fellini screenplays onto the page.\nI wrote the introduction. The screen can wait a moment.",
-          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
-        }
-      ],
-      "mapPosition": {
-        "area": "room-3",
-        "x": 34.6,
-        "y": 63.4
-      },
       "externalLinks": []
     },
     {
