@@ -1706,6 +1706,9 @@ html[data-theme] .narratives [data-narrative-description] {
 html[data-theme] #how-to-visit li {
   font-family: var(--reading-face);
 }
+html[data-theme="theme-5"] #how-to-visit li {
+  font-weight: 700;
+}
 html[data-theme] .narratives [data-narrative-description] {
   font-size: 0.85rem;
 }
