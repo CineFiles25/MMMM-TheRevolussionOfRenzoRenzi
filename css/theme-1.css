@@ -1,8 +1,7 @@
-/* THEME 01 / IL GRAN TEATRO / 1500–1800
-   巴洛克剧院：对称、镀金卷草、酒红帷幕、宫殿透视与节目册排版。
-   独立主题文件，只改变展示，不修改 HTML、JS、展品数据和地图坐标。
-   重点技术：本地字体、背景遮罩、伪元素、图片边框、Grid、响应式。
-*/
+/* THEME 01 / IL GRAN TEATRO / 1500-1800
+   Baroque theatre: symmetry, gilded scrollwork, burgundy curtains and stage perspective.
+   Presentation only; HTML, JavaScript, item data and map coordinates remain unchanged.
+   Main techniques: local fonts, layered backgrounds, pseudo-elements, border images and responsive Grid. */
 
 @font-face {
   font-family: "Theatre Cinzel";
@@ -34,7 +33,7 @@ body {
   overflow: hidden;
   color: #382517;
   background-color: #270d16;
-  /* 中央暖光对应剧院灯光，外侧保持暗色。 */
+  /* Warm central light suggests theatre lighting while the surroundings remain dark. */
   background-image: radial-gradient(ellipse at top, #72402c, #270d16 75%);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 16px;
@@ -65,10 +64,8 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-/* 1. 舞台入口：真实剧院背景 + 中央对称标题。
-   第一层半透明深色遮罩让金色标题更清楚，第二层是照片。
-   背景不是展品，不会改变目录里的内容。
-*/
+/* 1. Theatre entrance: an authentic interior beneath a translucent dark overlay.
+   The overlay improves title contrast; the photograph is decorative, not an exhibition item. */
 
 body > header {
   position: relative;
@@ -104,7 +101,7 @@ body > header .site-title {
   padding: 8px;
   color: #f5d893;
   font-family: "Theatre Cinzel", Georgia, serif;
-  font-size: 71px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 1.2;
   text-align: left;
@@ -117,22 +114,9 @@ body > header .info-panel {
   color: #422719;
 }
 
+/* River: remove the empty ribbon; keep the photograph and gilded outer frame. */
 body > header::after {
-  content: "";
-  position: absolute;
-  top: 121px;
-  left: 15%;
-  width: 70%;
-  padding: 9px;
-  border-top: 1px solid #bfa05d;
-  border-bottom: 1px solid #bfa05d;
-  background-color: rgba(60,14,27,0.80);
-  color: #f4e4bd;
-  font-family: Georgia, serif;
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-align: center;
-  pointer-events: none;
+  content: none;
 }
 
 header nav {
@@ -170,9 +154,8 @@ header label {
   font-family: Georgia, serif;
 }
 
-/* 2. 展览舞台与节目册目录：Grid 两列。
-   minmax 允许地图缩小，避免目录把页面撑宽。
-*/
+/* 2. Exhibition stage and programme: a two-column Grid.
+   minmax allows the map to shrink without the catalogue widening the page. */
 
 body #map-page {
   display: grid;
@@ -182,10 +165,8 @@ body #map-page {
   padding: 22px 26px;
 }
 
-/* 3. 金色卷草边框来自原创 SVG。
-   border-image-slice=40 表示把素材从各边向内切 40 个图像单位。
-   中央只淡淡露出 Bibiena 舞台设计，不影响地图辨识。
-*/
+/* 3. Original SVG scrollwork frame. border-image-slice: 40 cuts 40 image units from each edge.
+   The pale Bibiena stage design remains behind the readable map. */
 
 #map-page #map-stage {
   display: flex;
@@ -215,9 +196,9 @@ body #map-page {
   mix-blend-mode: multiply;
 }
 
-/* multiply 让地图图片白底与象牙纸色融合，不改变圆点的位置。 */
+/* Multiply blending merges the map's white background with ivory paper without moving markers. */
 
-/* 地图下方的剧院图片带：与其他主题保持相同层级，使用金色画框。 */
+/* The theatre image strip uses a gold frame at the same visual level as the other themes. */
 
 #map-stage::after {
   align-items: flex-end;
@@ -237,9 +218,8 @@ body #map-page {
   text-shadow: 0 1px 3px #210a12;
 }
 
-/* 4. 右侧节目册：暗红封面感、金色细线、清楚的路线选择。
-   列表仍使用原来的单选框和链接，只改变外观。
-*/
+/* 4. Programme-style sidebar: burgundy surfaces, fine gold rules and clear route selection.
+   The original inputs and links retain their behaviour. */
 
 #map-page #map-side {
   max-width: none;
@@ -409,9 +389,8 @@ input[type="radio"] {
   fill: #fff7e2;
 }
 
-/* 5. 展品页：象牙纸色的歌剧节目册，居中标题，完整展示展品。
-   不强制改变原始展品的颜色；装饰与展品本身分开。
-*/
+/* 5. Item page: an ivory opera programme with a centred heading and complete item image.
+   Decorative styling does not change the original item's colours. */
 
 #item-main {
   flex: 1;
@@ -524,7 +503,7 @@ button:disabled {
   cursor: default;
 }
 
-/* 6. 悬停时舞台灯光稍亮；不做自动闪烁、自动播放或遮挡地图的开幕动画。 */
+/* 6. Pointer hover gently brightens the stage light without obscuring the map. */
 
 @media (hover: hover) {
   body > header:hover::before {
@@ -559,14 +538,10 @@ button:disabled {
     font-size: 30px;
   }
 
-  body > header::after {
-    top: 79px;
-    left: 8%;
-    width: 84%;
-    font-size: 8px;
-    letter-spacing: 1px;
-    padding: 6px;
-  }
+  /* River: remove the empty ribbon; keep the photograph and gilded outer frame. */
+body > header::after {
+  content: none;
+}
 
   header nav {
     gap: 6px;
@@ -638,11 +613,10 @@ button:disabled {
     font-size: 38px;
   }
 
-  body > header::after {
-    top: 72px;
-    font-size: 9px;
-    padding: 5px;
-  }
+  /* River: remove the empty ribbon; keep the photograph and gilded outer frame. */
+body > header::after {
+  content: none;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -657,7 +631,7 @@ button:disabled {
   }
 }
 
-/* 横屏高度较小时，缩小图片带，优先给地图留出空间。 */
+/* On short landscape screens, reduce the image strip to leave more room for the map. */
 
 @media (max-height: 650px) and (min-width: 701px) {
   #map-stage::after {
@@ -665,9 +639,9 @@ button:disabled {
   }
 }
 
-/* River: match the team's current HTML ids (HTML-IDS.md).
-   Keep the existing two-column grid and independently scrolling media/text.
-   仅调整 CSS 选择器和外观，不修改队友的 HTML 或交互代码。 */
+/* River: match the team's current HTML IDs (HTML-IDS.md).
+   Preserve the two-column layout and independently scrolling media/text.
+   CSS changes selectors and presentation only, not HTML or interaction logic. */
 
 body > header {
   display: block;

@@ -1,9 +1,8 @@
 /* THEME 02 / MELODRAMMA / XIX SECOLO
-   核心是演出艺术与纸上资料：节目单、演员、服装、舞台草图、石版海报。
-   与主题一不同：没有金色雕框、宫殿照片或暗红大厅背景。
-   独立 CSS 切换；HTML、JS、展品数据和其他主题都不修改。
-   技术说明：字体 → 印刷横幅 → Grid 桌面 → 节目单目录 → 展品 → 手机。
-*/
+   Performance and paper: programmes, actors, costumes, stage drawings and lithographic posters.
+   This theme uses printed materials rather than the gilded architecture of Theme 1.
+   CSS changes presentation only; HTML, JavaScript and item data retain their behaviour.
+   Reading order: fonts, header, Grid desk, programme sidebar, items, responsive rules. */
 
 @font-face {
   font-family: "Playbill Rye";
@@ -65,7 +64,7 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-/* 1. 融合叙事图作为顶部主视觉；这是历史素材的装饰性再创作。 */
+/* 1. A blended narrative image forms the header: a decorative composition of historical sources. */
 
 body > header {
   position: relative;
@@ -75,7 +74,7 @@ body > header {
   padding: 235px 10px 8px;
   border: 1px solid #97735e;
   border-bottom: 4px double #705446;
-  /* 略向上取景，露出更多节目单大字；背景等比例缩放。 */
+  /* Frame slightly higher to reveal more programme lettering; keep the image proportions. */
   background: #e4c99d url("../assets/img/themes/melodrama-paper-narrative.png") center 15% / cover no-repeat;
   box-shadow: 0 4px 0 #ad9180;
 }
@@ -154,9 +153,8 @@ header label {
   font-family: Georgia, serif;
 }
 
-/* 2. 地图像夹在资料桌上的导览纸，目录像一张窄节目单。
-   边框仅用印刷细线，不使用主题一的镀金卷草。
-*/
+/* 2. The map resembles a guide sheet on a research desk; the sidebar resembles a narrow programme.
+   Fine printed borders replace the gilded scrollwork of Theme 1. */
 
 body #map-page {
   display: grid;
@@ -187,17 +185,17 @@ body #map-page {
   mix-blend-mode: multiply;
 }
 
-/* 地图下方独立的舞台设计图片带，不重复顶部人物与海报。
-   双线印刷边框和纸色垫边，保持节目册气质。 */
+/* A separate stage-design strip uses different sources from the header.
+   Double printed rules and paper margins preserve the programme character. */
 
-/* 下方写作桌只作窄幅收尾，把空间留给地图。生成笔迹不作为历史原件。 */
+/* The writing desk is a narrow closing strip, leaving space for the map. Generated handwriting is decorative. */
 
 #map-stage::after {
   align-items: flex-end;
   justify-content: center;
   flex: 0 0 65px;
   margin-top: 10px;
-  /* 专为窄条生成的横向桌面；展示窗口保留人物从头到脚，取消文字遮罩。 */
+  /* The desk image was composed for a shallow view; retain full figures without a text overlay. */
   background-size: 100% 100%;
   font-family: "Libretto Bodoni", Georgia, serif;
   font-size: 8px;
@@ -206,10 +204,8 @@ body #map-page {
   text-align: center;
 }
 
-/* 3. 整张右栏都是节目单，而非现代卡片菜单。
-   印刷花边 SVG 只是黑褐色线条，不是金属装潢。
-   大小混排、居中名册、点线分隔模拟节目单，但保留原始文案与导航。
-*/
+/* 3. The sidebar is a complete theatre programme. Its SVG border is printed brown linework.
+   Mixed type sizes, centred credits and dotted rules retain the original text and navigation. */
 
 #map-page #map-side {
   min-width: 0;
@@ -416,10 +412,9 @@ input[type="radio"] {
   fill: #fff5dc;
 }
 
-/* 4. 展品页：像翻开的演出资料册。大标题是印刷字，元数据像署名栏。
-   float 让文字环绕图片；版权 clear: both 回到图片下方。
-   不给展品加褐色滤镜，避免改变资料本身的颜色。
-*/
+/* 4. Item pages resemble an open performance archive.
+   float wraps text around the image; clear: both places credits below it.
+   No sepia filter is applied to the original item image. */
 
 #item-main {
   flex: 1;
@@ -532,7 +527,7 @@ button:disabled {
   cursor: default;
 }
 
-/* 5. 响应式：保留写作桌主视觉，窄屏缩小资料带而非放大裁切。 */
+/* 5. Responsive layout: reduce the strip on narrow screens instead of enlarging and cropping it. */
 
 @media (max-width: 1100px) {
   body #map-page {
@@ -650,9 +645,9 @@ button:disabled {
   }
 }
 
-/* River: match the team's current HTML ids (HTML-IDS.md).
-   Keep the existing two-column grid and independently scrolling media/text.
-   仅调整 CSS 选择器和外观，不修改队友的 HTML 或交互代码。 */
+/* River: match the team's current HTML IDs (HTML-IDS.md).
+   Preserve the two-column layout and independently scrolling media/text.
+   CSS changes selectors and presentation only, not HTML or interaction logic. */
 
 body > header {
   display: block;
@@ -1271,11 +1266,8 @@ body .indexslider .index-caption {
   }
 }
 
-/* 背景统一配置：地图、侧栏、阅读内页、藏品带；顺序为从上到下。
-   修改某张图片时，保留同一列表内的纸纹、笔墨和页边层。 */
-
-/* 背景统一配置：地图、侧栏、阅读内页、藏品带；顺序为从上到下。
-   修改某张图片时，保留同一列表内的纸纹、笔墨和页边层。 */
+/* Layered backgrounds: map, sidebar, reading page and collection. Lists run from top to bottom.
+   When replacing one image, retain the paper, ink and edge layers in the same list. */
 
 /* River / restore the printed-book material separately from illustration layers.
    Clean laid-paper grain, gentle ageing at page edges, binding details, pen studies.

@@ -1,13 +1,12 @@
-# 六主题 CSS 推送前检查
+# Six-theme CSS review
 
-检查日期：2026-11-13。本次仅整理六份 theme CSS 和背景说明；未推送、未暂存。
+## Historical review: 2026-11-13
 
-## 清理内容
+This section records the earlier cleanup, not the current release status.
 
-删除可确认被后续同选择器、同属性规则覆盖的旧声明；保留条件不同的响应式、悬停、聚焦、动画和减少动态效果规则。
-统一两空格缩进、每条属性单独一行，移除空规则。未挪动仍生效的规则顺序，没有自动合并不同条件或不同优先级的选择器。
+Removed declarations that were demonstrably superseded by later rules with the same selector and property. Retained distinct responsive, hover, focus, animation and reduced-motion rules. Used two-space indentation, removed empty rules and preserved the order of effective declarations.
 
-| 文件 | 清理的旧声明 |
+| File | Removed declarations |
 | --- | ---: |
 | theme-1.css | 31 |
 | theme-2.css | 117 |
@@ -16,25 +15,20 @@
 | theme-5.css | 108 |
 | theme-6.css | 152 |
 
-合计 565 条旧声明、107 个清理后为空的规则。选择器仍可能出现在不同章节或屏幕条件中；这些不等于错误重复，保留是为了维持层叠顺序。背景简写与分项属性也不应脱离上下文机械去重。
+Total: 565 superseded declarations and 107 empty rules. A selector occurring under different conditions is not necessarily a duplicate. Background shorthands and individual background properties must be reviewed together.
 
-## 验证
+Historical validation:
 
-- 六份 CSS 无解析错误，CSS 直接引用的本地图片、字体均存在。
-- 36 组整理前后浏览器对照：六主题 × 500/1100/1850px × 地图/藏品页，全部一致。比较包括元素与伪元素的布局、背景、边框、文字、透明度、变换等属性和元素矩形；为避免瞬时差异，对照时固定动画。
-- 六主题切换、跨页保留主题、内容加载、桌面/手机背景层数和图片加载：189 项通过。
-- git diff --check 无空白格式错误。
-- 动画资源另行检查正常和减少动态效果模式；地图点继续可点击。浏览器验证使用本机 Chrome，不代表已逐一实测所有浏览器。
+- All six stylesheets parsed, and directly referenced local images and fonts existed.
+- 36 before/after Chrome comparisons: six themes, 500/1100/1850px, map and item pages. Layout, pseudo-elements, backgrounds, borders, typography, opacity and transforms agreed with animations frozen.
+- 189 checks covered theme switching, persistence between pages, content and image loading, and background layers.
+- Whitespace checks passed. Normal and reduced-motion animation modes were reviewed; map markers remained clickable. These results refer to local Chrome, not every browser.
 
-## 推送范围
+Historical upload notes:
 
-六份主题 CSS、当前使用的图片/字体/装饰及相应素材来源说明。不要直接 git add .，仓库里仍有未使用的旧设计备选。
-准备清单放在本地 .git/river-css-upload-files.txt，不会自动进入提交；它包含运行资源、对应可编辑 SVG、被 SVG 内嵌的已知原图和字体许可。
-map.html / exhibition.html 现有少量修改早于本次清理，是之前留下的注释；JS 当前无本地差异。本次没有改队友代码。
-远端检查未发现 HEAD 之后的新提交。真正推送前仍应再次 fetch。
+Only theme CSS, used runtime assets and source/licence information belonged in the upload. Unused design candidates remained local. The local manifest was `.git/river-css-upload-files.txt`; backups were recorded in the temporary file `renzi-css-audit-current.txt`.
 
-整理前的六份 CSS 和逐条删除记录保存在系统临时目录，位置记录于临时文件 renzi-css-audit-current.txt。
-
+At that review, existing map/exhibition HTML comments predated the cleanup and JavaScript had no local differences. Remote state was checked then; it must be checked again before a future push.
 
 ## 2026-11-14 release review
 
@@ -67,3 +61,31 @@ Validation:
 - Actual browsers tested: local Chrome. The unsupported-cross-fade fallback is provided and parsed, not separately browser-tested.
 - No functional HTML, JS or data changes staged. Teammate da70003 remains integrated; its hidden content-page header is preserved.
 - Exact local upload manifest: .git/river-css-upload-20261115.txt (24 files). Unused drafts stay local.
+
+## CSS study notes
+
+- Start with `theme-layout.css`: shared page layout, then `HEADER 1` through `HEADER 6` for the navigation controls. The six `theme-N.css` files define period-specific artwork, textures, frames and animations.
+- `[data-theme="theme-N"]` limits a rule to the active theme. `:has(...)` identifies existing pages or containers without adding HTML classes.
+- CSS variables keep related colours and materials in one place. The six destination colours are shared; each theme draws its own enamel, pigment, contact, film, TV or holographic indicator.
+- `::before` and `::after` add decoration. `pointer-events: none` lets clicks pass through that decoration to the real links or map.
+- `:hover`, `:focus-visible` and `:active` describe pointer, keyboard and press states. Active-page indicators reflect the current page; they do not implement navigation.
+- `@media` adapts to viewport size and reduced-motion preferences. `@container` adapts to the header's own width, important when the map sidebar narrows it.
+- `@supports (appearance: base-select)` enables custom option decorations in supporting browsers. Other browsers retain the native theme selector and complete option labels.
+- Background image lists paint from top to bottom. Keep their size, position and repeat lists aligned; replacing the entire background can remove existing paper or ornament layers.
+- JavaScript still performs navigation, content loading and theme switching. These CSS files change the presentation of those existing controls.
+
+## 2026-12-03 / readability and exam review
+
+- Translated 84 Chinese comment blocks across the six theme stylesheets into English. Translated the historical review above; existing English source notes remain intact.
+- Added a reading map to `theme-layout.css` and numbered its header sections. Expanded compact variable declarations onto separate lines.
+- Removed duplicate header selectors, superseded Theme 2 title declarations, a repeated pseudo-element inset and obsolete Theme 3 option decoration. Removed a repeated background note.
+- Centralised the six destination colours. Theme 2 now matches pigment positions by theme value rather than option number, while retaining the same colours and source-image crops.
+- Before/after comparison in local Chrome: six themes, four pages and 1280/360px (48 cases). All 967,680 compared standard computed properties matched, including element and pseudo-element styles. Animation was frozen for stable comparison. Internal custom-property bookkeeping was excluded.
+- All six themes passed real pointer checks on desktop and mobile: menu opening, information disclosure and selection through the existing change handler. All 72 sampled colour indicators matched the six destination colours.
+- No HTML or JavaScript edits. No commit or push was performed during this cleanup.
+
+## 2026-12-03 / integration before push
+
+Integrated teammate main through `feecdbe`, including room previews, accessible text, HTML fixes, the documentary serving fix and inline opening-hours labels in all four footers. Their HTML, JavaScript and room-card implementation remain intact. One CSS compatibility rule reserves the theme selector's width within the team's three-column map header.
+
+Post-integration checks in local Chrome: 168 header layouts, 12 desktop/mobile theme-control cases and 12 room-preview cases passed. Room cards retain the team's plain dark text; mobile information panels open. This release adds only the two used palette PNGs, their generation notes, CSS and English documentation. Unused local experiments and the unrelated `cinema-map-memory.svg` edit remain excluded.

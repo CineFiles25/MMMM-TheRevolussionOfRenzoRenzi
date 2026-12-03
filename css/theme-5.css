@@ -1,10 +1,9 @@
 /* THEME 05 / COMMEDIA POP / TELEVISIONE E VITA QUOTIDIANA
-   晚20世纪至世纪初电视、娱乐印刷与都市喜剧的混合视觉诠释。
-   粉色手写字、塑料电视、汽水蓝、柠檬黄、汽车与喜剧面孔。
-   Fantozzi 剧照是喜剧文化参考，不表示 Renzi 参与这些作品。
-   纯 CSS 切换；不修改 HTML、JS、其他主题或展品数据。
-   技术：本地字体、伪元素、渐变质感、Grid、圆角、阴影、状态过渡。
-*/
+   A visual interpretation of late-20th-century television, entertainment print and urban comedy.
+   Pink script, plastic TV surfaces, soda blue, lemon yellow, cars and comic faces.
+   Fantozzi stills reference comedy culture; they do not imply Renzi's involvement.
+   Presentation only; HTML, JavaScript and item data retain their behaviour.
+   Techniques: fonts, pseudo-elements, gradients, Grid, rounded edges, shadows and transitions. */
 
 @font-face {
   font-family: "Commedia Pacifico";
@@ -68,8 +67,8 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-/* 1. 真实电影与演员照片拼贴：粉蓝底色保留，粉蓝标题区与不规则电视轮廓衔接，屏幕内展示清晰的原始电影画面。
-   使用原始电影画面，不使用AI、雾化或重画人物；来源见 SOURCES.md。 */
+/* 1. Real film and actor photographs join pink-blue areas through irregular television outlines.
+   Original footage frames are retained rather than generated or redrawn; see SOURCES.md. */
 
 body > header {
   position: relative;
@@ -78,8 +77,8 @@ body > header {
   background: #f6b6d2;
 }
 
-/* 主视觉按顶栏比例导出，保留真实人物、原片颗粒和摄影细节。
-   此区域与导航分开；宽屏与窄屏使用各自的构图，避免将重要人物裁出视图。 */
+/* Header artwork preserves real faces, film grain and photographic detail.
+   Wide and narrow screens use suitable compositions to avoid cropping important faces. */
 
 body > header::before {
   content: "";
@@ -125,7 +124,7 @@ header nav {
   background-color: #fffced;
 }
 
-/* 演员名字只作为装饰图片的说明。 */
+/* Actor names describe the decorative image only. */
 
 header nav::before {
   content: "";
@@ -158,10 +157,8 @@ header label {
   font-size: 12px;
 }
 
-/* 2. 地图变成圆角塑料电视。阴影表现机壳高光，屏幕保持清楚。
-   多层阴影分别表现塑料高光、底部厚度和投影。
-   没有画假的可点击控制按钮，实际交互仍是地图点与路线单选框。
-*/
+/* 2. The map becomes a rounded plastic television. Layered shadows suggest highlights and depth.
+   Real interactions remain the map markers and route inputs, not decorative controls. */
 
 body #map-page {
   display: grid;
@@ -173,7 +170,7 @@ body #map-page {
   flex-direction: column;
   min-height: 0;
   min-width: 0;
-  /* 小装饰只占标题两侧边角，保留电影和地图为主视觉。 */
+  /* Small ornaments occupy the title corners while the films and map remain the main focus. */
 }
 
 #map-stage::before {
@@ -190,11 +187,9 @@ body #map-page {
   mix-blend-mode: multiply;
 }
 
-/* 电视综艺表演变成屏幕下沿的一张场景卡。
-   使用正常 flex 布局，不悬浮在地图标记之上。
-*/
+/* A television performance scene sits below the screen in normal flex flow, not above map markers. */
 
-/* 窄幅电影记忆图：保持图片带高度，不挤占地图。 */
+/* The shallow film-memory strip leaves sufficient space for the map. */
 
 #map-stage::after {
   flex: 0 0 clamp(43px, 4.5vw, 85px);
@@ -204,10 +199,8 @@ body #map-page {
   background: #b9eeee url("../assets/img/themes/commedia-tv-strip-v6.png") center / 100% 100% no-repeat;
 }
 
-/* 3. 侧栏像塑料遥控器与电视杂志，路线是可按下的实体键。
-   linear-gradient 从顶部浅色到下方蓝色，形成一次简单塑料高光。
-   :has(input:checked) 让真实选中状态清楚可见。
-*/
+/* 3. The sidebar resembles a plastic remote and a television magazine.
+   A light-to-blue gradient suggests plastic; :has(input:checked) shows the real selected state. */
 
 #map-page #map-side {
   min-height: 0;
@@ -335,7 +328,7 @@ input[type="radio"] {
   box-shadow: 0 2px 0 #d6a740;
 }
 
-/* 侧栏底部使用真实的 Fantozzi 开车剧照。 */
+/* An authentic Fantozzi driving still closes the sidebar. */
 
 #map-side::after {
   content: "";
@@ -376,7 +369,7 @@ input[type="radio"] {
   fill: #fff;
 }
 
-/* 4. 展品像娱乐杂志中的专题页。展品原图保持原色，不加喜剧滤镜。 */
+/* 4. Item pages resemble entertainment features; original item images retain their colours. */
 
 #item-main {
   flex: 1;
@@ -486,7 +479,7 @@ button:disabled {
   cursor: default;
 }
 
-/* 少量生活小物：装饰是背景或伪元素，不拦截导航点击。 */
+/* Small everyday objects are backgrounds or pseudo-elements and do not intercept navigation clicks. */
 
 header nav::after {
   content: "";
@@ -518,7 +511,7 @@ header nav::after {
   }
 }
 
-/* 5. 轻微悬停互动：贴纸摆正、照片浮起；没有强制闪烁或笑声音频。 */
+/* 5. Gentle pointer feedback straightens stickers and lifts photographs; no laughter audio is played. */
 
 @media (hover: hover) {
   #item-media img:hover {
@@ -597,9 +590,9 @@ header nav::after {
   }
 }
 
-/* River: match the team's current HTML ids (HTML-IDS.md).
-   Keep the existing two-column grid and independently scrolling media/text.
-   仅调整 CSS 选择器和外观，不修改队友的 HTML 或交互代码。 */
+/* River: match the team's current HTML IDs (HTML-IDS.md).
+   Preserve the two-column layout and independently scrolling media/text.
+   CSS changes selectors and presentation only, not HTML or interaction logic. */
 
 body > header {
   display: block;

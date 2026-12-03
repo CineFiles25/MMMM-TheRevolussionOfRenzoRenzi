@@ -1,8 +1,7 @@
 /* THEME 06 / 2035 / CINEMA SENZA SCHERMO
-   未来科技重建跨时代记忆：原创生成场景把虚拟人物与建筑融合在同一空间。
-   只改变呈现；没有新增 VR 功能、摄像头或虚构的实时数据。
-   主要技术：多层背景、Grid、伪元素、渐变、阴影和轻微动画。
-*/
+   Future technology reconstructs memories across periods in one generated virtual environment.
+   Styling does not add working VR, camera access or fabricated live data.
+   Techniques: layered backgrounds, Grid, pseudo-elements, gradients, shadows and gentle animation. */
 
 @font-face {
   font-family: "Future Mono";
@@ -61,9 +60,8 @@ a:focus-visible, button:focus-visible, .museum-button:focus-visible, select:focu
   outline-offset: 4px;
 }
 
-/* 1. 连续的虚拟片场：人物、建筑、光线共享透视，不再使用两张独立照片卡。
-   背景图片只用于装饰，不改变展品或原来的图片。
-*/
+/* 1. A continuous virtual film set shares perspective, architecture, people and lighting.
+   Backgrounds are decorative and do not replace exhibition item images. */
 
 body > header {
   position: relative;
@@ -71,7 +69,7 @@ body > header {
   flex: 0 0 auto;
   border: 1px solid #619399;
   background-color: #0b1830;
-  /* 图片始终等比例缩放；上移半个导航高度，让场景中心落在图片区域。 */
+  /* Keep image proportions; shift the framing slightly upward to centre the scene above navigation. */
   background-repeat: no-repeat;
   overflow: hidden;
   box-shadow: inset 0 0 55px #071222aa, 0 0 25px #35e5de12;
@@ -112,8 +110,8 @@ header nav {
   background: #070f20eb;
 }
 
-/* 两层环绕光轨穿过同一场景；装饰不接收点击事件。
-   border-radius 和 rotate 画椭圆，缓慢改变位置产生景深。 */
+/* Two orbital light trails cross the scene without intercepting clicks.
+   Rounded shapes and rotation form ellipses; slow movement suggests spatial depth. */
 
 header nav::before, header nav::after {
   content: "";
@@ -162,9 +160,8 @@ header label {
   background: #102339;
 }
 
-/* 2. 地图变成发光的空间模型。只给底图滤镜，文字和路线不反色。
-   screen 混合让黑色底透明，保留全息建筑的亮色线条。
-*/
+/* 2. The map becomes a luminous spatial model. Only its base image is filtered.
+   Screen blending removes dark areas while retaining bright holographic lines. */
 
 body #map-page {
   display: grid;
@@ -198,8 +195,8 @@ body #map-page {
   mix-blend-mode: screen;
 }
 
-/* 按窄横幅构图的微型虚拟舞台，替换两张历史照片的裁切拼接。
-   主体集中在图像中央横带；auto 保留建筑和人物比例。 */
+/* A miniature virtual stage is composed for the shallow strip.
+   auto sizing preserves the proportions of architecture and figures. */
 
 #map-stage::after {
   margin-top: 6px;
@@ -229,7 +226,7 @@ body #map-page {
   opacity: 1;
 }
 
-/* 3. 故事控制面板，保留真实的单选按钮与所有导航链接。 */
+/* 3. The narrative panel retains the real inputs and all navigation links. */
 
 #map-page #map-side {
   min-width: 0;
@@ -329,8 +326,8 @@ body #map-page {
   border-radius: 50%;
 }
 
-/* 侧栏底部的原创虚拟入口：环形空间、网格地面与跨时代人物轮廓。
-   使用普通文档流，必须滑到目录最底部才看到，不覆盖链接。 */
+/* The original virtual portal closes the sidebar in normal document flow.
+   It appears at the end of the catalogue and does not cover links. */
 
 #map-side::after {
   content: "";
@@ -350,7 +347,7 @@ body #map-page {
   text-align: center;
 }
 
-/* 4. 展品像悬浮的档案，照片本身保持原色和完整比例。 */
+/* 4. Items resemble floating archives; original photographs retain their colours and proportions. */
 
 #item-main {
   flex: 1;
@@ -443,7 +440,7 @@ button:disabled {
   cursor: default;
 }
 
-/* 漂浮很缓慢；系统选择减少动态时停止。 */
+/* Floating movement is slow and stops when reduced motion is requested. */
 
 @keyframes spatial-orbit {
   from {
@@ -509,9 +506,9 @@ button:disabled {
   }
 }
 
-/* River: match the team's current HTML ids (HTML-IDS.md).
-   Keep the existing two-column grid and independently scrolling media/text.
-   仅调整 CSS 选择器和外观，不修改队友的 HTML 或交互代码。 */
+/* River: match the team's current HTML IDs (HTML-IDS.md).
+   Preserve the two-column layout and independently scrolling media/text.
+   CSS changes selectors and presentation only, not HTML or interaction logic. */
 
 body > header {
   display: block;

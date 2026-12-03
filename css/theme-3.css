@@ -1,12 +1,10 @@
 /* THEME 03 / TELEFONI BIANCHI + NEOREALISMO
-   设计：统一的黑白电影画册；主剧照、相纸细边、奶油纸色、墨绿与少量砖红。
-   主题只负责视觉，数据、路线、页面 HTML 和 JS 保持原样。
-   学习顺序：字体 → 顶栏 → Grid 地图 → 图片边框 → 票券 → 展品 → 响应式。
-*/
+   A black-and-white cinema album: photographic borders, cream paper, deep green and restrained brick red.
+   Presentation only; data, routes, HTML and JavaScript retain their behaviour.
+   Reading order: fonts, header, Grid map, frames, tickets, items, responsive rules. */
 
-/* 1. 本地字体。字体和许可证都在 assets/fonts，不依赖在线字体服务。
-   Bodoni 用于优雅的大标题；Barlow Condensed 用于电影海报和栏目字。
-*/
+/* 1. Local fonts and licences live in assets/fonts; no remote font service is required.
+   Bodoni provides large headings; Barlow Condensed provides cinema-poster and section lettering. */
 
 @font-face {
   font-family: "Cinema Bodoni";
@@ -68,8 +66,9 @@ input:focus-visible {
   color: #fff9ec;
 }
 
-/* 2. 真实黑白剧照：白色电话、擦鞋童、沙龙与雨中父子。原始剧照用渐隐衔接后导出PNG，不生成或重画人物。
-   背景只改变装饰，展品照片不做黑白滤镜。 */
+/* 2. Authentic film stills: white telephones, shoeshine boys, a salon and father and son in the rain.
+   Feathered originals were exported as a PNG; people were not generated or redrawn.
+   These backgrounds are decorative; original item images retain their colours. */
 
 body > header {
   position: relative;
@@ -185,10 +184,9 @@ header label {
   color: #264138;
 }
 
-/* 3. Grid 明确划分两列：地图使用剩余空间，目录宽 330px。
-   minmax(0, 1fr) 允许地图缩小；min-height: 0 允许内部滚动。
-   较具体的选择器用于覆盖 map.html 内现有的基础布局。
-*/
+/* 3. Two-column Grid: the map fills the remaining width and the catalogue uses 330px.
+   minmax(0, 1fr) allows shrinking; min-height: 0 allows internal scrolling.
+   Specific selectors adapt the basic layout already present in map.html. */
 
 body #map-page {
   display: grid;
@@ -198,7 +196,7 @@ body #map-page {
   padding: 20px 26px 22px;
 }
 
-/* 4. 画册内页：统一的纸色、单线边框和留白。 */
+/* 4. Album pages share paper colours, fine borders and spacing. */
 
 #map-page #map-stage {
   display: flex;
@@ -245,10 +243,10 @@ body #map-page {
 
 /* Cut-paper rendering uses the exact original viewBox; markers remain interactive. */
 
-/* 同一套黑白剧照语言：父子画面作为封面人物关系的呼应，不重复图片。 */
+/* The father-and-son image echoes the header's human relationships without repeating its photograph. */
 
-/* 三张黑白剧照铺满横条；33.34% 的三层背景分别占左、中、右。
-   深色渐变只在最下面帮助片名阅读，不再留下大块空白。 */
+/* Three film stills fill the strip: three 33.34% background layers occupy left, centre and right.
+   A low dark gradient helps the caption remain readable. */
 
 #map-stage::after {
   align-items: flex-end;
@@ -261,7 +259,7 @@ body #map-page {
   text-shadow: 0 1px 3px #101815;
 }
 
-/* 5. 右侧像画册目录：细线分隔，砖红只用于路线强调。 */
+/* 5. The sidebar resembles an album index: fine separators and brick-red route accents. */
 
 #map-page #map-side {
   max-width: none;
@@ -347,7 +345,7 @@ input[type="radio"] {
   font-weight: bold;
 }
 
-/* 片名式栏目字与衬线正文，模拟电影宣传单的层级。 */
+/* Film-title headings and serif paragraphs recreate the hierarchy of cinema publicity. */
 
 #map-page #map-side h3 {
   font-family: "Cinema Condensed", Arial, sans-serif;
@@ -398,10 +396,9 @@ input[type="radio"] {
   fill: #fff9ec;
 }
 
-/* 6. 展品像一页电影刊物：大标题、元数据分隔线、图文环绕。
-   float 是文字环绕图片；clear: both 让版权回到图片下方。
-   overflow: auto 让 article 容器包住浮动图片，不需要改 HTML。
-*/
+/* 6. Items resemble film-journal pages with headings, metadata and wrapped text.
+   float wraps text; clear: both moves credits below the image.
+   overflow: auto contains the floating image without changing HTML. */
 
 #item-main {
   flex: 1;
@@ -503,10 +500,9 @@ button:disabled {
   cursor: default;
 }
 
-/* 7. 电影装潢与交互。
-   :has(input:checked) 选中包含已勾选单选框的标签，让路线选择可见。
-   transition 只做状态之间的过渡；悬停动画不改变数据或导航逻辑。
-*/
+/* 7. Cinema decoration and interaction.
+   :has(input:checked) makes selected routes visible.
+   Transitions change visual states without changing data or navigation. */
 
 #map-page #map-side::before {
   content: "";
@@ -515,7 +511,7 @@ button:disabled {
   font-size: 10px;
 }
 
-/* 目录末尾也是剧照与相纸，不使用彩色海报或倾斜贴纸。 */
+/* The catalogue ends with a film still and photographic-paper styling. */
 
 #map-page #map-side::after {
   content: "";
@@ -583,7 +579,7 @@ button,
   filter: drop-shadow(0 3px 5px #282921);
 }
 
-/* 只有具有鼠标悬停能力的设备才运行悬停效果，触屏不依赖 hover。 */
+/* Hover effects run only on devices with hover-capable pointers; touch does not depend on them. */
 
 @media (hover: hover) {
   #map-page #itinerary-choice label:hover,
@@ -611,7 +607,7 @@ button,
   }
 }
 
-/* 只在鼠标进入地图时，让原有虚线缓慢前进，不移动标记。 */
+/* On map hover, animate the existing dashed routes without moving markers. */
 
 @keyframes itinerary-flow {
   from {
@@ -623,8 +619,8 @@ button,
   }
 }
 
-/* 白色电话片的现代室内装饰：阶梯、对称线与菱形角花。
-   与主题四的胶片边框区分；border-image 只影响外框，不移动地图标记。 */
+/* White-telephone interiors: stepped symmetry and diamond corner ornaments.
+   Unlike Theme 4's film frame, border-image affects decoration without moving markers. */
 
 #map-page #map-stage,
 #map-page #map-side,
@@ -668,7 +664,7 @@ body > header::before {
   color: #213b32;
 }
 
-/* 8. 响应式：缩小海报标题，地图和目录在手机上上下排列。 */
+/* 8. Responsive layout: reduce poster headings and stack the map and catalogue on mobile. */
 
 @media (min-width: 701px) and (max-width: 1600px) {
   body > header {
@@ -810,7 +806,7 @@ body > header::before {
   }
 }
 
-/* 系统开启“减少动态效果”时，保留视觉设计但停止动画和过渡。 */
+/* Respect reduced-motion preferences while retaining the visual composition. */
 
 @media (prefers-reduced-motion: reduce) {
   body > header,
@@ -841,7 +837,7 @@ body > header::before {
   }
 }
 
-/* 横屏高度较小时，缩小图片带，优先给地图留出空间。 */
+/* On short landscape screens, reduce the image strip to leave more room for the map. */
 
 @media (max-height: 650px) and (min-width: 701px) {
   #map-stage::after {
@@ -849,9 +845,9 @@ body > header::before {
   }
 }
 
-/* River: match the team's current HTML ids (HTML-IDS.md).
-   Keep the existing two-column grid and independently scrolling media/text.
-   仅调整 CSS 选择器和外观，不修改队友的 HTML 或交互代码。 */
+/* River: match the team's current HTML IDs (HTML-IDS.md).
+   Preserve the two-column layout and independently scrolling media/text.
+   CSS changes selectors and presentation only, not HTML or interaction logic. */
 
 body > header {
   display: block;
@@ -1408,13 +1404,13 @@ body .indexslider .index-caption {
   }
 }
 
-/* 背景统一配置：地图、侧栏、阅读内页、藏品带；顺序为从上到下。
-   修改某张图片时，保留同一列表内的纸纹、笔墨和页边层。 */
+/* Layered backgrounds: map, sidebar, reading page and collection. Lists run from top to bottom.
+   When replacing one image, retain the paper, ink and edge layers in the same list. */
 
-/* 背景统一配置 / Theme 3.
-   地图：风化纸纹 + 象牙纸色；侧栏：细金线 + 渐旧纸色。
-   藏品带：修补纹理 + 深色阅读遮罩 + 三张历史剧照。
-   图层从上到下排列，分别指定尺寸、位置和重复方式。 */
+/* Theme 3 background layers, from top to bottom.
+   Map: weathered paper and ivory colour. Sidebar: fine rules and aged paper.
+   Collection: repaired texture, reading veil and three historical stills.
+   Size, position and repeat lists correspond to the image layers. */
 
 #map-page #map-stage {
   background-color: #eee9d9;
