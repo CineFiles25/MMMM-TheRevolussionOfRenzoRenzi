@@ -140,9 +140,12 @@
     }
     fillRoomList();
 
+    const roomShown = narrative || selectedRoom === "all" ? null : rooms.find((r) => r.id === selectedRoom);
     $("map-status").textContent = narrative
       ? `Itinerary: ${narrative.title}, ${stops.length} stops.`
-      : "Showing all items, no route.";
+      : roomShown
+        ? `Room: ${roomShown.title}, ${items.filter((i) => isPlaced(i) && i.mapPosition.area === selectedRoom).length} items on the plan.`
+        : "Showing all items, no route.";
   }
 
   /** The dashed line joining the stops, in <g id="route">. */
@@ -165,6 +168,8 @@
     const ordered = [...items].sort((a, b) => (stopNo.has(a.id) ? 1 : 0) - (stopNo.has(b.id) ? 1 : 0));
     ordered.forEach((item) => {
       if (!isPlaced(item)) return;                                  // listed in the side panel, not on the plan
+      // One room chosen (and no itinerary): only the dots of that room stay on the plan
+      if (!narrative && selectedRoom !== "all" && item.mapPosition.area !== selectedRoom) return;
       const [cx, cy] = toXY(item);
       const n = stopNo.get(item.id);
       const onRoute = n !== undefined;
