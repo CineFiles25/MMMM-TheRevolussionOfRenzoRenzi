@@ -55,7 +55,8 @@ a:hover {
   color: #fff1d0;
 }
 
-a:focus-visible,
+a:focus-visible,
+
 button:focus-visible,
 .museum-button:focus-visible,
 select:focus-visible,
@@ -92,24 +93,32 @@ body > header {
 }
 
 body > header::before {
-  content: "Il Gran Teatro";
+  content: none;
+}
+
+body > header .site-title {
+  margin: 0;
   position: absolute;
   top: 25px;
-  left: 10%;
-  width: 80%;
+  left: 16px;
   padding: 8px;
   color: #f5d893;
   font-family: "Theatre Cinzel", Georgia, serif;
-  font-size: 57px;
+  font-size: 71px;
   font-weight: 400;
   line-height: 1.2;
-  text-align: center;
+  text-align: left;
   text-shadow: 0 3px 5px #19070c;
   pointer-events: none;
 }
 
+body > header .info-panel {
+  background-color: #f5d893;
+  color: #422719;
+}
+
 body > header::after {
-  content: "1500 — 1800  /  OPERA · SCENA · MERAVIGLIA";
+  content: "";
   position: absolute;
   top: 121px;
   left: 15%;
@@ -502,7 +511,8 @@ button,
   cursor: pointer;
   transition: background-color 200ms ease, color 200ms ease;
 }
-
+
+
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background-color: #e4ca8e;

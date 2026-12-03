@@ -78,16 +78,29 @@ body > header {
 }
 
 body > header::before {
-  content: "CINEMA\A SENZA SCHERMO";
+  content: none;
+}
+
+body > header .site-title {
+  margin: 0;
+  text-transform: uppercase;
   white-space: pre-line;
   position: absolute;
+  top: 19px;
+  left: 24px;
   font-family: "Future Display", Arial, sans-serif;
+  font-size: 1.25em;
   pointer-events: none;
 }
 
 body > header::after {
   position: absolute;
   pointer-events: none;
+}
+
+body > header .info-panel {
+  background-color: #efffff;
+  color: #0b1830;
 }
 
 header nav {
@@ -418,7 +431,8 @@ button,
   font: 12px "Future Mono", monospace;
   cursor: pointer;
 }
-
+
+
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background: #285465;
@@ -1027,7 +1041,7 @@ body > header::before {
 }
 
 body > header::after {
-  content: "2035 / MEMORIE DA ABITARE\A SCEGLI UN PERCORSO · ESPLORA LA MAPPA";
+  content: "";
   white-space: pre-line;
   top: 94px;
   left: 25px;

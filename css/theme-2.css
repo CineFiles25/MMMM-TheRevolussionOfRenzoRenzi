@@ -55,7 +55,8 @@ a:hover {
   color: #fff5dc;
 }
 
-a:focus-visible,
+a:focus-visible,
+
 button:focus-visible,
 .museum-button:focus-visible,
 select:focus-visible,
@@ -80,7 +81,11 @@ body > header {
 }
 
 body > header::before {
-  content: "DAL LIBRETTO ALLA SCENA / XIX SECOLO";
+  content: none;
+}
+
+body > header .site-title {
+  margin: 0;
   position: absolute;
   top: 10px;
   left: 12px;
@@ -89,14 +94,19 @@ body > header::before {
   background-color: #f5e9d2e8;
   color: #6d3930;
   font-family: "Libretto Bodoni", Georgia, serif;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 1px;
   pointer-events: none;
 }
 
+body > header .info-panel {
+  background-color: #6d3930;
+  color: #e4c99d;
+}
+
 body > header::after {
-  content: "PAROLE · MUSICA · PERSONAGGI";
+  content: "";
   position: absolute;
   right: 14px;
   bottom: 59px;
@@ -509,7 +519,8 @@ button,
   cursor: pointer;
   transition: background-color 200ms ease, color 200ms ease;
 }
-
+
+
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background-color: #302a22;

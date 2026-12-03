@@ -60,7 +60,8 @@ a:hover {
   color: #fff;
 }
 
-a:focus-visible,
+a:focus-visible,
+
 button:focus-visible,
 .museum-button:focus-visible,
 select:focus-visible,
@@ -90,12 +91,20 @@ body > header {
 /* 像贴在接触印样上的档案纸条，字小于面孔，不占据整个视觉中心。 */
 
 body > header::before {
-  content: "FELLINI + RENZI\A UN ALBUM ITALIANO";
+  content: none;
+}
+
+body > header .site-title {
+  margin: 0;
+  text-transform: uppercase;
   white-space: pre-line;
   position: absolute;
+  top: 14px;
+  left: 16px;
   background-color: #f5f2e9;
   color: #202629;
   font-family: "Album Condensed", Arial, sans-serif;
+  font-size: 1.25em;
   line-height: 1.1;
   letter-spacing: 1px;
   transform: rotate(-2deg);
@@ -107,8 +116,13 @@ body > header::before {
    这些荣誉属于 Fellini 影片，不暗示 Renzi 参与了所有影片制作。
 */
 
+body > header .info-panel {
+  background-color: #f5f2e9;
+  color: #161b1e;
+}
+
 body > header::after {
-  content: "LA STRADA / OSCAR 1957\A LA DOLCE VITA / CANNES 1960\A 8½ / OSCAR 1964";
+  content: "";
   white-space: pre-line;
   position: absolute;
   top: 112px;
@@ -317,7 +331,7 @@ input[type="radio"] {
 */
 
 #map-side::after {
-  content: "FELLINI × RENZI / DISEGNI E DIALOGHI";
+  content: "";
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -456,7 +470,8 @@ button,
   cursor: pointer;
   transition: background-color 200ms ease;
 }
-
+
+
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background-color: #c74c36;
@@ -1205,7 +1220,7 @@ body .indexslider {
 
 body > header::before,
 body:has(> #map-page) > header::before {
-  content: "FELLINI + RENZI / UN ALBUM ITALIANO";
+  content: "";
   top: auto;
   bottom: 50px;
   left: 12px;

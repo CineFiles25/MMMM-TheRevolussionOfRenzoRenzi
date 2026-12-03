@@ -53,7 +53,8 @@ a:hover {
   color: #213a30;
 }
 
-a:focus-visible,
+a:focus-visible,
+
 button:focus-visible,
 .museum-button:focus-visible,
 select:focus-visible,
@@ -92,21 +93,31 @@ body > header {
 }
 
 body > header::before {
-  content: "CINEMA\A ITALIANO";
+  content: none;
+}
+
+body > header .site-title {
+  margin: 0;
+  text-transform: uppercase;
   white-space: pre-line;
   position: absolute;
   top: 26px;
   left: 28px;
   color: #f4f0e5;
   font-family: "Cinema Condensed", Impact, sans-serif;
-  font-size: 76px;
+  font-size: 95px;
   font-weight: 600;
   line-height: .9;
   pointer-events: none;
 }
 
+body > header .info-panel {
+  background-color: #f4f0e5;
+  color: #14251f;
+}
+
 body > header::after {
-  content: "TELEFONI BIANCHI / NEOREALISMO";
+  content: "";
   position: absolute;
   top: 191px;
   left: 30px;
@@ -129,7 +140,7 @@ header nav {
 }
 
 header nav::before {
-  content: "TELEFONI BIANCHI / SCIUSCIA / IL SIGNOR MAX / LADRI DI BICICLETTE";
+  content: "";
   position: absolute;
   right: 9px;
   bottom: 50px;
@@ -193,7 +204,7 @@ body #map-page {
 }
 
 #map-stage::before {
-  content: "RENZO RENZI / LA MOSTRA / CINEMA ITALIANO";
+  content: "";
   flex-shrink: 0;
   padding: 5px 0 12px;
   border-top: 3px double #942f27;
@@ -475,7 +486,8 @@ button,
   font-size: 16px;
   cursor: pointer;
 }
-
+
+
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background-color: #942f27;
