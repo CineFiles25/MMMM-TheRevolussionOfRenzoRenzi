@@ -13,6 +13,12 @@
   display: none;
 }
 
+/* The home page strip spans the full width and is taller in every theme. */
+.indexslider.index-strip {
+  height: 200px;
+  margin: 0 0 12px;
+}
+
 .indexslide-track {
   display: flex;
   width: max-content;
