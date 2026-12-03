@@ -228,6 +228,8 @@
     const zoomStatus = viewer.querySelector(".pdf-zoom-status");
     const viewport = viewer.querySelector(".item-pdf-viewport");
     const canvas = viewport.querySelector("canvas");
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", Exhibition.plainTitle(item.title));
     const error = viewer.querySelector(".pdf-error");
     viewer.querySelector(".pdf-link").href = encodeURI(path);
 
