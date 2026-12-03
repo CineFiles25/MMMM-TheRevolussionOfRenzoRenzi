@@ -347,13 +347,13 @@ A short introduction for each narrative card on the item and map pages: a few se
 
 Orientation texts for the three museum rooms, shown with each room on the map.
 
-**Room 1 — Renzo Renzi, the man / soldier**
+**Room 1 — Renzo Renzi, the man**
 
-Before the critic and the filmmaker, there is a young man in uniform. Here Renzi is a volunteer, then a man facing a trial, and his letters and portraits show who he was behind the pen.
+Before the critic and the artist, there is a young *bolognese* in uniform. His letters and portraits show who he was behind the pen. In a 2000 interview, near the end of his career, an older Renzi looks back on work centred on Bologna, the city that made him who he was.
 
-**Room 2 — Renzo Renzi, the filmmaker**
+**Room 2 — Renzo Renzi, the artist**
 
-The pen gives way to the camera. Renzi writes screenplays, directs short documentaries and photographs the city he loves, where its porticoes become his set.
+The pen gives way to the camera. Renzi writes screenplays and books, directs short documentaries and draws, and in the city he loves the porticoes become his set.
 
 **Room 3 — Renzo Renzi, the friend: Renzi & Fellini**
 
@@ -361,7 +361,7 @@ The last room follows a friendship. Renzi and Federico Fellini share the story o
 
 **Transitions between rooms** (shown on the map page under each room)
 
-Room 1 → 2: Leaving the soldier behind, Renzi turns to the camera. Walk on, and the filmmaker takes the stage.
+Room 1 → 2: Leaving the man behind, Renzi turns to the camera. Walk on, and the artist takes the stage.
 
 Room 2 → 3: Scripts, sets and photographs lead to the last room. Walk on, and the story turns to Fellini and *La strada*.
 

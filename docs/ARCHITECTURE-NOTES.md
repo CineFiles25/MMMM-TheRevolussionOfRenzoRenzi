@@ -72,9 +72,9 @@ the three rooms keep a trace of it.
 
 | Room | Items |
 | --- | --- |
-| 1 — the man / soldier | letter, *L'armata s'agapò*, portrait, interview |
-| 2 — the filmmaker | Po screenplay, *Guida*, Ferrari photo, *Bologna, una città*, caricature |
-| 3 — Renzo Renzi, the friend: Renzi & Fellini | film, soundtrack, two stills, premiere photo, Gelsomina drawing, *Il primo Fellini* |
+| 1 — the man | letter, *L'armata s'agapò*, portrait, interview |
+| 2 — the artist | Po screenplay, *Guida*, Ferrari photo, *Bologna, una città*, Gelsomina drawing |
+| 3 — Renzo Renzi, the friend: Renzi & Fellini | film, soundtrack, two stills, premiere photo, caricature, *Il primo Fellini* |
 
 ## The texts (three versions per item)
 

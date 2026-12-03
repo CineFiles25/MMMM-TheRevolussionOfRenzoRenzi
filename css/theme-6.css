@@ -1379,12 +1379,12 @@ body > header #theme-select:focus-visible {
    The single !important overrides the inline swatch colour assigned by map.js. */
 
 #map-side .room-section:has(.room-swatch[style*="205, 212, 219"]),
-#map-svg .marker[aria-label$="(Renzo Renzi, the man / soldier)"] {
+#map-svg .marker[aria-label$="(Renzo Renzi, the man)"] {
   --vr-room-colour: #7dc7ff;
 }
 
 #map-side .room-section:has(.room-swatch[style*="187, 203, 194"]),
-#map-svg .marker[aria-label$="(Renzo Renzi, the filmmaker)"] {
+#map-svg .marker[aria-label$="(Renzo Renzi, the artist)"] {
   --vr-room-colour: #78f2c9;
 }
 
