@@ -1699,7 +1699,8 @@ html[data-theme] #map-side #route-description,
 html[data-theme] #map-side #route-info > p,
 html[data-theme] #map-side .room-section p,
 html[data-theme] #map-side .room-transition,
-html[data-theme] #map-side #route-stops a {
+html[data-theme] #map-side #route-stops a,
+html[data-theme] .narratives [data-narrative-description] {
   font-family: var(--reading-face);
 }
 
