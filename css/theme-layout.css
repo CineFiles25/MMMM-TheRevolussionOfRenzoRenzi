@@ -1703,6 +1703,12 @@ html[data-theme] #map-side #route-stops a,
 html[data-theme] .narratives [data-narrative-description] {
   font-family: var(--reading-face);
 }
+html[data-theme] #how-to-visit li {
+  font-family: var(--reading-face);
+}
+html[data-theme] .narratives [data-narrative-description] {
+  font-size: 0.85rem;
+}
 
 /* Handwritten libretto text stays large enough to read as continuous prose. */
 html[data-theme="theme-2"] #item-info #item-text,
