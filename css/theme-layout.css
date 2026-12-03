@@ -465,6 +465,12 @@ body #item-strip {
 body #item-strip .indexslider {
   width: 100%;
   margin: 0;
+  height: auto;
+}
+
+/* Fixed heights would clip the title under each picture. */
+body #item-strip .index-slide {
+  height: auto;
 }
 
 body #strip-bar { flex: none; }
