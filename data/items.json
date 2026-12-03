@@ -1,8 +1,8 @@
 {
   "_readme": [
     "Converted from data/items.csv (CineFiles25/MMMM-TheRevolussionOfRenzoRenzi) and kept in sync with it: core navigation fields at the top level",
-    "(id, title, creator, images, externalLinks, texts, mapPosition), every other cataloguing field from the CSV preserved verbatim under 'metadata'.",
-    "16 items. images = local media files in assets/items/. externalLinks = things hosted elsewhere (YouTube embeds, Bologna Fotografata, Archivio Luce);",
+    "(id, title, creator, images, imageAlt, externalLinks, texts, mapPosition), every other cataloguing field from the CSV preserved verbatim under 'metadata'.",
+    "16 items. images = local media files in assets/items/; imageAlt = alt text for each of those files, keyed by path (falls back to the title). externalLinks = things hosted elsewhere (YouTube embeds, Bologna Fotografata, Archivio Luce);",
     "'embedUrl' is set only where the provider allows embedding in an <iframe>.",
     "mapPosition.area is a room id from 'rooms' below. mapPosition.x / .y are PERCENTAGES (0-100) of the width/height of",
     "assets/img/museum/gallery_planimetry_no_punti.png (4032x3024) -- not pixels -- so they survive any display size. See map.html.",
@@ -137,6 +137,9 @@
       "images": [
         "assets/items/caricature_fellini_renzi.jpg"
       ],
+      "imageAlt": {
+        "assets/items/caricature_fellini_renzi.jpg": "Pen-and-ink caricature of Renzo Renzi by Federico Fellini: a yellow-faced figure with a long nose and red shoes, in a grey coat, standing inside a large green oval, with a handwritten Italian caption above."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -221,6 +224,9 @@
       "images": [
         "assets/items/gelsomina_drawing.jpg"
       ],
+      "imageAlt": {
+        "assets/items/gelsomina_drawing.jpg": "Coloured drawing of Gelsomina from La Strada: a clown-like figure with a black-and-yellow wig, a teal coat and a striped shirt, holding a drum, against a blue sea and green grass."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -302,6 +308,9 @@
       "images": [
         "assets/items/ferrari_set_photo.jpg"
       ],
+      "imageAlt": {
+        "assets/items/ferrari_set_photo.jpg": "Black-and-white photo of a crowded film set: men in suits and coats talk and drink around a table with a checked cloth, while a studio lamp stands in the foreground."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -641,6 +650,9 @@
       "images": [
         "assets/items/photo_lastrada_premiere.png"
       ],
+      "imageAlt": {
+        "assets/items/photo_lastrada_premiere.png": "Black-and-white photo of the premiere of La Strada: a woman in a dark dress holds a bouquet of lilies, a man in a tweed coat stands beside her, and men in suits crowd behind them."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -729,6 +741,9 @@
       "images": [
         "assets/items/photo_la_strada_fighter.jpg"
       ],
+      "imageAlt": {
+        "assets/items/photo_la_strada_fighter.jpg": "Still from La Strada: a shirtless strongman in chains and a studded belt flexes his arms in a circus ring, while a young drummer behind him beats a drum and a crowd watches from the stands."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -813,6 +828,9 @@
       "images": [
         "assets/items/photo_la_strada_woman.jpg"
       ],
+      "imageAlt": {
+        "assets/items/photo_la_strada_woman.jpg": "Still from La Strada: Gelsomina, with short tousled hair and a rough coat, holds a bread roll with a bite taken out of it, in an open landscape."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -897,6 +915,9 @@
       "images": [
         "assets/items/po_screenplay.jpg"
       ],
+      "imageAlt": {
+        "assets/items/po_screenplay.jpg": "Handwritten pages of the manuscript screenplay Quando il Po è dolce, in Italian, with numbered scene notes and crossed-out revisions."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -1062,6 +1083,11 @@
         "assets/items/letter_p2.jpg",
         "assets/items/letter_p3.jpg"
       ],
+      "imageAlt": {
+        "assets/items/letter_p1.jpg": "Handwritten letter to his father, dated 24 July, page 1 of 3, with a purple postal stamp at the top.",
+        "assets/items/letter_p2.jpg": "Handwritten letter to his father, page 2 of 3.",
+        "assets/items/letter_p3.jpg": "Handwritten letter to his father, page 3 of 3."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -1143,6 +1169,9 @@
       "images": [
         "assets/items/renzi_portrait.jpg"
       ],
+      "imageAlt": {
+        "assets/items/renzi_portrait.jpg": "Black-and-white photo of Renzo Renzi lying on the grass in front of a stone wall, holding a camera to his eye."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -1225,6 +1254,9 @@
       "images": [
         "assets/items/l_armata_s_agapo.jpg"
       ],
+      "imageAlt": {
+        "assets/items/l_armata_s_agapo.jpg": "Handwritten manuscript in blue ink of an article titled L'armata s'agapò, with many crossed-out words and corrections."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -1306,6 +1338,9 @@
       "images": [
         "assets/items/bologna_book.jpg"
       ],
+      "imageAlt": {
+        "assets/items/bologna_book.jpg": "Cover of the book Bologna, una città by Renzo Renzi: a plain red hardback with black title lettering, and the author and title on the spine."
+      },
       "texts": [
         {
           "voice": "museum",

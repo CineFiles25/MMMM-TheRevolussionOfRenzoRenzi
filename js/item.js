@@ -78,6 +78,11 @@
     $("item-text").innerHTML = text ? Exhibition.formatText(text.content) : "<p>[text to be written]</p>";
   }
 
+  /** Alt text of one image: its entry in item.imageAlt, or the item title when none is given. */
+  function imageAlt(path) {
+    return (item.imageAlt || {})[path] || Exhibition.plainTitle(item.title);
+  }
+
   /**
    * Media of the item, inside #item-media: every local file (an <img> for image
    * files, a video player for MP4s, a PDF viewer for a PDF, a link for anything else), then every entry of
@@ -99,7 +104,7 @@
         const img = document.createElement("img");
         img.className = "item-asset";
         img.src = encodeURI(path);
-        img.alt = Exhibition.plainTitle(item.title);
+        img.alt = imageAlt(path);
         box.appendChild(img);
       } else if (/\.mp4$/i.test(path)) {
         const video = document.createElement("video");
@@ -326,7 +331,6 @@
     const viewport = viewer.querySelector(".item-pdf-viewport");
     viewport.querySelector("canvas").remove();
     const img = document.createElement("img");
-    img.alt = Exhibition.plainTitle(item.title);
     viewport.appendChild(img);
 
     let pageNumber = 1;
@@ -334,6 +338,7 @@
 
     function show() {
       img.src = encodeURI(paths[pageNumber - 1]);
+      img.alt = imageAlt(paths[pageNumber - 1]);
       img.style.width = `${zoom * 100}%`;
       previous.disabled = pageNumber <= 1;
       next.disabled = pageNumber >= paths.length;
