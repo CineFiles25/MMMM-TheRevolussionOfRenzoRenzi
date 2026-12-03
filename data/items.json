@@ -1351,7 +1351,22 @@
       "theme": "Who was Renzo Renzi? The volunteer, then the trial",
       "intro": "Before the critic and the filmmaker, there is a young man in uniform. Here Renzi is a volunteer, then a man facing a trial, and his letters and portraits show who he was behind the pen.",
       "transition": "Leaving the soldier behind, Renzi turns to the camera. Walk on, and the filmmaker takes the stage.",
-      "color": "#cdd4db"
+      "color": "#cdd4db",
+      "mapShape": [
+        [67.53, 48.35],
+        [63.42, 51.06],
+        [61.93, 67.56],
+        [63.05, 70.54],
+        [61.98, 81.38],
+        [64.09, 83.2],
+        [68.85, 83.73],
+        [70.51, 81.81],
+        [70.93, 74.93],
+        [69.72, 72.29],
+        [71.55, 69.41],
+        [72.94, 53.31],
+        [71.63, 49.01]
+      ]
     },
     {
       "id": "room-2",
@@ -1360,7 +1375,18 @@
       "theme": "Pen and camera",
       "intro": "The pen gives way to the camera. Renzi writes screenplays, directs short documentaries and photographs the city he loves, where its porticoes become his set.",
       "transition": "Scripts, sets and photographs lead to the last room. Walk on, and the story turns to Fellini and *La strada*{it}.",
-      "color": "#bbcbc2"
+      "color": "#bbcbc2",
+      "mapShape": [
+        [44.97, 46.49],
+        [42.86, 59.72],
+        [41.1, 60.62],
+        [39.83, 63.13],
+        [40.28, 66.77],
+        [43.43, 68.42],
+        [62.5, 70.54],
+        [63.52, 67.16],
+        [64.73, 49.74]
+      ]
     },
     {
       "id": "room-3",
@@ -1368,7 +1394,50 @@
       "title": "Renzo Renzi, the friend: Renzi & Fellini",
       "theme": "La Strada and the friendship",
       "intro": "The last room follows a friendship. Renzi and Federico Fellini share the story of *La strada*{it}, and Fellini can even tease his friend: his caricature of Renzi asks what Federico is waiting for to make the revolution.",
-      "color": "#f2f2d7"
+      "color": "#f2f2d7",
+      "mapShape": [
+        [11.38, 40.58],
+        [11.76, 45.63],
+        [10.96, 46.99],
+        [10.69, 56.78],
+        [13.47, 57.47],
+        [14.14, 52.22],
+        [14.63, 54.6],
+        [18.48, 56.15],
+        [17.98, 60.55],
+        [18.55, 61.71],
+        [20.41, 61.08],
+        [20.91, 58.13],
+        [24.03, 61.21],
+        [22.92, 63.46],
+        [23.78, 65.71],
+        [26.86, 66.34],
+        [28.05, 63.19],
+        [39.63, 66.17],
+        [40.95, 63.86],
+        [39.81, 61.54],
+        [41.69, 61.97],
+        [43.85, 60.68],
+        [44.84, 51.03],
+        [46.3, 48.41],
+        [45.56, 46.59],
+        [41.74, 45.44],
+        [37.18, 46.66],
+        [30.75, 45.93],
+        [28.25, 43.39],
+        [27.95, 40.67],
+        [26.34, 38.66],
+        [24.93, 38.66],
+        [23.46, 40.91],
+        [20.71, 33.37],
+        [18.23, 33.1],
+        [16.87, 34.56],
+        [16.94, 37.0],
+        [18.65, 38.06],
+        [19.74, 43.55],
+        [14.46, 43.15],
+        [13.49, 39.58]
+      ]
     }
   ]
 }
