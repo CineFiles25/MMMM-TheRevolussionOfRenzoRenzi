@@ -1,9 +1,8 @@
 /* THEME 04 / FELLINI + RENZI / UN ALBUM ITALIANO
-   电影记忆相册：标志性面孔、底片接触印样、首映档案、导演与评论家的对话。
-   与主题三不同：冷白相纸、黑色底片、朱红编辑标记，不采用绿金旧海报装潢。
-   仅 CSS 切换；HTML、JS、路线和展品数据完全保留。
-   学习顺序：本地字体 → 多层照片背景 → 伪元素标签 → Grid → 接触印样 → 响应式。
-*/
+   A cinema-memory album of faces, contact sheets, premieres and the director-critic relationship.
+   Photographic paper, black film and red editorial marks distinguish it from Theme 3.
+   CSS changes presentation only; HTML, JavaScript, routes and item data retain their behaviour.
+   Reading order: fonts, layered images, labels, Grid, contact sheets and responsive rules. */
 
 @font-face {
   font-family: "Album Mono";
@@ -70,11 +69,8 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-/* 1. 四格底片接触印样。
-   第一层 SVG 只画分隔线与片名，下面四层是独立历史照片。
-   背景图顺序与位置、尺寸一一对应；不会生成新的展品。
-   22%、30%、25%、23% 是四张照片的宽度，合计 100%。
-*/
+/* 1. Four-frame contact sheet. An SVG supplies dividers and captions above four historical images.
+   Image order matches size and position lists. Widths 22%, 30%, 25% and 23% total 100%. */
 
 body > header {
   position: relative;
@@ -88,7 +84,7 @@ body > header {
   background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
 }
 
-/* 像贴在接触印样上的档案纸条，字小于面孔，不占据整个视觉中心。 */
+/* A small archive caption stays secondary to the faces in the contact sheet. */
 
 body > header::before {
   content: none;
@@ -101,20 +97,20 @@ body > header .site-title {
   position: absolute;
   top: 14px;
   left: 16px;
-  background-color: #f5f2e9;
-  color: #202629;
+  background: transparent;
+  color: #fff7e6;
   font-family: "Album Condensed", Arial, sans-serif;
   font-size: 1.25em;
   line-height: 1.1;
   letter-spacing: 1px;
   transform: rotate(-2deg);
-  box-shadow: 2px 3px 0 rgba(0,0,0,0.22);
+  box-shadow: none;
+  text-shadow: 0 1px 3px #000, 0 0 7px #000c;
   pointer-events: none;
 }
 
-/* 年份为颁奖年份，已查官方档案，不等同于影片首映年份。
-   这些荣誉属于 Fellini 影片，不暗示 Renzi 参与了所有影片制作。
-*/
+/* Dates refer to award years, checked against official archives, rather than premiere years.
+   The honours belong to Fellini's films and do not imply Renzi worked on every film. */
 
 body > header .info-panel {
   background-color: #f5f2e9;
@@ -166,9 +162,8 @@ header label {
   font-size: 11px;
 }
 
-/* 2. 编辑桌的两页：左边定位图，右边相册索引。
-   冷灰底色和不对称朱红标记区分于主题一、二的复古节目纸。
-*/
+/* 2. Two pages of an editing desk: location map and album index.
+   Cool grey paper and asymmetric red marks distinguish it from the older programme themes. */
 
 body #map-page {
   display: grid;
@@ -193,9 +188,8 @@ body #map-page {
   mix-blend-mode: multiply;
 }
 
-/* 档案照片脚注：原仓库的《大路》首映照。
-   文字用遮罩提高对比；图片仍只是装饰，不改变地图本身。
-*/
+/* An archival footnote uses the repository's La strada premiere photograph.
+   A veil improves caption contrast; the decorative image does not change the map. */
 
 #map-stage::after {
   align-items: flex-end;
@@ -210,9 +204,8 @@ body #map-page {
   letter-spacing: 2px;
 }
 
-/* 3. 右侧像编辑过的照片索引：相纸、打字机编号、选择标记。
-   :has(input:checked) 把选中的路线变成黑底白字。
-*/
+/* 3. A photographic index with paper, typed numbers and selection marks.
+   :has(input:checked) highlights the selected route with light text on a dark surface. */
 
 #map-page #map-side {
   min-height: 0;
@@ -326,9 +319,8 @@ input[type="radio"] {
   background-color: #202629;
 }
 
-/* Renzi 与 Fellini 的真实漫画资料是这一主题的另一条线索。
-   不是把 Renzi 当成所有影片的编剧，而是呈现评论、策展和交往记忆。
-*/
+/* The authentic Renzi-Fellini caricature represents criticism, curating and friendship.
+   It does not present Renzi as the screenwriter of every featured film. */
 
 #map-side::after {
   content: "";
@@ -373,9 +365,8 @@ input[type="radio"] {
   fill: #fff;
 }
 
-/* 4. 展品像放大的单张接触印样，标题像资料夹标签。
-   照片本身不做黑白滤镜，保留原始资料颜色。
-*/
+/* 4. Items resemble enlarged contact prints with archive-label headings.
+   Original images retain their colours. */
 
 #item-main {
   flex: 1;
@@ -482,7 +473,7 @@ button:disabled {
   cursor: default;
 }
 
-/* 5. 悬停像翻看照片；不使用假播放按钮，不自动切换或闪烁。 */
+/* 5. Restrained hover feedback suggests handling photographic prints. */
 
 @media (hover: hover) {
   #item-media img:hover {
@@ -506,7 +497,7 @@ button:disabled {
     letter-spacing: 0;
   }
 
-  /* 手机上保留面孔空间，奖项标签在较宽屏幕显示。 */
+  /* On mobile, reserve space for faces; award labels appear on wider screens. */
 
   header nav {
     gap: 6px;
@@ -584,9 +575,9 @@ button:disabled {
   }
 }
 
-/* River: match the team's current HTML ids (HTML-IDS.md).
-   Keep the existing two-column grid and independently scrolling media/text.
-   仅调整 CSS 选择器和外观，不修改队友的 HTML 或交互代码。 */
+/* River: match the team's current HTML IDs (HTML-IDS.md).
+   Preserve the two-column layout and independently scrolling media/text.
+   CSS changes selectors and presentation only, not HTML or interaction logic. */
 
 body > header {
   display: block;
@@ -655,9 +646,8 @@ header nav {
   }
 }
 
-/* River / layout study: compact masthead, readable route column,
-   and the team's real collection links as the only bottom film strip.
-   只调整主题四CSS，不改地图坐标、藏品链接和滚动脚本。 */
+/* River / compact masthead, readable route column and the team's collection links as the bottom film strip.
+   CSS styling preserves map coordinates, collection links and scrolling logic. */
 
 body > header {
   height: 170px;

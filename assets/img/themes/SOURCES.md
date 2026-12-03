@@ -373,3 +373,10 @@ Twenty-four-second drifting fades across ten scenes; centre images are lighter. 
 - Batti lei: https://sport.quotidiano.net/altri-sport/da-allen-a-fantozzi-anti-eroi-e750a2fa
 
 Ha/?! and Mah/Boh/Eh/Uff are original generic graphic reactions, not attributed film quotations. Reactions sit in peripheral gaps at lower opacity; sparse sweat, surprise and music marks are native vector/text decorations. Reduced-motion and small-screen alternatives included. Phone/coffee graphics, map, markers, routes, header, reading panel and collection design retained. No HTML, JavaScript or catalogue changes in this release.
+
+## Theme 2 header interface props (2026-12-03)
+
+- `melodrama-navigation-palette-v1.png`: wooden artist-palette surface behind the existing navigation links.
+- `melodrama-theme-palette-v1.png`: matching palette surface and six pigment samples for the existing theme selector.
+
+These two transparent interface props were generated with the built-in image generation tool. They are decorative interpretations, not photographs of historical objects. Original prompts are recorded in `melodrama-palettes-generation-notes.txt`. The discarded paint-smear experiment is not a runtime dependency and is excluded from this release.
