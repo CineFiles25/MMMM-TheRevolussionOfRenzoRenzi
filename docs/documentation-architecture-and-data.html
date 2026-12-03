@@ -1,0 +1,119 @@
+<!--
+  Documentation fragment: "Architecture and data" (Laura Bortoli).
+  Paste it inside <section id="documentation"> of documentation.html, in place of "To be written."
+  (or after Claudia's content section). Headings start at h3 because the section title is an h2.
+  No inline styles: the tables and lists use the site's theme CSS.
+-->
+
+<h3 id="doc-architecture">Architecture and data</h3>
+<p>This part explains how the site is built: what is written by hand in the HTML, what lives in the data files, and what the JavaScript does. The aim was a site that is easy to explain line by line. It uses only plain HTML, CSS and JavaScript, with no framework and no build step, and it works as static files on GitHub Pages.</p>
+
+<h4 id="doc-layers">Three layers that stay separate</h4>
+<table>
+  <caption>Who writes what</caption>
+  <thead>
+    <tr><th scope="col">Layer</th><th scope="col">Contains</th><th scope="col">Does not contain</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">HTML</th>
+      <td>The structure of each page and its fixed words (menu, button labels, legends). Every place where content will appear has an <code>id</code>.</td>
+      <td>Any content of the exhibition (titles, texts, metadata).</td>
+    </tr>
+    <tr>
+      <th scope="row">JSON (<code>data/</code>)</th>
+      <td>All the content: 16 items with their metadata and three texts each, the three narratives, the three rooms and the positions on the plan.</td>
+      <td>Layout or presentation.</td>
+    </tr>
+    <tr>
+      <th scope="row">JavaScript (<code>js/</code>)</th>
+      <td>Loads the JSON, finds each element <strong>by its id</strong> with <code>document.getElementById</code> and fills it. It also handles navigation, themes and the text versions.</td>
+      <td>Layout: scripts never build the page structure, they only fill the elements that the HTML provides (apart from small interactive parts such as the map markers and the viewers).</td>
+    </tr>
+  </tbody>
+</table>
+<p>The link between HTML and JavaScript is a list of ids, kept in <code>docs/HTML-IDS.md</code> in the repository. Whoever writes the HTML gives the listed ids to the elements, and the page fills itself. This also made it possible for three people to work in parallel: the content and HTML, the CSS themes and the data and scripts could change independently, as long as the ids stayed the same.</p>
+
+<h4 id="doc-files">Pages, scripts and data</h4>
+<table>
+  <caption>Page, script and what it fills</caption>
+  <thead>
+    <tr><th scope="col">Page</th><th scope="col">Script</th><th scope="col">What the script does</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row"><code>index.html</code></th>
+      <td><code>js/main.js</code>, <code>js/index.js</code></td>
+      <td>Fills the narrative descriptions and draws the three rooms on the plan of the cover (see "The map").</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>map.html</code></th>
+      <td><code>js/main.js</code>, <code>js/map.js</code></td>
+      <td>Draws the markers and the route on the plan, builds the itinerary and room choices, and lists the stops.</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>exhibition.html</code></th>
+      <td><code>js/main.js</code>, <code>js/item.js</code></td>
+      <td>Shows one item: title, metadata, media, one of its three texts, room texts, previous and next buttons and the film strip.</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>documentation.html</code></th>
+      <td><code>js/main.js</code>, <code>js/index.js</code></td>
+      <td>Only the shared parts (the theme selector).</td>
+    </tr>
+  </tbody>
+</table>
+<p><code>js/main.js</code> defines one global object, <code>Exhibition</code>, shared by all pages. It loads <code>data/items.json</code> and <code>data/narratives.json</code> once, finds items, narratives and rooms by id, computes the previous and next item of a narrative, applies the chosen theme, handles the text versions, and builds links. It does not write any page layout. Each page script starts with <code>Exhibition.initPage()</code>, which loads the data, applies the theme saved by the visitor and fills the theme selector.</p>
+
+<h4 id="doc-data">The data</h4>
+<p><strong>Items (<code>data/items.json</code>).</strong> Each of the 16 items has an <code>id</code>, <code>title</code>, <code>creator</code>, <code>images</code> (local files), <code>externalLinks</code> (things hosted elsewhere, such as a YouTube embed or a catalogue record), <code>texts</code> (three versions), <code>mapPosition</code> and <code>metadata</code>. The cataloguing metadata come from the research table <code>data/items.csv</code>: all of its cataloguing columns are kept in the <code>metadata</code> object, so nothing is lost when the JSON is generated.</p>
+<p><strong>Narratives (<code>data/narratives.json</code>).</strong> A narrative is just a title, a description and an ordered list of item ids. An item can belong to several narratives without being duplicated. There are three: <em>Renzo Renzi: a life</em> (the required historical timeline, 16 items), <em>From subject to film</em> (7 items) and <em>Guide to walking in Bologna</em> (5 items).</p>
+<p><strong>Rooms (in <code>data/items.json</code>).</strong> Each of the three rooms has an <code>id</code>, <code>title</code>, <code>color</code>, an introductory text (<code>intro</code>), a passage text to the next room (<code>transition</code>) and the outline of the room on the plan (<code>mapShape</code>). Each item says which room it is in with <code>mapPosition.area</code>.</p>
+
+<h4 id="doc-texts">Three texts for every item</h4>
+<p>Every item has three versions of its text, written by Claudia on the grid of length, competence and audience (48 texts in total). They are called "voices":</p>
+<table>
+  <caption>The three text versions</caption>
+  <thead>
+    <tr><th scope="col">Label on the site</th><th scope="col">Voice id</th><th scope="col">Idea</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Read less</th><td><code>museum</code></td><td>A short text for a general adult visitor (the default).</td></tr>
+    <tr><th scope="row">Read more</th><td><code>archival</code></td><td>A longer text with catalogue details, for a scholar.</td></tr>
+    <tr><th scope="row">Told by Renzo</th><td><code>renzo</code></td><td>A very short text for young visitors, in the voice of an imagined Renzi (not his real words).</td></tr>
+  </tbody>
+</table>
+<p>The three radio buttons are written in the HTML. The script only listens to them, shows the right text and announces the change to screen readers. The choice is remembered in the browser (<code>localStorage</code>, key <code>exhibition:textVoice</code>) and applies to every item the visitor opens.</p>
+<p>The texts are plain text in the JSON: a blank line starts a new paragraph, a line break becomes a line break, and <code>*asterisks*</code> mark italics. A function in <code>main.js</code> escapes the text first and then turns these marks into HTML, so a text can never insert markup into the page. A language code after the closing asterisk marks the language of a foreign phrase for screen readers: <code>*La strada*{it}</code> becomes <code>&lt;em lang="it"&gt;La strada&lt;/em&gt;</code>. The same codes work for French (<code>fr</code>) and for the Bolognese dialect (<code>egl</code>), and the titles and the italic phrases in the texts are marked in this way.</p>
+
+<h4 id="doc-navigation">Navigation and state</h4>
+<p>Everything the visitor has chosen is in the address. An item is opened with <code>exhibition.html?narrative=&lt;narrative id&gt;&amp;item=&lt;item id&gt;</code>, the map with <code>map.html?narrative=&lt;id&gt;</code>, <code>?narrative=all</code> or <code>?room=&lt;room id&gt;</code>. For this reason every state of the site is an ordinary link: it can be bookmarked, shared and reached with the back button, and the markers and lists of the map are real links, not click handlers.</p>
+<p>On an item page, the buttons "Previous item" and "Next item" move within the narrative that is open, and they are disabled at its two ends. At the end of a narrative a "Next narrative" button appears and opens the first item of the following one. The film strip below the item is hidden at first and opens with the "Show items" button. It shows only the strip of the current narrative and marks the current item with <code>aria-current</code>. When a page includes the element <code>#narrative-select</code>, the script fills it with the narratives, and choosing one opens its first item.</p>
+<p>The media of an item depend on its type, and they come from the data: images, with a viewer that has zoom and page buttons for letters, manuscripts and drawings; MP4 video players; a PDF viewer; and embedded videos for the entries in <code>externalLinks</code>. If an item has no media yet, the page says so.</p>
+<p>The item page also uses the room texts. In a given narrative, the first item of each room shows the introduction of that room, and the last item of a room shows the passage text to the next one, so the visitor knows when the walk moves to another room.</p>
+
+<h4 id="doc-themes">Themes</h4>
+<p>The six themes are listed in <code>main.js</code> with their historical period and style. The theme selector, written in the HTML, is filled by the script. Choosing a theme sets <code>data-theme</code> on the page, switches the theme stylesheet that the page links, and saves the choice (<code>localStorage</code>, key <code>exhibition:theme</code>), so every page opens in the theme the visitor chose. The design of the themes themselves (typefaces, colours, layout) is described in the section on typographic choices.</p>
+
+<h4 id="doc-map">The map</h4>
+<p>The plan of the museum is an image (4032 × 3024 px) inside an inline SVG, so it scales to any screen. The position of each item is stored in the JSON as <strong>percentages</strong> of the image (<code>x</code> and <code>y</code>), not as pixels, so the markers stay correct at any size. The script draws one numbered link per item. When the visitor chooses a narrative, the stops are joined by a dashed route in the order of the narrative and the other items are dimmed. The choice of itinerary and of room is always available as radio buttons, and the items are always listed next to the map, so the plan is never the only way to reach an item. A message that is read aloud by screen readers announces the choice that was made.</p>
+<p>On the cover, the same plan shows the three rooms. Each room has an outline in the JSON (<code>mapShape</code>, in percentages), and the script draws a copy of the plan cut to that outline. When the visitor points at a room, or reaches it with the keyboard, the room lifts off the plan and a card with its title, description and number of objects appears. A click opens the map filtered on that room. On touch screens the first tap shows the text in a box under the plan and the second tap opens the map, and with the setting for reduced motion the lift is not animated. The card has a fixed readable style in all themes.</p>
+
+<h4 id="doc-accessibility">Accessibility choices in the code</h4>
+<ul>
+  <li>Page elements that can be clicked are real links and buttons, so they work with the keyboard and with assistive technologies.</li>
+  <li>Changes that happen without a page reload (the text version, the itinerary) are announced in a polite live region.</li>
+  <li>Foreign-language words and titles are marked with the <code>lang</code> attribute.</li>
+  <li>The state of the film strip is exposed with <code>aria-expanded</code> and the current item with <code>aria-current</code>.</li>
+  <li>The text version is a group of radio buttons, which the keyboard can reach with the arrow keys.</li>
+  <li>Every visual element on the map and on the cover has a text equivalent (the list of the itinerary, the list of the rooms, the card text).</li>
+</ul>
+
+<h4 id="doc-limits">Choices and limits</h4>
+<ul>
+  <li><strong>No wraparound.</strong> The previous and next buttons stop at the ends of a narrative, so a visitor always knows where the narrative starts and ends.</li>
+  <li><strong>Served over HTTP.</strong> The data are loaded with <code>fetch</code>, so the site must be opened from a web server (GitHub Pages, or a local server while testing) and not by double-clicking the HTML file.</li>
+  <li><strong>External libraries.</strong> The only library is pdf.js, loaded from a CDN, to display the PDF of an item. If it cannot be loaded, the page shows a link to open the file.</li>
+  <li><strong>Large videos.</strong> The two videos of the documentary and the interview are large files kept with Git LFS.</li>
+  <li><strong>Language.</strong> The site and the texts are in English; Italian titles and quotations stay in Italian and are marked as such.</li>
+</ul>
