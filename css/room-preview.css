@@ -51,7 +51,6 @@
 
 #preview-rooms .room-card-body {
   box-sizing: border-box;
-  height: 100%;
   padding: 30px 60px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.94);
@@ -123,5 +122,84 @@
 
   #room-info .room-info-title {
     font-weight: bold;
+  }
+}
+
+/* Legibility in every theme. The themes style every <p> of the page (blurred text-shadow, gradient text
+   with a transparent colour, handwriting or mono fonts, tiny font sizes), which made the cards hard to
+   read. The cards (and the small-screen panel) are always dark text on white, in a plain font. */
+#preview-rooms .room-card-body,
+#preview-rooms .room-card-body *,
+#room-info,
+#room-info * {
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif !important;
+  color: #1b1b1b !important;
+  -webkit-text-fill-color: #1b1b1b !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1;
+}
+
+#preview-rooms .room-card-body {
+  background: rgba(255, 255, 255, 0.97) !important;
+}
+
+#preview-rooms .room-card-body p,
+#room-info p {
+  max-width: none !important;
+  padding: 0 !important;
+  font-style: normal !important;
+  text-align: center !important;
+}
+
+#preview-rooms .room-card-body p::before,
+#preview-rooms .room-card-body p::after,
+#room-info p::before,
+#room-info p::after {
+  content: none !important;
+}
+
+#preview-rooms .room-card-body em,
+#room-info em {
+  font-style: italic !important;
+}
+
+#preview-rooms .room-title {
+  margin: 0 0 20px !important;
+  font-size: 100px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+}
+
+#preview-rooms .room-intro {
+  margin: 0 !important;
+  font-size: 68px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+}
+
+#preview-rooms .room-count {
+  margin: 20px 0 0 !important;
+  font-size: 52px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 700px) {
+  #room-info p {
+    margin: 0 0 0.5rem !important;
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #room-info .room-info-title {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
   }
 }
