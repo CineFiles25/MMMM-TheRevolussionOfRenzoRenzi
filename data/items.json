@@ -955,41 +955,41 @@
       "externalLinks": []
     },
     {
-      "id": "renzi_interview_2000",
+      "id": "renzi_portrait",
       "order": 12,
-      "title": "*Cinema in Bologna: Renzo Renzi and the Columbus Film*",
-      "creator": "[uncredited]",
+      "title": "Renzo Renzi taking a photograph",
+      "creator": "Unknown photographer",
       "metadata": {
         "subject": "Renzo Renzi",
         "publisher": "Cineteca di Bologna",
-        "contributor": "Renzo Renzi | [uncredited]",
-        "date": "2000",
-        "type": "Video Interview",
-        "format": "VHS | 5.25 min | colour | sound",
+        "contributor": null,
+        "date": null,
+        "type": "Photograph",
+        "format": "Vintage gelatin silver print. Original analog photograph. | Analog photographic print | Gelatin silver print | Digital JPEG surrogate | black and white",
         "source": null,
-        "language": "it",
-        "relation": "Renzo Renzi Collection",
-        "coverage": "Bologna, Italy",
-        "rights": "© Cineteca di Bologna",
-        "standard": "FIAF",
-        "other_title_information": "Official title screen: 'Il cinema a Bologna – Renzo Renzi e la Columbus film'",
+        "language": null,
+        "relation": "Renzo Renzi Fund",
+        "coverage": "Unknown location",
+        "rights": "© Renzi Estate",
+        "standard": null,
+        "other_title_information": null,
         "series": null,
         "extent": null,
         "dimensions": null,
-        "physical_description": null,
-        "colour": "colour",
-        "sound": "sound",
-        "duration": "5.25 min",
+        "physical_description": "Vintage gelatin silver print. Original analog photograph.",
+        "colour": "black and white",
+        "sound": null,
+        "duration": null,
         "length": null,
         "inscription": null,
         "institution": "Cineteca di Bologna",
-        "collection": "Renzo Renzi Collection",
-        "current_location": "Renzo Renzi Library, Cineteca di Bologna",
-        "depicted_event": null,
-        "depicted_place": null,
+        "collection": "Renzo Renzi Fund",
+        "current_location": null,
+        "depicted_event": "Renzo Renzi taking a photograph",
+        "depicted_place": "Unknown location",
         "inventory_number": null,
         "catalogue_number": null,
-        "identifiers": null,
+        "identifiers": "Famiglia-Renzi_002",
         "archival_description": null,
         "edition": null,
         "pages": null,
@@ -997,9 +997,11 @@
         "conditions_governing_reproduction": null
       },
       "images": [
-        "assets/items/renzi_interview_2000.mp4"
+        "assets/items/renzi_portrait.jpg"
       ],
-      "poster": "assets/items/renzi_interview_2000.png",
+      "imageAlt": {
+        "assets/items/renzi_portrait.jpg": "Black-and-white photo of Renzo Renzi lying on the grass in front of a stone wall, holding a camera to his eye."
+      },
       "texts": [
         {
           "voice": "museum",
@@ -1007,7 +1009,7 @@
           "competence": "average",
           "audience": "general adult",
           "lang": "en",
-          "content": "What does Renzi remember about making films? In this interview, recorded in 2000, he talks about his work and the history of Columbus Film, the short-film company he helped found.\nThe conversation lets visitors encounter Renzi in his own voice. The original recording runs for 5.25 minutes.",
+          "content": "Here Renzo Renzi is both the subject of a photograph and a person taking one. Someone else's camera catches him looking through his own.\n\nThe photograph's maker - probably a family member -, date and location are unknown. It offers an informal introduction to a man whose work involved looking at the world through images as well as words.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -1016,7 +1018,7 @@
           "competence": "advanced",
           "audience": "scholar",
           "lang": "en",
-          "content": "The Cineteca di Bologna produced this video interview, titled *Il cinema a Bologna: Renzo Renzi e la Columbus film*{it}, in 2000. It records Renzi discussing his work and the history of Columbus Film. The colour VHS recording runs for 5.25 minutes and has sound; neither a director nor an interviewer is credited.\n\nColumbus Film was founded in 1950 by Renzi, Enzo Biagi, Luigi Pizzi and Renato Zambonelli. The interview offers a later account of that work from one of its participants. The recording belongs to the Renzo Renzi Collection.",
+          "content": "This undated black-and-white photograph depicts Renzo Renzi taking a photograph. Neither the photographer nor the location is known. The original is described as a vintage gelatin silver print; a digital surrogate is available through the Cineteca di Bologna. The image is associated with the Renzo Renzi Fund and the identifier Famiglia-Renzi_002.\n\nThe composition places Renzi on both sides of the photographic encounter: he is shown using a camera while being photographed by someone else. The undetermined date prevents the image from being placed securely in a chronology of his life and work.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         },
         {
@@ -1025,14 +1027,14 @@
           "competence": "introductory",
           "audience": "young",
           "lang": "en",
-          "content": "Let's talk about films: my short films.\nIn this 2000 interview, I talk about my life, work and Columbus Film, my production company.\nA chance for this storyteller to become the story.",
+          "content": "Who's behind the camera, who's in front of it?\nHere I take a photograph while someone else photographs me.\nPlace, date and person behind the other camera? I don't remember.",
           "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
         }
       ],
       "mapPosition": {
         "area": "room-1",
-        "x": 69.4,
-        "y": 51.3
+        "x": 69.3,
+        "y": 62.9
       },
       "externalLinks": []
     },
@@ -1125,92 +1127,8 @@
       "externalLinks": []
     },
     {
-      "id": "renzi_portrait",
-      "order": 14,
-      "title": "Renzo Renzi taking a photograph",
-      "creator": "Unknown photographer",
-      "metadata": {
-        "subject": "Renzo Renzi",
-        "publisher": "Cineteca di Bologna",
-        "contributor": null,
-        "date": null,
-        "type": "Photograph",
-        "format": "Vintage gelatin silver print. Original analog photograph. | Analog photographic print | Gelatin silver print | Digital JPEG surrogate | black and white",
-        "source": null,
-        "language": null,
-        "relation": "Renzo Renzi Fund",
-        "coverage": "Unknown location",
-        "rights": "© Renzi Estate",
-        "standard": null,
-        "other_title_information": null,
-        "series": null,
-        "extent": null,
-        "dimensions": null,
-        "physical_description": "Vintage gelatin silver print. Original analog photograph.",
-        "colour": "black and white",
-        "sound": null,
-        "duration": null,
-        "length": null,
-        "inscription": null,
-        "institution": "Cineteca di Bologna",
-        "collection": "Renzo Renzi Fund",
-        "current_location": null,
-        "depicted_event": "Renzo Renzi taking a photograph",
-        "depicted_place": "Unknown location",
-        "inventory_number": null,
-        "catalogue_number": null,
-        "identifiers": "Famiglia-Renzi_002",
-        "archival_description": null,
-        "edition": null,
-        "pages": null,
-        "conditions_governing_access": null,
-        "conditions_governing_reproduction": null
-      },
-      "images": [
-        "assets/items/renzi_portrait.jpg"
-      ],
-      "imageAlt": {
-        "assets/items/renzi_portrait.jpg": "Black-and-white photo of Renzo Renzi lying on the grass in front of a stone wall, holding a camera to his eye."
-      },
-      "texts": [
-        {
-          "voice": "museum",
-          "length": "medium",
-          "competence": "average",
-          "audience": "general adult",
-          "lang": "en",
-          "content": "Here Renzo Renzi is both the subject of a photograph and a person taking one. Someone else's camera catches him looking through his own.\n\nThe photograph's maker - probably a family member -, date and location are unknown. It offers an informal introduction to a man whose work involved looking at the world through images as well as words.",
-          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
-        },
-        {
-          "voice": "archival",
-          "length": "long",
-          "competence": "advanced",
-          "audience": "scholar",
-          "lang": "en",
-          "content": "This undated black-and-white photograph depicts Renzo Renzi taking a photograph. Neither the photographer nor the location is known. The original is described as a vintage gelatin silver print; a digital surrogate is available through the Cineteca di Bologna. The image is associated with the Renzo Renzi Fund and the identifier Famiglia-Renzi_002.\n\nThe composition places Renzi on both sides of the photographic encounter: he is shown using a camera while being photographed by someone else. The undetermined date prevents the image from being placed securely in a chronology of his life and work.",
-          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
-        },
-        {
-          "voice": "renzo",
-          "length": "very brief",
-          "competence": "introductory",
-          "audience": "young",
-          "lang": "en",
-          "content": "Who's behind the camera, who's in front of it?\nHere I take a photograph while someone else photographs me.\nPlace, date and person behind the other camera? I don't remember.",
-          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
-        }
-      ],
-      "mapPosition": {
-        "area": "room-1",
-        "x": 69.3,
-        "y": 62.9
-      },
-      "externalLinks": []
-    },
-    {
       "id": "l_armata_s_agapo",
-      "order": 15,
+      "order": 14,
       "title": "*L'armata s'agapò*{it}",
       "zoomable": true,
       "creator": "Renzo Renzi",
@@ -1290,6 +1208,88 @@
         "area": "room-1",
         "x": 63.8,
         "y": 62.2
+      },
+      "externalLinks": []
+    },
+    {
+      "id": "renzi_interview_2000",
+      "order": 15,
+      "title": "*Cinema in Bologna: Renzo Renzi and the Columbus Film*",
+      "creator": "[uncredited]",
+      "metadata": {
+        "subject": "Renzo Renzi",
+        "publisher": "Cineteca di Bologna",
+        "contributor": "Renzo Renzi | [uncredited]",
+        "date": "2000",
+        "type": "Video Interview",
+        "format": "VHS | 5.25 min | colour | sound",
+        "source": null,
+        "language": "it",
+        "relation": "Renzo Renzi Collection",
+        "coverage": "Bologna, Italy",
+        "rights": "© Cineteca di Bologna",
+        "standard": "FIAF",
+        "other_title_information": "Official title screen: 'Il cinema a Bologna – Renzo Renzi e la Columbus film'",
+        "series": null,
+        "extent": null,
+        "dimensions": null,
+        "physical_description": null,
+        "colour": "colour",
+        "sound": "sound",
+        "duration": "5.25 min",
+        "length": null,
+        "inscription": null,
+        "institution": "Cineteca di Bologna",
+        "collection": "Renzo Renzi Collection",
+        "current_location": "Renzo Renzi Library, Cineteca di Bologna",
+        "depicted_event": null,
+        "depicted_place": null,
+        "inventory_number": null,
+        "catalogue_number": null,
+        "identifiers": null,
+        "archival_description": null,
+        "edition": null,
+        "pages": null,
+        "conditions_governing_access": null,
+        "conditions_governing_reproduction": null
+      },
+      "images": [
+        "assets/items/renzi_interview_2000.mp4"
+      ],
+      "poster": "assets/items/renzi_interview_2000.png",
+      "texts": [
+        {
+          "voice": "museum",
+          "length": "medium",
+          "competence": "average",
+          "audience": "general adult",
+          "lang": "en",
+          "content": "What does Renzi remember about making films? In this interview, recorded in 2000, he talks about his work and the history of Columbus Film, the short-film company he helped found.\nThe conversation lets visitors encounter Renzi in his own voice. The original recording runs for 5.25 minutes.",
+          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
+        },
+        {
+          "voice": "archival",
+          "length": "long",
+          "competence": "advanced",
+          "audience": "scholar",
+          "lang": "en",
+          "content": "The Cineteca di Bologna produced this video interview, titled *Il cinema a Bologna: Renzo Renzi e la Columbus film*{it}, in 2000. It records Renzi discussing his work and the history of Columbus Film. The colour VHS recording runs for 5.25 minutes and has sound; neither a director nor an interviewer is credited.\n\nColumbus Film was founded in 1950 by Renzi, Enzo Biagi, Luigi Pizzi and Renato Zambonelli. The interview offers a later account of that work from one of its participants. The recording belongs to the Renzo Renzi Collection.",
+          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
+        },
+        {
+          "voice": "renzo",
+          "length": "very brief",
+          "competence": "introductory",
+          "audience": "young",
+          "lang": "en",
+          "content": "Let's talk about films: my short films.\nIn this 2000 interview, I talk about my life, work and Columbus Film, my production company.\nA chance for this storyteller to become the story.",
+          "_source": "data/text_grid.md (Claudia, review draft of 2026-11-11)"
+        }
+      ],
+      "mapPosition": {
+        "area": "room-1",
+        "x": 69.4,
+        "y": 51.3
       },
       "externalLinks": []
     },
