@@ -42,11 +42,8 @@
   transition: opacity 0.2s;
 }
 
-#preview-rooms .room:hover .room-card,
-#preview-rooms .room:focus-within .room-card,
-#preview-rooms .room.open .room-card {
+#preview-rooms .room-card.active {
   opacity: 1;
-  pointer-events: auto;
 }
 
 #preview-rooms .room-card-body {

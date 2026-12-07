@@ -62,7 +62,7 @@
   function buildChoice() {
     const box = $("itinerary-choice");
     const options = narratives.map((n) => ({ id: n.id, label: `${n.title} (${n.order.length} stops)` }));
-    options.push({ id: "all", label: "Show all items (no route)" });
+    options.push({ id: "all", label: "All items (no route)" });
     options.forEach((o) => {
       const label = document.createElement("label");
       const input = document.createElement("input");
@@ -88,7 +88,7 @@
     const options = rooms
       .filter((r) => items.some((i) => isPlaced(i) && i.mapPosition.area === r.id))
       .map((r) => ({ id: r.id, label: r.title, color: r.color }));
-    options.unshift({ id: "all", label: "All rooms" });
+    options.push({ id: "all", label: "All rooms" });
     options.forEach((o) => {
       const label = document.createElement("label");
       const input = document.createElement("input");

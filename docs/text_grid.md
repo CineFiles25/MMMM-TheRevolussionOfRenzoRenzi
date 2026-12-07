@@ -61,13 +61,13 @@ Take a closer look and decide for yourself.
 
 **Read less**
 
-Gelsomina, the character played by Giulietta Masina in Fellini's *La strada*, appears here with her small drum. Renzo Renzi drew her in pencil and coloured markers on cardboard.
+*Gelsomina col tamburo* (English title: *Gelsomina with the drum*) shows Gelsomina, the character played by Giulietta Masina in Fellini's *La strada*, with her small drum. Renzo Renzi drew her in pencil and coloured markers on cardboard.
 
 The portrait takes a character from a moving film and lets us spend time with her on a still page. The drawing is dated to around the 1950s, but its exact date is unknown.
 
 **Archival / Read more**
 
-Renzo Renzi's portrait shows Giulietta Masina as Gelsomina, the character she plays in Federico Fellini's *La strada*. Gelsomina appears with a small drum, a detail that connects the drawing to the film's world of itinerant performance. Renzi used pencil and coloured markers on cardboard measuring 25.2 by 17.2 centimetres.
+*Gelsomina col tamburo* (English title: *Gelsomina with the drum*) shows Giulietta Masina as Gelsomina, the character she plays in Federico Fellini's *La strada*. Gelsomina appears with a small drum, a detail that connects the drawing to the film's world of itinerant performance. Renzi used pencil and coloured markers on cardboard measuring 25.2 by 17.2 centimetres.
 
 The work is dated to around the 1950s; a more precise date is unknown. The drawing belongs to the Renzo Renzi Collection at the Cineteca di Bologna. Exactly when or why Renzi made it remains uncertain.
 
@@ -101,13 +101,13 @@ For once, I'm part of a photograph instead of making a film.
 
 **Read less**
 
-What would a walk through Bologna look like on film? In *Guida per camminare all'ombra*, Renzo Renzi turns his attention to the city's porticoes: the covered walkways that shape its streets.
+What would a walk through Bologna look like on film? In *Guida per camminare all'ombra* (English title: *Guide to walking in the shadow*), Renzo Renzi turns his attention to the city's porticoes: the covered walkways that shape its streets.
 
 Directed by Renzi and produced by Columbus Film in 1954, this short documentary was presented at the Venice Film Festival. It offers an invitation to look more closely at a familiar part of the city.
 
 **Archival / Read more**
 
-*Guida per camminare all'ombra* is a 1954 short documentary directed by Renzo Renzi and produced by Columbus Film. It explores Bologna's porticoes and runs for approximately eleven minutes. It is a colour film with sound on 35 mm and was presented at the Venice Film Festival.
+*Guida per camminare all'ombra* (English title: *Guide to walking in the shadow*) is a 1954 short documentary directed by Renzo Renzi and produced by Columbus Film. It explores Bologna's porticoes and runs for approximately eleven minutes. It is a colour film with sound on 35 mm and was presented at the Venice Film Festival.
 
 The film connects Renzi's filmmaking to Bologna's built environment. It is associated with the Renzo Renzi Fund at the Cineteca di Bologna; Archivio Luce also has a record for the film. Columbus Film, founded by Renzi and collaborators in 1950, produced short documentaries, including this one.
 
@@ -319,13 +319,13 @@ We were both imprisoned in Peschiera del Garda, and our case sparked a public de
 
 **Read less**
 
-What makes a city a city? In *Bologna, una città*, Renzo Renzi brings writing and photographs together to present Bologna, his beloved city, on the page. Aldo Ferrari and other photographers contributed the images.
+What makes a city a city? In *Bologna, una città* (English title: *Bologna, a city*), Renzo Renzi brings writing and photographs together to present Bologna, his beloved city, on the page. Aldo Ferrari and other photographers contributed the images.
 
 This expanded edition was printed in 1964. It gives the Bologna stroll another kind of stop: after walking and filming the city, we can sit down and read it.
 
 **Archival / Read more**
 
-*Bologna, una città* is a book by Renzo Renzi, illustrated with photographs by Aldo Ferrari and others. This is the expanded second edition, printed by Cappelli in Bologna in 1964. It contains 413 illustrated pages and measures 29 centimetres. Its shelfmark is Renzi.bi.L 0640 and its OCLC identifier is 964227634.
+*Bologna, una città* (English title: *Bologna, a city*) is a book by Renzo Renzi, illustrated with photographs by Aldo Ferrari and others. This is the expanded second edition, printed by Cappelli in Bologna in 1964. It contains 413 illustrated pages and measures 29 centimetres. Its shelfmark is Renzi.bi.L 0640 and its OCLC identifier is 964227634.
 
 The volume offers a way to study Renzi's relationship with Bologna through both text and photography. Ferrari also photographed Renzi on a documentary set, although it is not established that the set photograph appeared in this book.
 
@@ -362,6 +362,4 @@ The last room follows a friendship. Renzi and Federico Fellini share the story o
 **Transitions between rooms** (shown on the map page under each room)
 
 Room 1 → 2: Leaving the man behind, Renzi turns to the camera. Walk on, and the artist takes the stage.
-
-Room 2 → 3: Scripts, sets and photographs lead to the last room. Walk on, and the story turns to Fellini and *La strada*.
 

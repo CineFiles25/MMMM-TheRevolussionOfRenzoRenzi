@@ -96,7 +96,7 @@ body:is(:has(> main #documentation), :has(#preview-map)) {
 body:has(> #map-page) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(340px, 29vw, 530px);
-  grid-template-rows: 240px minmax(580px, calc(100vh - 280px)) auto;
+  grid-template-rows: 240px minmax(max(580px, calc(100vh - 280px)), auto) auto;
   grid-template-areas: "masthead reading" "plan reading" "footer footer";
   gap: 20px;
 }
@@ -341,7 +341,7 @@ body:has(> #map-page) #map-side {
 #map-page #map-stage #route-stops {
   flex: none !important;
   flex-wrap: nowrap !important;
-  justify-content: flex-start !important;
+  justify-content: safe center !important;
   gap: 0 !important;
   height: 190px;
   max-width: 100%;
@@ -378,8 +378,11 @@ html[data-theme="theme-3"] #map-page #map-stage #route-stops a {
 #map-page #map-stage #route-stops li:hover,
 #map-page #map-stage #route-stops li:focus-within {
   position: relative;
-  flex: 0 0 210px;
-  width: 210px;
+  /* Thumbnails share the available width (96px minimum); only longer lists scroll. */
+  flex: 1 1 96px;
+  min-width: 96px;
+  max-width: 210px;
+  width: auto;
   min-height: 0;
   padding: 5px 8px;
   border: 0;
@@ -399,9 +402,9 @@ html[data-theme="theme-3"] #map-page #map-stage #route-stops a {
 }
 
 #map-page #map-stage #route-stops img {
-  width: auto;
-  height: 110px;
-  max-width: 190px;
+  width: 100%;
+  height: 96px;
+  max-width: none;
   margin: auto;
   object-fit: contain;
   border: 0;
@@ -415,10 +418,34 @@ html[data-theme="theme-3"] #map-page #map-stage #route-stops a {
   display: block;
   color: var(--layout-ink);
   font-family: var(--page-heading);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.3;
-  max-height: 3.9em;
+  max-height: 5.2em;
   overflow: hidden;
+}
+
+/* Long lists (more than 7 stops, e.g. the full itinerary) wrap into compact rows instead of scrolling. */
+#map-page #map-stage #route-stops:has(li:nth-child(8)) {
+  flex-wrap: wrap !important;
+  align-content: flex-start;
+  height: auto;
+  overflow: visible;
+}
+
+#map-page #map-stage #route-stops:has(li:nth-child(8)) li {
+  flex: 1 1 96px;
+  max-width: 130px;
+  padding: 3px 6px;
+}
+
+#map-page #map-stage #route-stops:has(li:nth-child(8)) img {
+  height: 60px;
+}
+
+#map-page #map-stage #route-stops:has(li:nth-child(8)) a {
+  font-size: 12px;
+  max-height: none;
+  overflow: visible;
 }
 
 /* The whole thumbnail (image and title) is the link target. */
@@ -568,7 +595,7 @@ body > footer a { color: inherit; }
    The native brand stays in the left title area; navigation runs along the foot. */
 html[data-theme="theme-3"] body:has(> #map-page),
 html[data-theme="theme-5"] body:has(> #map-page) {
-  grid-template-rows: min-content minmax(580px, calc(100vh - 280px)) auto;
+  grid-template-rows: min-content minmax(max(580px, calc(100vh - 280px)), auto) auto;
 }
 
 html[data-theme="theme-3"] body:has(> #map-page) > header,
@@ -691,7 +718,7 @@ html[data-theme="theme-5"] body:has(#theme-select) > header::after {
 /* Theme 4 retains its compact 170px contact sheet, rather than the shared
    240px masthead. This restores the earlier crop and film-edge composition. */
 html[data-theme="theme-4"] body:has(> #map-page) {
-  grid-template-rows: 170px minmax(580px, calc(100vh - 280px)) auto;
+  grid-template-rows: 170px minmax(max(580px, calc(100vh - 280px)), auto) auto;
 }
 
 html[data-theme="theme-4"] body:has(> #map-page) > header,

@@ -86,6 +86,8 @@ function buildRoomPreview() {
   };
 
   layer.replaceChildren();
+  // Cards go in their own layer, drawn after every room, so no room's plan image can cover them.
+  const cardLayer = svgEl("g", { class: "room-cards" });
   Exhibition.getRooms().forEach((room) => {
     if (!Array.isArray(room.mapShape) || room.mapShape.length < 3) return;
     const points = room.mapShape.map(([x, y]) => `${(x / 100) * IMG_W},${(y / 100) * IMG_H}`).join(" ");
@@ -104,7 +106,7 @@ function buildRoomPreview() {
     }));
     group.appendChild(body);
 
-    const card = svgEl("foreignObject", { class: "room-card", x: 1200, y: 760, width: 2650, height: 640, "aria-hidden": "true" });
+    const card = svgEl("foreignObject", { class: "room-card", x: 1200, y: 850, width: 2650, height: 900, "aria-hidden": "true" });
     const box = document.createElement("div");
     box.className = "room-card-body";
     const title = document.createElement("p");
@@ -117,10 +119,10 @@ function buildRoomPreview() {
     intro.innerHTML = Exhibition.formatInline(room.intro || "");
     const total = document.createElement("p");
     total.className = "room-count";
-    total.textContent = `${count} ${count === 1 ? "object" : "objects"} \u2014 open the map`;
+    total.textContent = `${count} ${count === 1 ? "object" : "objects"}`;
     box.append(title, intro, total);
     card.appendChild(box);
-    group.appendChild(card);
+    cardLayer.appendChild(card);
 
     const link = svgEl("a", {
       class: "room-link",
@@ -131,16 +133,23 @@ function buildRoomPreview() {
     link.appendChild(svgEl("polygon", { class: "room-hit", points }));
     group.appendChild(link);
 
-    ["mouseenter", "focusin"].forEach((name) => group.addEventListener(name, () => showInfo(room)));
+    const setCard = (on) => card.classList.toggle("active", on);
+    group.addEventListener("mouseenter", () => { setCard(true); showInfo(room); });
+    group.addEventListener("mouseleave", () => { if (!card.classList.contains("open")) setCard(false); });
+    group.addEventListener("focusin", () => { setCard(true); showInfo(room); });
+    group.addEventListener("focusout", () => { if (!card.classList.contains("open")) setCard(false); });
 
     // Touch screens have no hover: the first tap opens the card, the second one follows the link.
     link.addEventListener("click", (event) => {
       if (!touchOnly || group.classList.contains("open")) return;
       event.preventDefault();
       layer.querySelectorAll(".room.open").forEach((other) => other.classList.remove("open"));
+      cardLayer.querySelectorAll(".room-card.open").forEach((other) => other.classList.remove("open", "active"));
       group.classList.add("open");
+      card.classList.add("open", "active");
       showInfo(room);
     });
     layer.appendChild(group);
   });
+  layer.appendChild(cardLayer);
 }
