@@ -224,13 +224,13 @@ Gelsomina pauses to eat bread in this still from *La strada*.
 
 **Read less**
 
-Before a film reaches an audience, it often begins with words on a page. This handwritten manuscript is connected to *Quando il Po è dolce*, a documentary project about the Po Delta.
+Before a film reaches an audience, it often begins with words on a page. This handwritten manuscript is connected to *Quando il Po è dolce* (English title: *When the Po is sweet*), a documentary project about the Po Delta.
 
 Renzo Renzi wrote and annotated the page in ink. Kept in his archive, it gives us a glimpse of filmmaking as a process of writing and preparation, not just of working with a camera.
 
 **Archival / Read more**
 
-This manuscript leaf, dated approximately to 1952, belongs to Renzo Renzi's documentary project *Quando il Po è dolce*. It is a handwritten page in ink on paper, with autograph notes, about the Po Delta. It is held in the Renzo Renzi Fund at the Cineteca di Bologna under identifier IT-CB-0016-4-3_0021.
+This manuscript leaf, dated approximately to 1952, belongs to Renzo Renzi's documentary project *Quando il Po è dolce* (English title: *When the Po is sweet*). It is a handwritten page in ink on paper, with autograph notes, about the Po Delta. It is held in the Renzo Renzi Fund at the Cineteca di Bologna under identifier IT-CB-0016-4-3_0021.
 
 The documentary is one of the short films produced by Columbus Film, the company Renzi founded with Enzo Biagi, Luigi Pizzi and Renato Zambonelli in 1950. This single leaf offers evidence of the film's written preparation; it should not be treated as the complete screenplay.
 
@@ -299,13 +299,13 @@ Place, date and person behind the other camera? I don't remember.
 
 **Read less**
 
-This handwritten page is the first page of Renzo Renzi's manuscript for *L'armata s'agapò*, an article containing a film outline about the Italian occupation of Greece. It was later published in *Cinema Nuovo* in 1953. Its criticism of the war led to serious consequences: Renzi and the magazine's editor, Guido Aristarco, were charged with insulting the armed forces.
+This handwritten page is the first page of Renzo Renzi's manuscript for *L'armata s'agapò* (English title: *The army, I love you*), an article containing a film outline about the Italian occupation of Greece. It was later published in *Cinema Nuovo* in 1953. Its criticism of the war led to serious consequences: Renzi and the magazine's editor, Guido Aristarco, were charged with insulting the armed forces.
 
 Both were imprisoned at Peschiera del Garda. The case sparked a wider debate about war, freedom of expression and the role of cinema.
 
 **Archival / Read more**
 
-This is the first page of Renzo Renzi's manuscript for *L'armata s'agapò*, an article containing a film outline that appeared in issue 4 of *Cinema Nuovo* in February 1953. Drawing on the Italian occupation of Greece, its antimilitarist perspective prompted charges of insulting the armed forces against Renzi and the journal's editor, Guido Aristarco. The case became the subject of public legal and cultural debate.
+This is the first page of Renzo Renzi's manuscript for *L'armata s'agapò* (English title: *The army, I love you*), an article containing a film outline that appeared in issue 4 of *Cinema Nuovo* in February 1953. Drawing on the Italian occupation of Greece, its antimilitarist perspective prompted charges of insulting the armed forces against Renzi and the journal's editor, Guido Aristarco. The case became the subject of public legal and cultural debate.
 
 The two men were held in the fortress of Peschiera for forty days. This manuscript page has the archival identifier IT-CB-0016-5-8-001. The length of detention should not be confused with the sentence. 
 
