@@ -809,12 +809,6 @@ body #map-page {
   text-decoration: underline;
 }
 
-#map-page #room-list-heading {
-  color: #c9b5ea;
-  border-top-color: #6f6b9477;
-  font-size: 27px;
-}
-
 #map-page #map-side .room-section h3 {
   margin: 0 0 14px;
   padding-bottom: 12px;
@@ -853,7 +847,7 @@ body #map-page {
 
 /* The former decorative world ribbon now sits behind the real collection links. */
 
-body .indexslider {
+body .film-strip {
   flex: 0 0 132px;
   height: 132px;
   min-height: 0;
@@ -871,13 +865,13 @@ body .indexslider {
   box-shadow: 0 0 18px #5de4dd12;
 }
 
-.indexslider .indexslide-track {
+.film-strip .film-strip-track {
   height: 100%;
   padding-top: 0;
   align-items: stretch;
 }
 
-.indexslider .index-slide {
+.film-strip .film-strip-slide {
   width: 220px;
   height: 100%;
   padding: 8px 12px;
@@ -885,21 +879,21 @@ body .indexslider {
   background: #0b1b2a55;
 }
 
-.indexslider .index-slide img {
+.film-strip .film-strip-slide img {
   min-height: 0;
   max-height: 100%;
   object-fit: contain;
   box-shadow: 0 0 12px #60c9cf16;
 }
 
-.indexslider .index-caption {
+.film-strip .film-strip-caption {
   padding-top: 5px;
   color: #dcfff5;
   font: 10px/1.4 "Future Mono", monospace;
   text-shadow: 0 1px 3px #000;
 }
 
-.indexslider .index-slide:hover, .indexslider .index-slide:focus-visible {
+.film-strip .film-strip-slide:hover, .film-strip .film-strip-slide:focus-visible {
   background: #2a5362aa;
   color: #e1c5f5;
 }
@@ -983,13 +977,13 @@ body .indexslider {
     font-size: 15px;
   }
 
-  body .indexslider {
+  body .film-strip {
     flex-basis: 100px;
     height: 100px;
     margin: 0 12px 10px;
   }
 
-  .indexslider .index-slide {
+  .film-strip .film-strip-slide {
     padding: 5px 10px;
   }
 }
@@ -999,7 +993,7 @@ body .indexslider {
     margin-top: 10px;
   }
 
-  body .indexslider {
+  body .film-strip {
     flex-basis: 108px;
     height: 108px;
   }
@@ -1210,7 +1204,7 @@ body > header #theme-select:focus-visible {
     overflow-y: auto;
   }
 
-  body:has(> #map-page) > .indexslider {
+  body:has(> #map-page) > .film-strip {
     grid-area: collection;
     min-width: 0;
     height: 132px;
@@ -1241,7 +1235,7 @@ body > header #theme-select:focus-visible {
     padding-top: 120px;
   }
 
-  body:has(> #map-page) > .indexslider {
+  body:has(> #map-page) > .film-strip {
     height: 108px;
   }
 }

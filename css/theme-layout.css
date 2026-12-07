@@ -488,28 +488,28 @@ body:has(> #item-main) #item-main {
 #item-info nav { display: flex; flex-wrap: wrap; gap: 8px; }
 
 #item-info [hidden],
-body #item-strip[hidden],
-body .indexslider[hidden] { display: none !important; }
+body #film-strip-panel[hidden],
+body .film-strip[hidden] { display: none !important; }
 
 /* The strip's existing theme selectors now target this new wrapper too. */
-body #item-strip {
+body #film-strip-panel {
   flex: none;
   min-width: 0;
   width: 100%;
 }
 
-body #item-strip .indexslider {
+body #film-strip-panel .film-strip {
   width: 100%;
   margin: 0;
   height: auto;
 }
 
 /* Fixed heights would clip the title under each picture. */
-body #item-strip .index-slide {
+body #film-strip-panel .film-strip-slide {
   height: auto;
 }
 
-body #strip-bar { flex: none; }
+body #film-strip-bar { flex: none; }
 
 /* The index link takes its look from each theme's button rules; it is only a link in markup. */
 body > main .museum-button {
@@ -521,7 +521,7 @@ body > main .museum-button {
   z-index: 2;
 }
 
-body #strip-toggle {
+body #film-strip-toggle {
   max-width: 100%;
   padding: 10px 24px;
 }
@@ -1280,7 +1280,7 @@ html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-ma
 /* Electronic reading text: a permanent cyan base under a passing scan light.
    Background clipping illuminates glyphs only, without moving the paragraphs. */
 html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main p,
-html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main > nav:not(.indexslider),
+html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main > nav:not(.film-strip),
 html[data-theme="theme-6"] body:is(:has(> main #documentation), :has(#preview-map)) > main #team ul {
   font-family: "Future Mono", "Courier New", monospace;
   font-size: 16px;
@@ -1765,7 +1765,6 @@ html[data-theme] #text-selector label {
   font-family: var(--navigation-face);
 }
 html[data-theme] #item-info #item-text,
-html[data-theme] #item-info #item-room-intro,
 html[data-theme] #item-info > p,
 html[data-theme] #map-side #route-description,
 html[data-theme] #map-side #route-info > p,
@@ -1913,7 +1912,6 @@ html[data-theme] .narratives a.see-more:focus-visible {
 
 /* Handwritten libretto text stays large enough to read as continuous prose. */
 html[data-theme="theme-2"] #item-info #item-text,
-html[data-theme="theme-2"] #item-info #item-room-intro,
 html[data-theme="theme-2"] #item-info > p,
 html[data-theme="theme-2"] #map-side p,
 html[data-theme="theme-2"] #map-side li a,
@@ -1940,14 +1938,13 @@ html[data-theme="theme-2"] #map-side button {
 html[data-theme="theme-2"] #map-page #map-side label span,
 html[data-theme="theme-2"] #map-page #map-side #start-link,
 html[data-theme="theme-2"] #map-page #route-stops a,
-html[data-theme="theme-2"] body .indexslider .index-slide a {
+html[data-theme="theme-2"] body .film-strip .film-strip-slide a {
   font-family: "Libretto Hand", Georgia, serif;
   font-size: 20px;
   line-height: 1.4;
 }
 @media (max-width: 560px) {
   html[data-theme="theme-2"] #item-info #item-text,
-  html[data-theme="theme-2"] #item-info #item-room-intro,
   html[data-theme="theme-2"] #item-info > p,
   html[data-theme="theme-2"] #map-side p,
   html[data-theme="theme-2"] #map-side li a,
@@ -2003,7 +2000,6 @@ html[data-theme="theme-2"] body:has(main #preview-map) > main { font-size: 21px;
 html[data-theme="theme-2"] body:has(main #preview-map) > main h1 { font-size: clamp(32px, 3vw, 40px); }
 html[data-theme="theme-2"] body:has(main #preview-map) > main h2 { font-size: 32px; }
 html[data-theme="theme-2"] body:has(> #item-main) #item-info #item-text,
-html[data-theme="theme-2"] body:has(> #item-main) #item-info #item-room-intro,
 html[data-theme="theme-2"] body:has(> #item-main) #item-info > p { font-size: 20px; line-height: 1.6; }
 html[data-theme="theme-2"] body:has(> #item-main) #item-info h1 { font-size: clamp(30px, 3vw, 42px); }
 @media (max-width: 560px) {

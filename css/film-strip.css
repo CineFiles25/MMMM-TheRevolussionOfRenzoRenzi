@@ -1,5 +1,5 @@
 /* Claudia */
-.indexslider {
+.film-strip {
   flex: none;
   position: relative;
   display: flex;
@@ -9,17 +9,17 @@
   overflow: hidden;
 }
 
-.indexslider[hidden] {
+.film-strip[hidden] {
   display: none;
 }
 
 /* The home page strip spans the full width and is taller in every theme. */
-.indexslider.index-strip {
+.film-strip.film-strip-home {
   height: 200px;
   margin: 0 0 12px;
 }
 
-.indexslide-track {
+.film-strip-track {
   display: flex;
   width: max-content;
   height: fit-content;
@@ -27,8 +27,8 @@
   animation: scroll var(--duration, 44s) linear infinite;
 }
 
-.indexslide-track:hover,
-.indexslide-track:focus-within {
+.film-strip-track:hover,
+.film-strip-track:focus-within {
   animation-play-state: paused;
 }
 
@@ -42,13 +42,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .indexslide-track {
+  .film-strip-track {
     animation: none;
   }
 }
 
 /* Each slide is a link to the item. */
-.index-slide {
+.film-strip-slide {
   flex: none;
   display: flex;
   flex-direction: column;
@@ -60,18 +60,18 @@
   text-decoration: none;
 }
 
-.index-slide:hover,
-.index-slide:focus-visible {
+.film-strip-slide:hover,
+.film-strip-slide:focus-visible {
   text-decoration: underline;
 }
 
-.index-slide:focus-visible,
-.index-slide[aria-current="true"] {
+.film-strip-slide:focus-visible,
+.film-strip-slide[aria-current="true"] {
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
 
-.index-slide img {
+.film-strip-slide img {
   flex: none;
   width: 186px;
   height: 152px;
@@ -79,7 +79,7 @@
 }
 
 /* Number of the item in the narrative + its title, one line. */
-.index-caption {
+.film-strip-caption {
   flex: none;
   box-sizing: border-box;
   width: 100%;

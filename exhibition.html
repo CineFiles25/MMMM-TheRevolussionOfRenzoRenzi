@@ -38,7 +38,7 @@
       <div class="info-panel" style="position: absolute; top: 2.2rem; left: 0; z-index: 5; width: 20rem; max-width: 90vw; padding: 0.8rem 1rem; border: 1px solid currentColor; text-align: left;">
         <p style="font-size: 1rem; margin: 0 0 0.4rem;"><strong>How to visit</strong></p>
         <ol style="margin: 0; padding-left: 1.2rem;">
-          <li>Choose a narrative, or open the map to start in a room.</li>
+          <li>Choose a narrative, or start in a room on the map.</li>
           <li>Open an item and read it in the version you prefer: read less, read more or told by Renzo.</li>
           <li>Move from one item to the next with the buttons at the bottom of the page.</li>
         </ol>
@@ -58,7 +58,7 @@
         </div>
         <h1 id="item-title">Loading…</h1>
         <table class="item-facts">
-          <caption class="sr-only">Item details</caption>
+          <caption class="visually-hidden">Item details</caption>
           <tbody>
             <tr><th scope="row">Creator</th><td id="item-creator"></td></tr>
             <tr><th scope="row">Type</th><td id="item-type"></td></tr>
@@ -67,7 +67,7 @@
         </table>
         <div id="item-text" lang="en"></div>
         <fieldset id="text-selector">
-          <legend class="sr-only">Text version</legend>
+          <legend class="visually-hidden">Text version</legend>
           <label title="A short introduction for a general audience"><input type="radio" name="text-voice" id="voice-museum" value="museum"> Read less</label>
           <label title="A longer, archival account with catalogue details"><input type="radio" name="text-voice" id="voice-archival" value="archival"> Read more</label>
           <label title="A brief, playful voice for younger visitors"><input type="radio" name="text-voice" id="voice-renzo" value="renzo"> Told by Renzo</label>
@@ -111,101 +111,320 @@
     The set of slides is repeated so the loop never runs empty; the repeated copies are hidden from keyboard
     and screen readers (aria-hidden, tabindex="-1"). The script at the bottom shows the strip of the narrative in the URL.
   -->
-  <div id="strip-bar" style="text-align: center;">
-    <button type="button" id="strip-toggle" aria-expanded="false" aria-controls="item-strip">SHOW ITEMS</button>
+  <div id="film-strip-bar" style="text-align: center;">
+    <button type="button" id="film-strip-toggle" aria-expanded="false" aria-controls="film-strip-panel">SHOW ITEMS</button>
   </div>
-  <div id="item-strip" hidden>
-  <nav class="indexslider" id="strip-renzo-renzi-a-life" style="--shift: -3520px; --duration: 88s;" aria-label="Items of this narrative" hidden>
-    <div class="indexslide-track">
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_letter_1942" title="Letter to his father"><img src="assets/items/letter_p1.jpg" alt=""><span class="index-caption"><strong>1</strong> Letter to his father</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=po_screenplay" title="Quando il Po è dolce (manuscript screenplay)"><img src="assets/items/po_screenplay.jpg" alt=""><span class="index-caption"><strong>2</strong> <em>Quando il Po è dolce</em> (manuscript screenplay)</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=l_armata_s_agapo" title="L'armata s'agapò"><img src="assets/items/l_armata_s_agapo.jpg" alt=""><span class="index-caption"><strong>3</strong> <em>L'armata s'agapò</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=guida_documentary" title="Guida per camminare all'ombra"><img src="assets/items/guida_documentary.png" alt=""><span class="index-caption"><strong>4</strong> <em>Guida per camminare all'ombra</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo"><img src="assets/items/gelsomina_drawing.jpg" alt=""><span class="index-caption"><strong>5</strong> Gelsomina col tamburo</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada"><img src="assets/items/photo_la_strada_fighter.jpg" alt=""><span class="index-caption"><strong>6</strong> Circus performance from <em>La Strada</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada"><img src="assets/items/photo_la_strada_woman.jpg" alt=""><span class="index-caption"><strong>7</strong> Gelsomina eating bread from <em>La Strada</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)"><img src="assets/items/la_strada_soundtrack_original.png" alt=""><span class="index-caption"><strong>8</strong> <em>La strada</em> (original soundtrack)</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=la_strada_film" title="La strada"><img src="assets/items/la_strada_film.png" alt=""><span class="index-caption"><strong>9</strong> <em>La strada</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>10</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma"><img src="assets/items/ferrari_set_photo.jpg" alt=""><span class="index-caption"><strong>11</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=caricature_fellini_renzi" title="Caricature of Renzi by Fellini"><img src="assets/items/caricature_fellini_renzi.jpg" alt=""><span class="index-caption"><strong>12</strong> Caricature of Renzi by Fellini</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=bologna_book" title="Bologna, una città"><img src="assets/items/bologna_book.jpg" alt=""><span class="index-caption"><strong>13</strong> <em>Bologna, una città</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=book_il_primo_fellini" title="La Strada (screenplay)"><img src="assets/items/la_strada_pag_8.png" alt=""><span class="index-caption"><strong>14</strong> <em>La Strada</em> (screenplay)</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film"><img src="assets/items/renzi_interview_2000.png" alt=""><span class="index-caption"><strong>15</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_portrait" title="Renzo Renzi taking a photograph"><img src="assets/items/renzi_portrait.jpg" alt=""><span class="index-caption"><strong>16</strong> Renzo Renzi taking a photograph</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_letter_1942" title="Letter to his father"><img src="assets/items/letter_p1.jpg" alt=""><span class="index-caption"><strong>1</strong> Letter to his father</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=po_screenplay" title="Quando il Po è dolce (manuscript screenplay)"><img src="assets/items/po_screenplay.jpg" alt=""><span class="index-caption"><strong>2</strong> <em>Quando il Po è dolce</em> (manuscript screenplay)</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=l_armata_s_agapo" title="L'armata s'agapò"><img src="assets/items/l_armata_s_agapo.jpg" alt=""><span class="index-caption"><strong>3</strong> <em>L'armata s'agapò</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=guida_documentary" title="Guida per camminare all'ombra"><img src="assets/items/guida_documentary.png" alt=""><span class="index-caption"><strong>4</strong> <em>Guida per camminare all'ombra</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo"><img src="assets/items/gelsomina_drawing.jpg" alt=""><span class="index-caption"><strong>5</strong> Gelsomina col tamburo</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada"><img src="assets/items/photo_la_strada_fighter.jpg" alt=""><span class="index-caption"><strong>6</strong> Circus performance from <em>La Strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada"><img src="assets/items/photo_la_strada_woman.jpg" alt=""><span class="index-caption"><strong>7</strong> Gelsomina eating bread from <em>La Strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)"><img src="assets/items/la_strada_soundtrack_original.png" alt=""><span class="index-caption"><strong>8</strong> <em>La strada</em> (original soundtrack)</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=la_strada_film" title="La strada"><img src="assets/items/la_strada_film.png" alt=""><span class="index-caption"><strong>9</strong> <em>La strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>10</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma"><img src="assets/items/ferrari_set_photo.jpg" alt=""><span class="index-caption"><strong>11</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=caricature_fellini_renzi" title="Caricature of Renzi by Fellini"><img src="assets/items/caricature_fellini_renzi.jpg" alt=""><span class="index-caption"><strong>12</strong> Caricature of Renzi by Fellini</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=bologna_book" title="Bologna, una città"><img src="assets/items/bologna_book.jpg" alt=""><span class="index-caption"><strong>13</strong> <em>Bologna, una città</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=book_il_primo_fellini" title="La Strada (screenplay)"><img src="assets/items/la_strada_pag_8.png" alt=""><span class="index-caption"><strong>14</strong> <em>La Strada</em> (screenplay)</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film"><img src="assets/items/renzi_interview_2000.png" alt=""><span class="index-caption"><strong>15</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_portrait" title="Renzo Renzi taking a photograph"><img src="assets/items/renzi_portrait.jpg" alt=""><span class="index-caption"><strong>16</strong> Renzo Renzi taking a photograph</span></a>
+  <div id="film-strip-panel" hidden>
+  <nav class="film-strip" id="film-strip-renzo-renzi-a-life" style="--shift: -3520px; --duration: 88s;" aria-label="Items of this narrative" hidden>
+    <div class="film-strip-track">
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_letter_1942" title="Letter to his father">
+        <img src="assets/items/letter_p1.jpg" alt="">
+        <span class="film-strip-caption"><strong>1</strong> Letter to his father</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=po_screenplay" title="Quando il Po è dolce (manuscript screenplay)">
+        <img src="assets/items/po_screenplay.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> <em>Quando il Po è dolce</em> (manuscript screenplay)</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=l_armata_s_agapo" title="L'armata s'agapò">
+        <img src="assets/items/l_armata_s_agapo.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> <em>L'armata s'agapò</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=guida_documentary" title="Guida per camminare all'ombra">
+        <img src="assets/items/guida_documentary.png" alt="">
+        <span class="film-strip-caption"><strong>4</strong> <em>Guida per camminare all'ombra</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo">
+        <img src="assets/items/gelsomina_drawing.jpg" alt="">
+        <span class="film-strip-caption"><strong>5</strong> Gelsomina col tamburo</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada">
+        <img src="assets/items/photo_la_strada_fighter.jpg" alt="">
+        <span class="film-strip-caption"><strong>6</strong> Circus performance from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada">
+        <img src="assets/items/photo_la_strada_woman.jpg" alt="">
+        <span class="film-strip-caption"><strong>7</strong> Gelsomina eating bread from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)">
+        <img src="assets/items/la_strada_soundtrack_original.png" alt="">
+        <span class="film-strip-caption"><strong>8</strong> <em>La strada</em> (original soundtrack)</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=la_strada_film" title="La strada">
+        <img src="assets/items/la_strada_film.png" alt="">
+        <span class="film-strip-caption"><strong>9</strong> <em>La strada</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>10</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma">
+        <img src="assets/items/ferrari_set_photo.jpg" alt="">
+        <span class="film-strip-caption"><strong>11</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=caricature_fellini_renzi" title="Caricature of Renzi by Fellini">
+        <img src="assets/items/caricature_fellini_renzi.jpg" alt="">
+        <span class="film-strip-caption"><strong>12</strong> Caricature of Renzi by Fellini</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=bologna_book" title="Bologna, una città">
+        <img src="assets/items/bologna_book.jpg" alt="">
+        <span class="film-strip-caption"><strong>13</strong> <em>Bologna, una città</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=book_il_primo_fellini" title="La Strada (screenplay)">
+        <img src="assets/items/la_strada_pag_8.png" alt="">
+        <span class="film-strip-caption"><strong>14</strong> <em>La Strada</em> (screenplay)</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film">
+        <img src="assets/items/renzi_interview_2000.png" alt="">
+        <span class="film-strip-caption"><strong>15</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_portrait" title="Renzo Renzi taking a photograph">
+        <img src="assets/items/renzi_portrait.jpg" alt="">
+        <span class="film-strip-caption"><strong>16</strong> Renzo Renzi taking a photograph</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_letter_1942" title="Letter to his father">
+        <img src="assets/items/letter_p1.jpg" alt="">
+        <span class="film-strip-caption"><strong>1</strong> Letter to his father</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=po_screenplay" title="Quando il Po è dolce (manuscript screenplay)">
+        <img src="assets/items/po_screenplay.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> <em>Quando il Po è dolce</em> (manuscript screenplay)</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=l_armata_s_agapo" title="L'armata s'agapò">
+        <img src="assets/items/l_armata_s_agapo.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> <em>L'armata s'agapò</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=guida_documentary" title="Guida per camminare all'ombra">
+        <img src="assets/items/guida_documentary.png" alt="">
+        <span class="film-strip-caption"><strong>4</strong> <em>Guida per camminare all'ombra</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo">
+        <img src="assets/items/gelsomina_drawing.jpg" alt="">
+        <span class="film-strip-caption"><strong>5</strong> Gelsomina col tamburo</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada">
+        <img src="assets/items/photo_la_strada_fighter.jpg" alt="">
+        <span class="film-strip-caption"><strong>6</strong> Circus performance from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada">
+        <img src="assets/items/photo_la_strada_woman.jpg" alt="">
+        <span class="film-strip-caption"><strong>7</strong> Gelsomina eating bread from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)">
+        <img src="assets/items/la_strada_soundtrack_original.png" alt="">
+        <span class="film-strip-caption"><strong>8</strong> <em>La strada</em> (original soundtrack)</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=la_strada_film" title="La strada">
+        <img src="assets/items/la_strada_film.png" alt="">
+        <span class="film-strip-caption"><strong>9</strong> <em>La strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>10</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma">
+        <img src="assets/items/ferrari_set_photo.jpg" alt="">
+        <span class="film-strip-caption"><strong>11</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=caricature_fellini_renzi" title="Caricature of Renzi by Fellini">
+        <img src="assets/items/caricature_fellini_renzi.jpg" alt="">
+        <span class="film-strip-caption"><strong>12</strong> Caricature of Renzi by Fellini</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=bologna_book" title="Bologna, una città">
+        <img src="assets/items/bologna_book.jpg" alt="">
+        <span class="film-strip-caption"><strong>13</strong> <em>Bologna, una città</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=book_il_primo_fellini" title="La Strada (screenplay)">
+        <img src="assets/items/la_strada_pag_8.png" alt="">
+        <span class="film-strip-caption"><strong>14</strong> <em>La Strada</em> (screenplay)</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film">
+        <img src="assets/items/renzi_interview_2000.png" alt="">
+        <span class="film-strip-caption"><strong>15</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=renzo-renzi-a-life&amp;item=renzi_portrait" title="Renzo Renzi taking a photograph">
+        <img src="assets/items/renzi_portrait.jpg" alt="">
+        <span class="film-strip-caption"><strong>16</strong> Renzo Renzi taking a photograph</span>
+      </a>
     </div>
   </nav>
 
-  <nav class="indexslider" id="strip-from-subject-to-film" style="--shift: -1540px; --duration: 38.5s;" aria-label="Items of this narrative" hidden>
-    <div class="indexslide-track">
-      <a class="index-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=book_il_primo_fellini" title="La Strada (screenplay)"><img src="assets/items/la_strada_pag_8.png" alt=""><span class="index-caption"><strong>1</strong> <em>La Strada</em> (screenplay)</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo"><img src="assets/items/gelsomina_drawing.jpg" alt=""><span class="index-caption"><strong>2</strong> Gelsomina col tamburo</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada"><img src="assets/items/photo_la_strada_fighter.jpg" alt=""><span class="index-caption"><strong>3</strong> Circus performance from <em>La Strada</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada"><img src="assets/items/photo_la_strada_woman.jpg" alt=""><span class="index-caption"><strong>4</strong> Gelsomina eating bread from <em>La Strada</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)"><img src="assets/items/la_strada_soundtrack_original.png" alt=""><span class="index-caption"><strong>5</strong> <em>La strada</em> (original soundtrack)</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_film" title="La strada"><img src="assets/items/la_strada_film.png" alt=""><span class="index-caption"><strong>6</strong> <em>La strada</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>7</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=book_il_primo_fellini" title="La Strada (screenplay)"><img src="assets/items/la_strada_pag_8.png" alt=""><span class="index-caption"><strong>1</strong> <em>La Strada</em> (screenplay)</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo"><img src="assets/items/gelsomina_drawing.jpg" alt=""><span class="index-caption"><strong>2</strong> Gelsomina col tamburo</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada"><img src="assets/items/photo_la_strada_fighter.jpg" alt=""><span class="index-caption"><strong>3</strong> Circus performance from <em>La Strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada"><img src="assets/items/photo_la_strada_woman.jpg" alt=""><span class="index-caption"><strong>4</strong> Gelsomina eating bread from <em>La Strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)"><img src="assets/items/la_strada_soundtrack_original.png" alt=""><span class="index-caption"><strong>5</strong> <em>La strada</em> (original soundtrack)</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_film" title="La strada"><img src="assets/items/la_strada_film.png" alt=""><span class="index-caption"><strong>6</strong> <em>La strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>7</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=book_il_primo_fellini" title="La Strada (screenplay)"><img src="assets/items/la_strada_pag_8.png" alt=""><span class="index-caption"><strong>1</strong> <em>La Strada</em> (screenplay)</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo"><img src="assets/items/gelsomina_drawing.jpg" alt=""><span class="index-caption"><strong>2</strong> Gelsomina col tamburo</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada"><img src="assets/items/photo_la_strada_fighter.jpg" alt=""><span class="index-caption"><strong>3</strong> Circus performance from <em>La Strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada"><img src="assets/items/photo_la_strada_woman.jpg" alt=""><span class="index-caption"><strong>4</strong> Gelsomina eating bread from <em>La Strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)"><img src="assets/items/la_strada_soundtrack_original.png" alt=""><span class="index-caption"><strong>5</strong> <em>La strada</em> (original soundtrack)</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_film" title="La strada"><img src="assets/items/la_strada_film.png" alt=""><span class="index-caption"><strong>6</strong> <em>La strada</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>7</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
+  <nav class="film-strip" id="film-strip-from-subject-to-film" style="--shift: -1540px; --duration: 38.5s;" aria-label="Items of this narrative" hidden>
+    <div class="film-strip-track">
+      <a class="film-strip-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=book_il_primo_fellini" title="La Strada (screenplay)">
+        <img src="assets/items/la_strada_pag_8.png" alt="">
+        <span class="film-strip-caption"><strong>1</strong> <em>La Strada</em> (screenplay)</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo">
+        <img src="assets/items/gelsomina_drawing.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> Gelsomina col tamburo</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada">
+        <img src="assets/items/photo_la_strada_fighter.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> Circus performance from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada">
+        <img src="assets/items/photo_la_strada_woman.jpg" alt="">
+        <span class="film-strip-caption"><strong>4</strong> Gelsomina eating bread from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)">
+        <img src="assets/items/la_strada_soundtrack_original.png" alt="">
+        <span class="film-strip-caption"><strong>5</strong> <em>La strada</em> (original soundtrack)</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_film" title="La strada">
+        <img src="assets/items/la_strada_film.png" alt="">
+        <span class="film-strip-caption"><strong>6</strong> <em>La strada</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>7</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=book_il_primo_fellini" title="La Strada (screenplay)">
+        <img src="assets/items/la_strada_pag_8.png" alt="">
+        <span class="film-strip-caption"><strong>1</strong> <em>La Strada</em> (screenplay)</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo">
+        <img src="assets/items/gelsomina_drawing.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> Gelsomina col tamburo</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada">
+        <img src="assets/items/photo_la_strada_fighter.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> Circus performance from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada">
+        <img src="assets/items/photo_la_strada_woman.jpg" alt="">
+        <span class="film-strip-caption"><strong>4</strong> Gelsomina eating bread from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)">
+        <img src="assets/items/la_strada_soundtrack_original.png" alt="">
+        <span class="film-strip-caption"><strong>5</strong> <em>La strada</em> (original soundtrack)</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_film" title="La strada">
+        <img src="assets/items/la_strada_film.png" alt="">
+        <span class="film-strip-caption"><strong>6</strong> <em>La strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>7</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=book_il_primo_fellini" title="La Strada (screenplay)">
+        <img src="assets/items/la_strada_pag_8.png" alt="">
+        <span class="film-strip-caption"><strong>1</strong> <em>La Strada</em> (screenplay)</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=drawing_gelsomina_lastrada" title="Gelsomina col tamburo">
+        <img src="assets/items/gelsomina_drawing.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> Gelsomina col tamburo</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_fighter" title="Circus performance from La Strada">
+        <img src="assets/items/photo_la_strada_fighter.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> Circus performance from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_la_strada_woman" title="Gelsomina eating bread from La Strada">
+        <img src="assets/items/photo_la_strada_woman.jpg" alt="">
+        <span class="film-strip-caption"><strong>4</strong> Gelsomina eating bread from <em>La Strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_soundtrack_original" title="La strada (original soundtrack)">
+        <img src="assets/items/la_strada_soundtrack_original.png" alt="">
+        <span class="film-strip-caption"><strong>5</strong> <em>La strada</em> (original soundtrack)</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=la_strada_film" title="La strada">
+        <img src="assets/items/la_strada_film.png" alt="">
+        <span class="film-strip-caption"><strong>6</strong> <em>La strada</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=from-subject-to-film&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>7</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
     </div>
   </nav>
 
-  <nav class="indexslider" id="strip-guide-to-walking-bologna" style="--shift: -1100px; --duration: 27.5s;" aria-label="Items of this narrative" hidden>
-    <div class="indexslide-track">
-      <a class="index-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=guida_documentary" title="Guida per camminare all'ombra"><img src="assets/items/guida_documentary.png" alt=""><span class="index-caption"><strong>1</strong> <em>Guida per camminare all'ombra</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma"><img src="assets/items/ferrari_set_photo.jpg" alt=""><span class="index-caption"><strong>2</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=bologna_book" title="Bologna, una città"><img src="assets/items/bologna_book.jpg" alt=""><span class="index-caption"><strong>3</strong> <em>Bologna, una città</em></span></a>
-      <a class="index-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>4</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
-      <a class="index-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film"><img src="assets/items/renzi_interview_2000.png" alt=""><span class="index-caption"><strong>5</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=guida_documentary" title="Guida per camminare all'ombra"><img src="assets/items/guida_documentary.png" alt=""><span class="index-caption"><strong>1</strong> <em>Guida per camminare all'ombra</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma"><img src="assets/items/ferrari_set_photo.jpg" alt=""><span class="index-caption"><strong>2</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=bologna_book" title="Bologna, una città"><img src="assets/items/bologna_book.jpg" alt=""><span class="index-caption"><strong>3</strong> <em>Bologna, una città</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>4</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film"><img src="assets/items/renzi_interview_2000.png" alt=""><span class="index-caption"><strong>5</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=guida_documentary" title="Guida per camminare all'ombra"><img src="assets/items/guida_documentary.png" alt=""><span class="index-caption"><strong>1</strong> <em>Guida per camminare all'ombra</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma"><img src="assets/items/ferrari_set_photo.jpg" alt=""><span class="index-caption"><strong>2</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=bologna_book" title="Bologna, una città"><img src="assets/items/bologna_book.jpg" alt=""><span class="index-caption"><strong>3</strong> <em>Bologna, una città</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>4</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film"><img src="assets/items/renzi_interview_2000.png" alt=""><span class="index-caption"><strong>5</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=guida_documentary" title="Guida per camminare all'ombra"><img src="assets/items/guida_documentary.png" alt=""><span class="index-caption"><strong>1</strong> <em>Guida per camminare all'ombra</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma"><img src="assets/items/ferrari_set_photo.jpg" alt=""><span class="index-caption"><strong>2</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=bologna_book" title="Bologna, una città"><img src="assets/items/bologna_book.jpg" alt=""><span class="index-caption"><strong>3</strong> <em>Bologna, una città</em></span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor"><img src="assets/items/photo_lastrada_premiere.png" alt=""><span class="index-caption"><strong>4</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span></a>
-      <a class="index-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film"><img src="assets/items/renzi_interview_2000.png" alt=""><span class="index-caption"><strong>5</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span></a>
+  <nav class="film-strip" id="film-strip-guide-to-walking-bologna" style="--shift: -1100px; --duration: 27.5s;" aria-label="Items of this narrative" hidden>
+    <div class="film-strip-track">
+      <a class="film-strip-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=guida_documentary" title="Guida per camminare all'ombra">
+        <img src="assets/items/guida_documentary.png" alt="">
+        <span class="film-strip-caption"><strong>1</strong> <em>Guida per camminare all'ombra</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma">
+        <img src="assets/items/ferrari_set_photo.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=bologna_book" title="Bologna, una città">
+        <img src="assets/items/bologna_book.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> <em>Bologna, una città</em></span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>4</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
+      <a class="film-strip-slide" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film">
+        <img src="assets/items/renzi_interview_2000.png" alt="">
+        <span class="film-strip-caption"><strong>5</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=guida_documentary" title="Guida per camminare all'ombra">
+        <img src="assets/items/guida_documentary.png" alt="">
+        <span class="film-strip-caption"><strong>1</strong> <em>Guida per camminare all'ombra</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma">
+        <img src="assets/items/ferrari_set_photo.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=bologna_book" title="Bologna, una città">
+        <img src="assets/items/bologna_book.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> <em>Bologna, una città</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>4</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film">
+        <img src="assets/items/renzi_interview_2000.png" alt="">
+        <span class="film-strip-caption"><strong>5</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=guida_documentary" title="Guida per camminare all'ombra">
+        <img src="assets/items/guida_documentary.png" alt="">
+        <span class="film-strip-caption"><strong>1</strong> <em>Guida per camminare all'ombra</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma">
+        <img src="assets/items/ferrari_set_photo.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=bologna_book" title="Bologna, una città">
+        <img src="assets/items/bologna_book.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> <em>Bologna, una città</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>4</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film">
+        <img src="assets/items/renzi_interview_2000.png" alt="">
+        <span class="film-strip-caption"><strong>5</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=guida_documentary" title="Guida per camminare all'ombra">
+        <img src="assets/items/guida_documentary.png" alt="">
+        <span class="film-strip-caption"><strong>1</strong> <em>Guida per camminare all'ombra</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=ferrari_set_photo" title="Ferrari on the set of Le Notti del Melodramma">
+        <img src="assets/items/ferrari_set_photo.jpg" alt="">
+        <span class="film-strip-caption"><strong>2</strong> Ferrari on the set of <em>Le Notti del Melodramma</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=bologna_book" title="Bologna, una città">
+        <img src="assets/items/bologna_book.jpg" alt="">
+        <span class="film-strip-caption"><strong>3</strong> <em>Bologna, una città</em></span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=photo_lastrada_premiere" title="Premiere of La Strada at the Cinema Fulgor">
+        <img src="assets/items/photo_lastrada_premiere.png" alt="">
+        <span class="film-strip-caption"><strong>4</strong> Premiere of <em>La Strada</em> at the Cinema Fulgor</span>
+      </a>
+      <a class="film-strip-slide" aria-hidden="true" tabindex="-1" href="exhibition.html?narrative=guide-to-walking-bologna&amp;item=renzi_interview_2000" title="Cinema in Bologna: Renzo Renzi and the Columbus Film">
+        <img src="assets/items/renzi_interview_2000.png" alt="">
+        <span class="film-strip-caption"><strong>5</strong> <em>Cinema in Bologna: Renzo Renzi and the Columbus Film</em></span>
+      </a>
     </div>
   </nav>
 
   </div>
 
-  <p id="text-status" class="sr-only" role="status" aria-live="polite"></p>
+  <p id="text-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
   <hr>
 

@@ -38,7 +38,7 @@
   fillRoomTexts();
   wireNavButtons();
   wireNarrativeSelect();
-  wireStrip();
+  wireFilmStrip();
   Exhibition.wireTextSelector($("text-selector"), (voiceId) => {
     showText(voiceId);
     const radio = document.querySelector(`input[name="text-voice"][value="${voiceId}"]`);
@@ -103,7 +103,6 @@
       if (pages.includes(path)) return;
       if (/\.(jpe?g|png|gif|webp)$/i.test(path)) {
         const img = document.createElement("img");
-        img.className = "item-asset";
         img.src = encodeURI(path);
         img.alt = imageAlt(path);
         box.appendChild(img);
@@ -125,7 +124,6 @@
     (item.externalLinks || []).forEach((link) => {
       if (link.embedUrl) {
         const frame = document.createElement("iframe");
-        frame.className = "item-embed";
         frame.src = link.embedUrl;
         frame.title = link.label;
         frame.loading = "lazy";
@@ -138,7 +136,6 @@
 
     if (!box.children.length) {
       const note = document.createElement("p");
-      note.className = "asset-missing";
       note.textContent = "[media not uploaded yet — see item._todo in items.json]";
       box.appendChild(note);
     }
@@ -188,18 +185,18 @@
   }
 
   /**
-   * Film strip: #strip-toggle shows / hides #item-strip (closed at the start). Inside it only the strip of
-   * the narrative in the URL (#strip-<narrative id>) is shown, and its slides that open the current item get
+   * Film strip: #film-strip-toggle shows / hides #film-strip-panel (closed at the start). Inside it only the strip of
+   * the narrative in the URL (#film-strip-<narrative id>) is shown, and its slides that open the current item get
    * aria-current="true". The strips themselves are written in the HTML.
    */
-  function wireStrip() {
-    const toggle = $("strip-toggle");
-    const panel = $("item-strip");
+  function wireFilmStrip() {
+    const toggle = $("film-strip-toggle");
+    const panel = $("film-strip-panel");
     if (!toggle || !panel) return;
-    const strip = $(`strip-${narrativeId}`);
-    panel.querySelectorAll("nav.indexslider").forEach((nav) => { nav.hidden = nav !== strip; });
-    if (strip) {
-      strip.querySelectorAll("a.index-slide").forEach((link) => {
+    const filmStrip = $(`film-strip-${narrativeId}`);
+    panel.querySelectorAll("nav.film-strip").forEach((nav) => { nav.hidden = nav !== filmStrip; });
+    if (filmStrip) {
+      filmStrip.querySelectorAll("a.film-strip-slide").forEach((link) => {
         const query = (link.getAttribute("href") || "").split("?")[1] || "";
         if (new URLSearchParams(query).get("item") === item.id) link.setAttribute("aria-current", "true");
         else link.removeAttribute("aria-current");
@@ -213,7 +210,7 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.textContent = open ? hideLabel : showLabel;
     }
-    toggle.disabled = !strip;
+    toggle.disabled = !filmStrip;
     toggle.addEventListener("click", () => setOpen(panel.hidden));
     setOpen(false);
   }

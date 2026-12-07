@@ -708,7 +708,7 @@ body #map-page {
 /* Use Claudia's actual links/animation, retaining the 220px slide pitch
    that matches the existing --shift value. No duplicated fake items. */
 
-body .indexslider {
+body .film-strip {
   flex: 0 0 132px;
   height: 132px;
   min-height: 0;
@@ -720,33 +720,33 @@ body .indexslider {
   color: #f4efe1;
 }
 
-.indexslider .indexslide-track {
+.film-strip .film-strip-track {
   height: 100%;
   padding-top: 0;
   align-items: stretch;
 }
 
-.indexslider .index-slide {
+.film-strip .film-strip-slide {
   width: 220px;
   height: 100%;
   padding: 6px 12px;
   border-right: 1px solid #505654;
 }
 
-.indexslider .index-slide img {
+.film-strip .film-strip-slide img {
   min-height: 0;
   max-height: 100%;
   object-fit: contain;
 }
 
-.indexslider .index-caption {
+.film-strip .film-strip-caption {
   padding-top: 5px;
   font-family: "Album Mono", monospace;
   font-size: 10px;
 }
 
-.indexslider .index-slide:hover,
-.indexslider .index-slide:focus-visible {
+.film-strip .film-strip-slide:hover,
+.film-strip .film-strip-slide:focus-visible {
   color: #f3d39b;
 }
 
@@ -787,14 +787,14 @@ body .indexslider {
     font-size: 24px;
   }
 
-  body .indexslider {
+  body .film-strip {
     flex-basis: 100px;
     height: 100px;
     margin: 0 12px 10px;
     border-width: 6px;
   }
 
-  .indexslider .index-slide {
+  .film-strip .film-strip-slide {
     padding: 4px 10px;
   }
 }
@@ -806,7 +806,7 @@ body .indexslider {
     margin-top: 10px;
   }
 
-  body .indexslider {
+  body .film-strip {
     flex-basis: 108px;
     height: 108px;
   }
@@ -852,7 +852,7 @@ body > header #theme-select:focus-visible {
 /* The old premiere still becomes the background of the real collection
    strip. The dark overlay separates moving exhibits from the archive photo. */
 
-body .indexslider {
+body .film-strip {
   background-image: url("../assets/img/themes/fellini-film-grain-soft.svg"), linear-gradient(#101719b3, #101719d9), url("../assets/items/photo_lastrada_premiere.png");
   background-size: 240px 240px, cover, cover;
   background-position: left top, center 35%, center 35%;
@@ -860,18 +860,18 @@ body .indexslider {
   box-shadow: inset 0 0 0 1px #f4efe133;
 }
 
-.indexslider .index-slide {
+.film-strip .film-strip-slide {
   background-color: #0c111433;
   border-right-color: #e2d4b54d;
 }
 
-.indexslider .index-caption {
+.film-strip .film-strip-caption {
   color: #fff6e0;
   text-shadow: 0 1px 3px #000;
 }
 
-.indexslider .index-slide:hover,
-.indexslider .index-slide:focus-visible {
+.film-strip .film-strip-slide:hover,
+.film-strip .film-strip-slide:focus-visible {
   background-color: #20292bbd;
 }
 
@@ -1040,11 +1040,6 @@ body .indexslider {
   color: #94372b;
 }
 
-#map-page #room-list-heading {
-  color: #f5dbab;
-  border-top-color: #796b51;
-}
-
 #map-side .room-section h3 {
   margin: 0 0 14px;
   padding-bottom: 12px;
@@ -1162,7 +1157,7 @@ body .indexslider {
     overflow-y: auto;
   }
 
-  body:has(> #map-page) > .indexslider {
+  body:has(> #map-page) > .film-strip {
     grid-area: collection;
     min-width: 0;
     height: 132px;
@@ -1193,7 +1188,7 @@ body .indexslider {
     padding-top: 78px;
   }
 
-  body:has(> #map-page) > .indexslider {
+  body:has(> #map-page) > .film-strip {
     height: 108px;
   }
 }
@@ -1290,7 +1285,7 @@ body > header {
   filter: brightness(.85);
   box-shadow: 0 7px 22px #0009;
 }
-body .indexslider {
+body .film-strip {
   filter: brightness(.8);
 }
 #map-page #map-stage {

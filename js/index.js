@@ -87,7 +87,7 @@ function buildRoomPreview() {
 
   layer.replaceChildren();
   // Cards go in their own layer, drawn after every room, so no room's plan image can cover them.
-  const cardLayer = svgEl("g", { class: "room-cards" });
+  const cardLayer = svgEl("g");
   Exhibition.getRooms().forEach((room) => {
     if (!Array.isArray(room.mapShape) || room.mapShape.length < 3) return;
     const points = room.mapShape.map(([x, y]) => `${(x / 100) * IMG_W},${(y / 100) * IMG_H}`).join(" ");

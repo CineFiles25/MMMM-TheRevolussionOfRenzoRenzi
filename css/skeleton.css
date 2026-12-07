@@ -23,8 +23,8 @@ header select { max-width: calc(100vw - 6.5rem); }   /* long theme names must no
 footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
 #text-selector { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; margin: 0; padding: 0.15rem 0.75rem; }
 
-.sr-only, .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-                             overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+           overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* ---------- item page ---------- */
 #item-main { flex: none; height: 85vh; }

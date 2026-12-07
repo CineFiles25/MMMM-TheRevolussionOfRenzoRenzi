@@ -50,7 +50,7 @@ URL: `exhibition.html?narrative=<narrative id>&item=<item id>`
 | `item-room-intro` | `<div>` | empty and `hidden` in the HTML; the script should fill it with the room intro and unhide it |
 | `item-next-room` | `<p>` | empty and `hidden`; the script should fill it with a link to the next room, on the last item of a room, and unhide it |
 | `item-map-link` | `<button>` | its `onclick` is set: goes back to the map on the same narrative |
-| `strip-bar`, `strip-toggle`, `item-strip` | `<div>`, `<button>`, `<div>` | `strip-bar` centres the button inline; the full-width folder line is pending CSS from River; the button shows "SHOW ITEMS" / "HIDE ITEMS" and toggles the `hidden` state of the strips wrapper (closed by default) |
+| `film-strip-bar`, `film-strip-toggle`, `film-strip-panel` | `<div>`, `<button>`, `<div>` | `film-strip-bar` centres the button inline; the full-width folder line is pending CSS from River; the button shows "SHOW ITEMS" / "HIDE ITEMS" and toggles the `hidden` state of the strips wrapper (closed by default) |
 | `item-text` | `<div lang="en">` | the text of the chosen version, as paragraphs with `<em>` for italics |
 | `item-rights` | `<p>` | rights statement (hidden when empty) |
 | `item-media` | `<div>` | the images, local MP4 players, PDF viewer and video embeds of the item (filled by the script; gets the class `multi` when there are several) |
@@ -75,8 +75,8 @@ this page.
 
 ## `exhibition.html` and `map.html` — the sliding strip
 
-Written in the HTML, no script for the movement: `nav.indexslider` > `div.indexslide-track` > `a.index-slide` > `img` + `span.index-caption`, moved by CSS in `css/film-strip.css` (which explains `--shift` and `--duration`). Every slide is a link to the item; the picture is the image with the same name as the item (`assets/items/<item id>` or its picture file), also for films, soundtrack and interview. The pictures are only for the strip: on the item page the media are the ones listed in `items.json`. The repeated copies of the set are `aria-hidden` with `tabindex="-1"`.
-- `exhibition.html`: one strip per narrative (`strip-<narrative id>`, `hidden`), one slide per item of that narrative, in the order of `narratives.json`, each with its number and title; the inline script unhides the one of the narrative in the URL and marks the current item `aria-current`. If the items of a narrative change, edit its strip by hand.
+Written in the HTML, no script for the movement: `nav.film-strip` > `div.film-strip-track` > `a.film-strip-slide` > `img` + `span.film-strip-caption`, moved by CSS in `css/film-strip.css` (which explains `--shift` and `--duration`). Every slide is a link to the item; the picture is the image with the same name as the item (`assets/items/<item id>` or its picture file), also for films, soundtrack and interview. The pictures are only for the strip: on the item page the media are the ones listed in `items.json`. The repeated copies of the set are `aria-hidden` with `tabindex="-1"`.
+- `exhibition.html`: one strip per narrative (`film-strip-<narrative id>`, `hidden`), one slide per item of that narrative, in the order of `narratives.json`, each with its number and title; the inline script unhides the one of the narrative in the URL and marks the current item `aria-current`. If the items of a narrative change, edit its strip by hand.
 - `map.html`: one strip with all 16 items (no numbers), linking into the narrative "Renzo Renzi: a life".
 
 ## `map.html` — the museum map

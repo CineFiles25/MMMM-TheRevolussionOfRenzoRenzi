@@ -882,12 +882,6 @@ body #map-page {
   text-decoration: underline;
 }
 
-#map-page #room-list-heading {
-  color: #8f396f;
-  font-size: 26px;
-  padding-top: 8px;
-}
-
 #map-side .room-section h3 {
   margin: 0 0 14px;
   padding-bottom: 12px;
@@ -931,7 +925,7 @@ body #map-page {
 
 /* The former static TV ribbon becomes a backdrop to the real moving objects. */
 
-body .indexslider {
+body .film-strip {
   flex: 0 0 132px;
   height: 132px;
   min-height: 0;
@@ -949,13 +943,13 @@ body .indexslider {
   box-shadow: 0 3px 0 #bdd8de;
 }
 
-.indexslider .indexslide-track {
+.film-strip .film-strip-track {
   height: 100%;
   padding-top: 0;
   align-items: stretch;
 }
 
-.indexslider .index-slide {
+.film-strip .film-strip-slide {
   width: 220px;
   height: 100%;
   padding: 6px 12px;
@@ -963,13 +957,13 @@ body .indexslider {
   background: #fffdf133;
 }
 
-.indexslider .index-slide img {
+.film-strip .film-strip-slide img {
   min-height: 0;
   max-height: 100%;
   object-fit: contain;
 }
 
-.indexslider .index-caption {
+.film-strip .film-strip-caption {
   padding: 3px 6px;
   margin-top: 4px;
   border-radius: 6px;
@@ -978,7 +972,7 @@ body .indexslider {
   font: 11px/1.3 "Commedia Lilita", Arial, sans-serif;
 }
 
-.indexslider .index-slide:hover, .indexslider .index-slide:focus-visible {
+.film-strip .film-strip-slide:hover, .film-strip .film-strip-slide:focus-visible {
   background: #fff4a388;
   color: #8f396f;
 }
@@ -1076,14 +1070,14 @@ body .indexslider {
     font-size: 15px;
   }
 
-  body .indexslider {
+  body .film-strip {
     flex-basis: 100px;
     height: 100px;
     margin: 0 12px 10px;
     border-width: 2px;
   }
 
-  .indexslider .index-slide {
+  .film-strip .film-strip-slide {
     padding: 4px 10px;
   }
 }
@@ -1100,7 +1094,7 @@ body .indexslider {
     font-size: 24px;
   }
 
-  body .indexslider {
+  body .film-strip {
     flex-basis: 108px;
     height: 108px;
   }
@@ -1181,7 +1175,7 @@ body .indexslider {
     overflow-y: auto;
   }
 
-  body:has(> #map-page) > .indexslider {
+  body:has(> #map-page) > .film-strip {
     grid-area: collection;
     min-width: 0;
     height: 132px;
@@ -1226,7 +1220,7 @@ body .indexslider {
     padding-top: 107px;
   }
 
-  body:has(> #map-page) > .indexslider {
+  body:has(> #map-page) > .film-strip {
     height: 108px;
   }
 }
@@ -1249,7 +1243,7 @@ body:has(> #map-page) > header::before {
   animation: commedia-photo-laugh 1.6s ease-in-out 1;
 }
 
-body:has(> #map-page) > .indexslider .index-slide img {
+body:has(> #map-page) > .film-strip .film-strip-slide img {
   transform-origin: 50% 80%;
   animation: commedia-map-laugh 1.5s ease-in-out 1;
 }
@@ -1324,7 +1318,7 @@ body:has(> #map-page) > .indexslider .index-slide img {
   body:has(> #map-page) #map-stage,
   body:has(> #map-page) #map-svg,
   body:has(> #map-page) > header::before,
-  body:has(> #map-page) > .indexslider .index-slide img {
+  body:has(> #map-page) > .film-strip .film-strip-slide img {
     animation: none;
   }
 }
