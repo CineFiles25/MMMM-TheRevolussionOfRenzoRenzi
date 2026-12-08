@@ -7,7 +7,7 @@ How the three parts are kept apart:
 - **JSON** (`data/items.json`, `data/narratives.json`): all the content
   (titles, metadata, the three texts, narratives, rooms, map positions).
 - **JavaScript**: `js/main.js` (shared logic: data, themes, text versions) and one
-  script per page (`js/item.js`, `js/map.js`). The page scripts do not write layout:
+  script per page (`js/item.js`, `js/map.js`, `js/index.js`). The page scripts do not write layout:
   they find the element with a given **id** and put the data into it.
 
 So: **if you write a page's HTML, give these ids to these elements and the
@@ -15,7 +15,8 @@ page will fill itself.** An element can be any tag you like (the tag shown is
 what the skeleton uses), as long as the id is the same. Ids in the "must exist"
 column are required; the script stops or misbehaves without them.
 
-The file `css/skeleton.css` is a temporary layout; replace it with the real CSS.
+The file `css/skeleton.css` is a temporary layout; the real look comes from the theme files
+(`css/theme-1.css` … `theme-6.css`) and `css/theme-layout.css`.
 
 ## On every page that has them (shared)
 
@@ -47,10 +48,10 @@ URL: `exhibition.html?narrative=<narrative id>&item=<item id>`
 | `item-type` | `<span>` | type (Photograph, Letter…) |
 | `item-date` | `<span>` | date in brackets, e.g. `(1954)` |
 | `item-context` | `<p>` | "Renzo Renzi: a life — stop 8 of 15" (the narrative and stop, without the room) |
-| `item-room-intro` | `<div>` | empty and `hidden` in the HTML; the script should fill it with the room intro and unhide it |
-| `item-next-room` | `<p>` | empty and `hidden`; the script should fill it with a link to the next room, on the last item of a room, and unhide it |
-| `item-map-link` | `<button>` | its `onclick` is set: goes back to the map on the same narrative |
-| `film-strip-bar`, `film-strip-toggle`, `film-strip-panel` | `<div>`, `<button>`, `<div>` | `film-strip-bar` centres the button inline; the full-width folder line is pending CSS from River; the button shows "SHOW ITEMS" / "HIDE ITEMS" and toggles the `hidden` state of the strips wrapper (closed by default) |
+| `item-next-room` | `<p>` | empty and `hidden`; on the **last item of a room** the script fills it with that room's `transition` text (the passage to the next room, from `rooms` in `items.json`) and unhides it. The room introductions are not shown on the item page: they appear on the cover, in the map's room list and in the cover preview |
+| `narrative-select` | `<select aria-label="Change narrative">` | optional: one option per narrative, the current one selected; choosing one opens its first item. If the element is missing the script simply skips it |
+| `film-strip-bar` | `<div>` | wrapper of the toggle; not used by the script (layout only) |
+| `film-strip-toggle`, `film-strip-panel` | `<button>`, `<div>` | the button shows / hides the panel (closed by default) and keeps `aria-expanded` up to date; inside the panel only the strip of the narrative in the URL stays visible |
 | `item-text` | `<div lang="en">` | the text of the chosen version, as paragraphs with `<em>` for italics |
 | `item-rights` | `<p>` | rights statement (hidden when empty) |
 | `item-media` | `<div>` | the images, local MP4 players, PDF viewer and video embeds of the item (filled by the script; gets the class `multi` when there are several) |
@@ -63,15 +64,21 @@ Not used by the script (free for layout): `item-main`, `item-layout`, `item-info
 
 | id | tag | content put there |
 | --- | --- | --- |
-| `preview-map` | `<svg>` | the plan image with a transparent white background (CSS `mix-blend-mode`) |
-| `preview-rooms` | `<g>` inside the svg | reserved for room previews; currently empty |
+| `preview-map` | `<svg>` | the plan image (`gallery_planimetry_no_punti_transparent.png`) with its `viewBox` set to the image size (4032×3024) |
+| `preview-rooms` | `<g>` inside the svg | **filled by `js/index.js`**: one `<g class="room-preview">` per room (clipped copy of the plan, hit area, info card), from `rooms[].mapShape` and the items of each room |
+| `room-info` | `<div role="status">` | optional: panel under the plan with the room's title and intro, used on touch screens. If it is not in the HTML the script creates it right after `preview-map` |
 
 `index.html` loads `js/main.js` and `js/index.js`. The page script calls
 `Exhibition.initPage()` to load the exhibition data, populate the theme
 selector, and fill the elements marked `data-narrative-description` from
-`data/narratives.json`. The map uses the same descriptions. The index layout is styled on its HTML elements; font colors come
-from the selected theme. Room-preview markup is not currently generated on
-this page.
+`data/narratives.json`. It then builds the interactive room preview on the plan
+(`buildRoomPreview`): hovering or focusing a room lifts it and shows a card with its
+title, intro and number of items; clicking or pressing Enter opens
+`map.html?narrative=all&room=<room id>`. On touch screens the first tap previews
+the room (card in `room-info`), the second opens the map. Colours and the
+legibility of the cards in each theme are handled in `css/room-preview.css`.
+`documentation.html` also loads `js/index.js`, which does nothing there because
+`preview-map` is not on that page.
 
 ## `exhibition.html` and `map.html` — the sliding strip
 
@@ -81,11 +88,13 @@ Written in the HTML, no script for the movement: `nav.film-strip` > `div.film-st
 
 ## `map.html` — the museum map
 
-URL: `map.html?narrative=<narrative id>` or `map.html?narrative=all`
+URL: `map.html?narrative=<narrative id>`, `map.html?narrative=all`, or
+`map.html?narrative=all&room=<room id>` (only the dots of that room; this is the link
+used by the cover preview). `room` is ignored when a narrative is chosen.
 
 | id | tag | content put there |
 | --- | --- | --- |
-| `map-svg` | `<svg>` | the plan (inline SVG with the planimetry image); markers and route are drawn into the two groups below |
+| `map-svg` | `<svg>` | the plan (inline SVG with the planimetry image `gallery_planimetry_no_punti.png`); markers and route are drawn into the two groups below. Not looked up by the script, but needed as the container |
 | `route` | `<g>` inside the svg | the dashed line joining the stops of the chosen narrative |
 | `markers` | `<g>` inside the svg | one numbered link per item (dimmed if not on the route) |
 | `itinerary-choice` | `<fieldset>` | one radio button per narrative + "Show all items" (created by the script; the `<legend>` is written in the HTML) |
@@ -96,6 +105,7 @@ URL: `map.html?narrative=<narrative id>` or `map.html?narrative=all`
 | `route-description` | `<div>` | narrative caption |
 | `start-link` | `<a>` | only its `href` is set: first stop of the narrative |
 | `route-stops` | `<ol>` | the stops as an ordered list of links, with the stop label ("walk it") |
+| `room-choice` | `<fieldset>` | one radio button per room + "All rooms" (created by the script; the `<legend>` is written in the HTML); choosing a room shows only its dots and its block in `room-list` |
 | `room-list` | `<div>` | every item grouped by room (created by the script) |
 | `theme-select`, `theme-stylesheet` | | shared |
 
@@ -122,6 +132,19 @@ The route/marker colour is the CSS variable `--map-accent`: a theme can set it.
 
 ## Pages still to write (same rules)
 
-`index.html` (cover), `about.html`, `documentation.html`. Use `theme-select`,
-`theme-stylesheet` and the shared ids above where the page needs them, and tell Laura
-which new ids you want filled from the JSON, so they get added to this list.
+The four pages (`index.html`, `exhibition.html`, `map.html`, `documentation.html`) exist.
+`documentation.html` (which also holds About, Disclaimer and Team) is written by hand and
+needs only `theme-select` and `theme-stylesheet`. If you add a page, use the shared ids
+above where it needs them, and tell Laura which new ids you want filled from the JSON, so
+they get added to this list.
+
+## Checklist: ids that must be in the HTML
+
+- `exhibition.html`: `item-title`, `item-creator`, `item-type`, `item-date`, `item-context`,
+  `item-text`, `item-rights`, `item-media`, `item-next-room`, `text-selector`, `text-status`,
+  `prev-button`, `next-button`, `next-narrative-button`, `film-strip-toggle`, `film-strip-panel`,
+  `pdf-viewer-template`, `theme-select`, `theme-stylesheet`; optional: `narrative-select`.
+- `map.html`: `route`, `markers`, `itinerary-choice`, `room-choice`, `room-list`, `map-status`,
+  `route-info`, `route-title`, `route-title-en`, `route-description`, `route-stops`, `start-link`,
+  `theme-select`, `theme-stylesheet`.
+- `index.html`: `preview-map`, `preview-rooms`, `theme-select`, `theme-stylesheet`; optional: `room-info`.
