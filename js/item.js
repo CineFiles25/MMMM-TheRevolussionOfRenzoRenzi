@@ -192,6 +192,8 @@
   function wireFilmStrip() {
     const toggle = $("film-strip-toggle");
     const panel = $("film-strip-panel");
+    const back = document.querySelector(".back-to-narratives");
+    if (back) back.href = `map.html?narrative=${encodeURIComponent(narrativeId)}&browse=narratives`;
     if (!toggle || !panel) return;
     const filmStrip = $(`film-strip-${narrativeId}`);
     panel.querySelectorAll("nav.film-strip").forEach((nav) => { nav.hidden = nav !== filmStrip; });

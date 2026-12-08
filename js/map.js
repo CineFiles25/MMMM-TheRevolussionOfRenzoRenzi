@@ -36,6 +36,7 @@
   let selectedRoom = "all";                 // "all" or a room id, for the side panel list
   const roomParam = Exhibition.getQueryParam("room");      // map.html?room=<room id> (link from the cover page)
   if (rooms.some((r) => r.id === roomParam)) { selectedRoom = roomParam; selected = "all"; }
+  if (Exhibition.getQueryParam("browse") === "narratives") $("tab-narrative").checked = true;   // map.html?browse=narratives (link from an item page)
 
   const isPlaced = (it) => it.mapPosition && typeof it.mapPosition.x === "number" && typeof it.mapPosition.y === "number";
   const roomTitle = (id) => (rooms.find((r) => r.id === id) || {}).title || "";

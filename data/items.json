@@ -185,7 +185,7 @@
     {
       "id": "drawing_gelsomina_lastrada",
       "order": 3,
-      "title": "Gelsomina col tamburo",
+      "title": "*Gelsomina col tamburo*{it}",
       "creator": "Renzo Renzi",
       "metadata": {
         "subject": "Giulietta Masina",
@@ -1220,7 +1220,7 @@
     {
       "id": "renzi_interview_2000",
       "order": 15,
-      "title": "*Cinema in Bologna: Renzo Renzi and the Columbus Film*",
+      "title": "Cinema in Bologna: Renzo Renzi and the Columbus Film",
       "creator": "[uncredited]",
       "metadata": {
         "subject": "Renzo Renzi",
