@@ -1,3 +1,0 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
-assets/items/guida_documentary.mp4 -filter -diff -merge -text
-assets/items/renzi_interview_2000.mp4 -filter -diff -merge -text
