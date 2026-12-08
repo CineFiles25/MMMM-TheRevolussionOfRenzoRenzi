@@ -171,11 +171,43 @@ checked after each push (one build showed a transient HTTP 500 and passed on ret
 
 ## 8. Collaboration and workflow
 
-The id contract (`HTML-IDS.md`) is how the three layers stayed independent: Claudia
-wrote HTML against it, River styled against the class and id names, and the
-scripts filled the rest. Work went through GitHub Desktop with Commit → Pull →
-Push; the whole team coordinated in WhatsApp and Notion. Videos moved from Git LFS
-to normal repository files so Pages could serve them.
+### Dividing the work horizontally, not vertically
+
+Prof. Vitali's advice is to divide the work *horizontally, not vertically*: each
+person owns a layer of the whole site (content and HTML, look, data and logic)
+rather than a set of pages. That is exactly what we did. Claudia owns the HTML
+and the texts, River the CSS themes, Laura the data and the JavaScript. Nobody
+"owns" the map page or the item page as such: each page is the sum of the three
+layers, and every one of us works on every page through her own layer. This is
+only possible because the layers are kept separate (§1, §3) and joined by an
+explicit contract, the ids in `HTML-IDS.md`: Claudia wrote the HTML against it,
+River styled against its class and id names, and the scripts filled the rest.
+
+### How the decisions were made
+
+- **Starting point.** By common agreement we chose to build on *The Revolussion
+  of Renzo Renzi*, the project we had already prepared together for the
+  Information Science and Cultural Heritage course, and to turn it into a working
+  website for this exam.
+- **Shared decisions.** We decided together the historical periods, the aesthetics
+  (which became the six themes and the three rooms), and how to split the work so
+  that the split made sense. These choices were never made by one person alone.
+- **Working together in person.** For weeks we met physically, with only
+  occasional check-ins by message. A shared Notion workspace served as our guide
+  (narratives table, item list, metadata, decisions).
+- **Field visit.** We went together to the Cinema Modernissimo in Bologna to take
+  photographs, to look at the hall where we would imaginarily set the exhibition,
+  and to obtain a scale map of it. That map is the origin of the planimetry on
+  which the three rooms and the item positions are drawn (§4), so the virtual
+  museum is anchored to a real space.
+
+### Tools and practice
+
+Work went through GitHub Desktop (Commit → Pull origin → Push), with WhatsApp for
+quick messages and Notion for the shared plan. Because the data layer is a single
+set of JSON files and each person edits different files, merge conflicts stayed
+rare. Videos moved from Git LFS to normal repository files so that GitHub Pages
+could serve them.
 
 ## 9. Known limits and open points
 
