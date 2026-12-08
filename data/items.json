@@ -142,6 +142,9 @@
       "images": [
         "assets/items/La strada pagg. 209_244.pdf"
       ],
+      "imageAlt": {
+        "assets/items/La strada pagg. 209_244.pdf": "Scanned double pages from the book, with the screenplay of La Strada in Italian (character names, dialogue and stage directions) next to black-and-white stills from the film."
+      },
       "poster": "assets/items/la_strada_pag_8.png",
       "texts": [
         {
@@ -392,6 +395,9 @@
       "images": [
         "assets/items/guida_documentary.mp4"
       ],
+      "imageAlt": {
+        "assets/items/guida_documentary.mp4": "Video: the short documentary Guida per camminare all'ombra (1954, about 11 minutes, colour, with sound). The title card shows the title in cream letters on a red background, above a drawing of arcaded houses, with the Cineteca di Bologna logo."
+      },
       "poster": "assets/items/guida_documentary.png",
       "texts": [
         {
@@ -1256,6 +1262,9 @@
       "images": [
         "assets/items/renzi_interview_2000.mp4"
       ],
+      "imageAlt": {
+        "assets/items/renzi_interview_2000.mp4": "Video: interview with Renzo Renzi, recorded in 2000 (about 5 minutes, in Italian). An elderly man with a moustache, in a grey jacket and a red sweater, sits in a room in front of a wooden chest of drawers with candlesticks on it; his name appears as a caption."
+      },
       "poster": "assets/items/renzi_interview_2000.png",
       "texts": [
         {

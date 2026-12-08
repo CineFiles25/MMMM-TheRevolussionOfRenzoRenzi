@@ -79,7 +79,7 @@
     $("item-text").innerHTML = text ? Exhibition.formatText(text.content) : "<p>[text to be written]</p>";
   }
 
-  /** Alt text of one image: its entry in item.imageAlt, or the item title when none is given. */
+  /** Alt text of one media file (image, video or PDF): its entry in item.imageAlt, or the item title when none is given. */
   function imageAlt(path) {
     return (item.imageAlt || {})[path] || Exhibition.plainTitle(item.title);
   }
@@ -111,7 +111,7 @@
         video.src = encodeURI(path);
         video.controls = true;
         video.preload = "metadata";
-        video.setAttribute("aria-label", Exhibition.plainTitle(item.title));
+        video.setAttribute("aria-label", imageAlt(path));
         video.appendChild(makeLink(encodeURI(path), `Open ${path.split("/").pop()}`));
         box.appendChild(video);
       } else if (/\.pdf$/i.test(path)) {
@@ -227,7 +227,7 @@
     const viewport = viewer.querySelector(".item-pdf-viewport");
     const canvas = viewport.querySelector("canvas");
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", Exhibition.plainTitle(item.title));
+    canvas.setAttribute("aria-label", imageAlt(path));
     const error = viewer.querySelector(".pdf-error");
     viewer.querySelector(".pdf-link").href = encodeURI(path);
 
