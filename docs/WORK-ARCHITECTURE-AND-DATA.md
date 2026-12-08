@@ -1,4 +1,4 @@
-# Architecture & Data — what Laura did
+# Architecture & Data (what Laura did!!!)
 
 Full account of the "Architecture & Data" part of *The Revolussion of Renzo Renzi*
 (Information Modelling and Web Technologies, Prof. Vitali). Written so that
@@ -224,10 +224,10 @@ could serve them.
 - Image visibility in some theme CSS (e.g. the Italian neorealism theme) emerged in
   Claudia's accessibility check; it belongs to the CSS layer (River).
 
-## 10. Use of AI assistance (Laura to confirm or edit before publishing)
+## 10. Use of AI assistance
 
-The JavaScript, data conversion and tests in this part were developed with the help
-of an AI assistant (Claude) in a conversation directed and reviewed by Laura, who
-made the design decisions, tested the site, committed and published the work, and
-studied the code in order to explain it at the exam. This section must match the
-team's final LLM-use declaration.
+An AI assistant (Claude) was used to help write the code.
+Laura made the choice and directed the help in a conversation
+when she felt she couldn't do it by herself (myself?), and
+studied what the machine prepared in her place, so to not put
+out any "unreviewed" code that she couldn't explain or understand.
