@@ -1,4 +1,4 @@
-# Architecture & Data (what Laura did!!!)
+# Architecture & Data
 
 Full account of the "Architecture & Data" part of *The Revolussion of Renzo Renzi*
 (Information Modelling and Web Technologies, Prof. Vitali). Written so that
