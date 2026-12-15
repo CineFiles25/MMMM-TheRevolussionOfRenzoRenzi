@@ -21,3 +21,14 @@ Paper: existing melodrama-fine-writing-paper.jpg, real photographed craft paper,
 Walls: existing cinema-shelter-sharp-plaster-v3.png and cinema-salon-silk-walnut-v1.png, interpretive generated environmental materials reused from the approved Exhibition design. Not archival room photographs.
 
 Current environment: cinema-about-two-worlds-wall-v3.svg combines the existing plaster, salon wall, shelter tracked wood floor and cabinet patina. Native SVG crops retain their original raster materials. Local plaster patches, restrained damp shading and uneven mortar remnants join the walls. No historical photographs or people were altered in this update.
+
+## Real left-hand floor replacement - 2026-12-15
+
+The left floor inside cinema-about-two-worlds-wall-v3.svg now uses Poly Haven's Old Wood Floor, by Guillaume Monsergent, under CC0. The official 2048 x 2048 diffuse JPG is embedded once, without AI regeneration or painted shoeprints. Native SVG clipping and a restrained receding projection fit it to the existing floor zone; a small contact shadow joins the unchanged skirting. Walls, upper timber, all historical prints and the right-hand salon remain unchanged. This is a modern material reference, not a dated photograph of an Italian postwar floor.
+
+- Asset: https://polyhaven.com/a/old_wood_floor
+- Licence: https://polyhaven.com/license
+- Source file: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_wood_floor/old_wood_floor_diff_2k.jpg
+- SHA-256: 5f07d01e98599d2cd90355145ef71733afda8f3756c94e0d0de26aa92f826400
+
+The other floor studies and their generated footprints are not layered over this new surface. The source JPG is embedded in the SVG, so no additional runtime file is needed.

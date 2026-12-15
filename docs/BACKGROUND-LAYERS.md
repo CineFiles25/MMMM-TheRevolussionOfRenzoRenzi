@@ -37,7 +37,7 @@ The continuous left wall uses `cinema-shelter-sharp-plaster-v3.png`. The lower r
 
 ### About
 
-Two different halves cover the full scrolling environment: worn plaster and utilitarian timber on the left, patterned villa wallpaper and finished walnut on the right. Their wall/floor datums align. The active background is `cinema-about-two-worlds-wall-v3.svg`; subtle mortar and fitted-timber joins are part of that artwork.
+Two different halves cover the full scrolling environment: worn plaster and utilitarian timber on the left, patterned villa wallpaper and finished walnut on the right. Their wall/floor datums align. The left About floor uses Poly Haven's CC0 Old Wood Floor texture rather than the generated footprint study. The active background is `cinema-about-two-worlds-wall-v3.svg`; subtle mortar and fitted-timber joins are part of that artwork.
 
 Four archival photographs appear as slightly uneven posters in `cinema-about-historical-posters-v1.svg`. They are different historical scenes, not one documentary street. Small photographed-paper notices carry the original text. The footer has no opaque panel and uses bright ivory text so the floor remains visible. Photograph identities, dates, adaptations and rights are in `cinema-about-historical-posters-v1-sources.md`.
 
