@@ -2,6 +2,7 @@
    Future technology reconstructs memories across periods in one generated virtual environment.
    Styling does not add working VR, camera access or fabricated live data.
    Techniques: layered backgrounds, Grid, pseudo-elements, gradients, shadows and gentle animation. */
+/* Reading guide: docs/WORK-CSS-AND-VISUAL-DESIGN.md. Layout, materials, then responsive rules. */
 
 @font-face {
   font-family: "Future Mono";
@@ -206,12 +207,6 @@ body #map-page {
 #map-svg .route-line {
   stroke-width: 10;
   stroke-dasharray: 22 22;
-}
-
-#map-svg .marker:hover .marker-dot, #map-svg .marker:focus .marker-dot {
-  fill: #a14c95;
-  stroke: #ffd2f0;
-  stroke-width: 12;
 }
 
 #map-svg .marker:hover .marker-num, #map-svg .marker:focus .marker-num {
@@ -429,7 +424,6 @@ button,
   cursor: pointer;
 }
 
-
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background: #285465;
@@ -643,15 +637,16 @@ body #map-page {
   border: 1px solid #65c7c8aa;
   border-radius: 24px 3px 24px 3px;
   background-color: #081a2a;
-  /* Existing cyan light, violet light and spatial grid stay above the quiet VR scene. */
-  background-image: radial-gradient(ellipse at 22% 12%, #37c9c224, transparent 55%),
+  /* Soft cyan and violet spill continues beneath the map and its memory collection. */
+  background-image: radial-gradient(ellipse at 50% 42%, #4bbfbf29, transparent 72%),
+    radial-gradient(ellipse at 76% 62%, #9c7dd124, transparent 66%),
+    radial-gradient(ellipse at 22% 12%, #37c9c224, transparent 55%),
     radial-gradient(ellipse at 90% 90%, #9c73b924, transparent 50%),
-    url("../assets/img/themes/future-spatial-grid.svg"),
-    url("../assets/img/themes/future-vr-entry-sequence.svg");
-  background-size: auto, auto, auto, cover;
-  background-position: left top, left top, left top, center;
-  background-repeat: repeat, repeat, repeat, no-repeat;
-  box-shadow: inset 0 0 55px #51dedb0d, inset 0 -3px #68e4df44, 0 5px 18px #0005;
+    url("../assets/img/themes/future-spatial-grid.svg");
+  background-size: auto;
+  background-position: left top;
+  background-repeat: repeat;
+  box-shadow: inset 0 0 70px #51dedb14, inset 0 -2px #68e4df30, 0 5px 24px #0006;
 }
 
 #map-stage::before {
@@ -1260,7 +1255,8 @@ body > header #theme-select:focus-visible {
   position: relative;
   z-index: 1;
   background: url("../assets/img/themes/future-map-hologram-v5.png") center / contain no-repeat;
-  filter: drop-shadow(0 0 8px #5bf3e633) drop-shadow(0 0 22px #4da6ff26);
+  filter: drop-shadow(0 0 9px #5bf3e655) drop-shadow(0 8px 30px #4da6ff38)
+    drop-shadow(0 30px 60px #7bb9ff1f);
   animation: vr-map-float 7s ease-in-out infinite;
   transform-origin: center;
 }
@@ -1291,7 +1287,10 @@ body > header #theme-select:focus-visible {
   border: 0;
   border-radius: 20px 2px;
   pointer-events: none;
-  background: url("../assets/img/themes/future-map-fireflies.svg") center / 100% 100% no-repeat;
+  background: url("../assets/img/themes/future-map-fireflies.svg") center / cover no-repeat,
+    url("../assets/img/themes/future-vr-entry-sequence.svg") center / cover no-repeat;
+  /* Fade the environment's edges, not the meaningful map or its markers. */
+  mask-image: linear-gradient(transparent, #000 4%, #000 92%, transparent);
   animation: none;
 }
 
@@ -1403,4 +1402,1067 @@ body > header #theme-select:focus-visible {
 #map-svg .marker .marker-dot {
   stroke: var(--vr-room-colour, #a4fff1);
   filter: drop-shadow(0 0 9px var(--vr-room-colour, #52f8df));
+}
+
+/* River / one continuous VR environment behind map and collection.
+   Keep the source proportional; a quiet lower veil protects meaningful item thumbnails.
+   Only scenery is feathered. Fireflies, map float and room colours remain. */
+html[data-theme="theme-6"] body:has(> #map-page) #map-stage::after {
+  grid-area: 2 / 1 / 4 / 2;
+  background-image: linear-gradient(transparent 35%, #07172830 60%, #07172880),
+    url("../assets/img/themes/future-map-fireflies.svg"),
+    url("../assets/img/themes/future-vr-entry-sequence.svg");
+  background-size: auto, cover, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+@supports (mask-composite: intersect) {
+  html[data-theme="theme-6"] #map-page #map-stage::after {
+    mask-image: linear-gradient(transparent, #000 4%, #000 92%, transparent),
+      linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-composite: intersect;
+  }
+}
+html[data-theme="theme-6"] #map-page #map-stage #route-stops {
+  background: linear-gradient(115deg, transparent 25%, #78ecf80e 44%, #b5a2ff14 54%, transparent 72%);
+  background-size: 220% 100%;
+  animation: vr-memory-spill 12s ease-in-out infinite alternate;
+}
+html[data-theme="theme-6"] #map-page #map-stage #route-stops a {
+  color: #cff1ee;
+  text-shadow: 0 1px 2px #020d18;
+}
+html[data-theme="theme-6"] #map-page #map-stage #route-stops img {
+  filter: drop-shadow(0 0 3px #7ce9e326) drop-shadow(0 5px 8px #0006);
+  transition: filter .2s ease;
+}
+html[data-theme="theme-6"] #map-page #map-stage #route-stops li:is(:hover, :focus-within) img {
+  filter: drop-shadow(0 0 6px #9ffff266) drop-shadow(0 5px 10px #0006);
+}
+html[data-theme="theme-6"] #map-page #map-stage #route-stops a:is(:hover, :focus-visible) {
+  color: #f0ffff;
+}
+@keyframes vr-memory-spill {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-6"] #map-page #map-stage #route-stops {
+    animation: none;
+  }
+  html[data-theme="theme-6"] #map-page #map-stage #route-stops img {
+    transition: none;
+  }
+}
+/* THEME 6 EXHIBITION / spatial memory storage within one coherent archive.
+   River: map.html only. Existing geometry, DOM, header and JS are preserved.
+   Real documents occupy glass storage slots; atmospheric layers never intercept input. */
+html[data-theme="theme-6"]:root body:has(> #map-page) {
+  background: linear-gradient(#090c1077, #090c1044), url("../assets/img/themes/future-memory-volume-preview-v3.png") center / cover no-repeat fixed;
+  /* Keep the header inherited colour unchanged; archive ink is scoped below. */
+}
+html[data-theme="theme-6"]:root #map-page #map-stage {
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage::before {
+  content: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage::after {
+  content: none;
+}
+/* Thin optical glass: restrained, uneven surface sheen without a lit plinth. */
+html[data-theme="theme-6"]:root #map-page #map-stage #map-svg {
+  position: relative;
+  background: url("../assets/img/themes/future-archive-plan-optical-v1.svg") center / contain no-repeat,
+    radial-gradient(ellipse at 18% 9%, #dbe8ed10, transparent 48%),
+    linear-gradient(115deg, #dbe8ed09, #0b101466 24% 83%, #e0edf006);
+  border: 1px solid #e1eaef33;
+  border-radius: 50% / 3%;
+  /* Very shallow inward optical shading; map ink and hit areas stay unwarped. */
+  box-shadow: inset 12px 0 20px -20px #f4f6f780, inset -12px 0 20px -20px #f4f6f760, inset 0 1px #ffffff19;
+  filter: none;
+  transform: none;
+  animation: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-svg > image {
+  /* The identical source/viewBox is rendered as transparent ink behind live markers. */
+  opacity: 0;
+  filter: none;
+  mix-blend-mode: normal;
+}
+html[data-theme="theme-6"]:root #map-page #map-svg .route-line {
+  stroke: #c3d9dd;
+  filter: none;
+  animation: none;
+  opacity: .75;
+}
+html[data-theme="theme-6"]:root #map-page #map-svg .marker .marker-dot {
+  fill: #182126;
+  stroke: var(--vr-room-colour, #d4e4e9);
+  filter: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-svg .marker:is(:hover,:focus-visible) .marker-dot {
+  fill: #52646c;
+  stroke: #fff;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops {
+  position: relative;
+  z-index: 2;
+  gap: 8px !important;
+  padding: 16px 4px 8px !important;
+  border: 0;
+  background: none;
+  animation: none;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li {
+  isolation: isolate;
+  padding: 12px 7px 10px;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  box-shadow: none;
+}
+/* Offset optical sheets carry each real document; labels remain level and readable. */
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li::before,
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 3px 1px 5px;
+  border: 1px solid #e5eff22b;
+  background: linear-gradient(115deg, #e8f7ff0c, #10171d66 20% 85%, #d9e8ef08);
+  box-shadow: inset 0 1px #f2faff19;
+  transform: skewY(-2deg);
+  pointer-events: none;
+  z-index: -1;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li::after {
+  inset: 8px -3px 0 6px;
+  background: none;
+  border-color: #d7e8ef22;
+  box-shadow: none;
+  z-index: -2;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li:is(:hover,:focus-within) {
+  background-color: #9eb4c422;
+  border-color: #e4f0f3aa;
+  transform: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops img {
+  object-fit: contain;
+  filter: none;
+  box-shadow: none;
+  transition: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops a {
+  color: #f0f3f5;
+  font: 400 13px/1.45 Arial, sans-serif;
+  text-shadow: none;
+  max-height: none;
+  overflow: visible;
+  padding-top: 8px;
+}
+/* Memories extend through the reading surface; only slight glass sheen catches light. */
+html[data-theme="theme-6"]:root #map-page #map-side {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px;
+  border: 0;
+  border-left: 1px solid #e5eff144;
+  border-right: 1px solid #d2e0e91a;
+  /* The upright edges surround a recessed optical centre, rather than a bulging card. */
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 82% 8%, #dce8f00b, transparent 48%),
+    linear-gradient(90deg, #090d11bb, #10171b77 20% 80%, #090d11bb);
+  box-shadow: none;
+  color: #eef1f3;
+  scrollbar-color: #a4b7c1 #11161a;
+  font: 400 17px/1.65 Arial, sans-serif;
+}
+html[data-theme="theme-6"]:root #map-page #map-side::before,
+html[data-theme="theme-6"]:root #map-page #map-side::after {
+  content: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-side > * {
+  flex-shrink: 0;
+}
+/* One tall concave viewing surface continues beneath the existing reading content. */
+html[data-theme="theme-6"]:root #map-page #map-side::after {
+  content: "";
+  display: block;
+  position: relative;
+  flex: 1 0 min(680px, 74vh);
+  width: calc(100% + 40px);
+  min-height: min(680px, 74vh);
+  height: auto;
+  margin: 20px -20px -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: url("../assets/img/themes/future-observation-human-connections-v8-projected.svg") center / 100% 100% no-repeat;
+  box-shadow: none;
+  pointer-events: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-side :is(h1,h2,h3,p,a,label) {
+  color: #edf1f3;
+  text-shadow: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-side :is(h1,h2,h3) {
+  font-family: "Future Display", Arial, sans-serif;
+  letter-spacing: .02em;
+}
+html[data-theme="theme-6"]:root #map-page #map-side :is(p,label,a) {
+  font-family: Arial, sans-serif;
+}
+html[data-theme="theme-6"]:root #map-page #map-side :is(#itinerary-choice,#room-choice) label {
+  font-size: 16px;
+  line-height: 1.5;
+}
+html[data-theme="theme-6"]:root #map-page #map-side .map-tab > label {
+  background: linear-gradient(110deg, #d5e5ee18, #d5e5ee06);
+  border: 1px solid #d6e5ec66 !important;
+  text-align: left !important;
+  padding: 14px 16px !important;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-side .map-tab:has(> input:checked) > label {
+  box-shadow: inset 2px 0 #d9f0f4;
+  background-color: #d3e6ee0f;
+}
+html[data-theme="theme-6"]:root #map-page #map-side :is(fieldset,.room-section,#route-info) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-side :is(#itinerary-choice,#room-choice) label {
+  margin: 4px 0;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid #d3e4eb33;
+  border-radius: 0;
+  background: #dcefff05;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root #map-page #map-side label:has(input:checked) {
+  background: #dcefff14;
+  box-shadow: inset 2px 0 #b8dce2;
+}
+html[data-theme="theme-6"]:root #map-page #map-side input {
+  accent-color: #b7d4da;
+}
+html[data-theme="theme-6"]:root #map-page #start-link {
+  padding: 12px 16px;
+  border: 1px solid #d6e5ec66;
+  border-radius: 0;
+  background: #dcefff0d;
+  color: #fff;
+  box-shadow: none;
+  animation: none;
+}
+html[data-theme="theme-6"]:root #map-page a:focus-visible,
+html[data-theme="theme-6"]:root #map-page .map-tab > label:has(+ div):hover {
+  outline: 2px solid #dcebf0;
+  outline-offset: 3px;
+}
+html[data-theme="theme-6"]:root #map-page .room-swatch {
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(> #map-page) > footer {
+  background: #090c1033;
+  color: #d7dfe3;
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-6"]:root #map-page #map-stage {
+    padding: 16px 10px;
+  }
+  html[data-theme="theme-6"]:root #map-page #map-side {
+    padding: 24px 18px;
+  }
+  html[data-theme="theme-6"]:root #map-page #map-side::after {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+    margin-bottom: -18px;
+  }
+}
+/* THEME 6 HOME / architectural mesh dissolving into point clouds and an unbuilt void.
+   River: the 1122x1402 approved centre retains its original pixels. Side extensions
+   form a 2792x1402 composition. Viewport sizing avoids stretching it over the page.
+   Header, other pages and other themes are outside every selector below. */
+/* Storage remains predominantly planar. Only the optical sheets vary:
+   real images, labels and hit areas stay level and retain their geometry. */
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li:nth-child(4n+1)::before {
+  transform: skewY(0);
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li:nth-child(4n+2)::before {
+  transform: rotate(-1.3deg);
+  inset: 5px -1px 3px 2px;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li:nth-child(4n+3)::before {
+  transform: skewY(1.5deg);
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li:nth-child(4n)::before {
+  transform: none;
+  border-radius: 2px 8px 8px 2px;
+  background: linear-gradient(100deg, #e8eef31c, #10171d55 18% 80%, #e8eef316);
+  box-shadow: inset 2px 0 #f2faff22, inset -2px 0 #f2faff16;
+}
+html[data-theme="theme-6"]:root #map-page #map-stage #route-stops li:nth-child(even)::after {
+  transform: skewY(2deg);
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) {
+  /* Extend the existing world into the page gutters; no blue outer mat. */
+  background: #000 url("../assets/img/themes/future-home-mesh-sunrise-v2.svg") center top / auto max(1100px, 100vh) no-repeat fixed;
+  --home-optical-glass: linear-gradient(115deg, #dcefff0d, #07131d66 28% 78%, #dcefff08);
+  --room-card-bg: #f3f6f5;
+  --room-card-text: #173747;
+  --room-card-title: #173747;
+  --room-card-border: #b7d3de;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  container-type: normal;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(100px, 11vw, 190px) 0 70px !important;
+  background: #000;
+  color: #eef4f7;
+  font: 400 18px/1.7 Arial, Helvetica, sans-serif;
+  text-shadow: none;
+}
+/* A single architectural world spans the whole main element, without section seams. */
+html[data-theme="theme-6"]:root body:has(#preview-map) > main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  grid-area: auto;
+  background: url("../assets/img/themes/future-home-mesh-sunrise-v2.svg") center top / auto max(1100px, 100vh) no-repeat fixed;
+  mask-image: none;
+  opacity: 1;
+  filter: none;
+  animation: none;
+  pointer-events: none;
+  z-index: -2;
+}
+/* The window moves through the reconstruction as the visitor reads down the page. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-theme="theme-6"]:root body:has(#preview-map) > main::before {
+      animation: future-home-world-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    html[data-theme="theme-6"]:root body:has(#preview-map) > footer {
+      animation: future-home-world-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes future-home-world-progress {
+  from { background-position: center top; }
+  to { background-position: center bottom; }
+}
+/* No separate dark backplates behind introductory text. */
+html[data-theme="theme-6"]:root body:has(#preview-map) > main::after {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main :is(h1,h2,h3,p) {
+  color: #eef4f7;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  background-clip: border-box;
+  animation: none;
+  text-shadow: none;
+  letter-spacing: normal;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main :is(h1,h2,h3) {
+  font-family: "Future Display", Arial, sans-serif;
+  font-weight: 600;
+  text-transform: none;
+  line-height: 1.15;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > h1 {
+  position: relative;
+  width: min(80%, 790px);
+  margin: 0 auto 24px;
+  padding: 0;
+  font-size: clamp(34px, 3.2vw, 54px);
+  text-wrap: balance;
+  text-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > p {
+  max-width: 650px;
+  width: 76%;
+  margin: 0 auto 135px;
+  padding: 0;
+  font: inherit;
+  text-wrap: pretty;
+  text-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > hr {
+  display: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 50px max(26px, 7vw) 80px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section::before,
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section::after {
+  content: none;
+}
+/* Keep section headings open to the architectural environment. */
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section:has(> p)::before {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section > h2 {
+  margin: 0 auto 18px;
+  font-size: clamp(29px, 2.5vw, 40px);
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section > p {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  padding: 0;
+  font: inherit;
+  background: none;
+}
+/* The original map rests on a single thin optical surface, without equipment. */
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section:has(#preview-map) figure {
+  position: relative;
+  width: min(1060px, 100%);
+  min-height: 0;
+  aspect-ratio: 2 / 1;
+  margin: 28px auto 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section:has(#preview-map) figure::after {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #preview-map {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 80% !important;
+  max-width: 850px !important;
+  height: auto;
+  margin: 0 auto;
+  background: var(--home-optical-glass);
+  border: 1px solid #dceffa33;
+  border-radius: 4px;
+  box-shadow: none;
+  backdrop-filter: none;
+  filter: none;
+  animation: none;
+  z-index: 1;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > main > section:has(#preview-map) figure::before {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) :is(.museum-button,.see-more) {
+  display: inline-block;
+  color: #f0f7fa;
+  background: #cdefff0d;
+  border: 0;
+  border-bottom: 1px solid #acc8d4;
+  border-radius: 0;
+  box-shadow: none;
+  font: 600 17px/1.5 Arial, sans-serif;
+  text-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  padding: 8px 14px;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) :is(.museum-button,.see-more):hover {
+  background: #39586a;
+  color: #fff;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) main a:focus-visible {
+  outline: 3px solid #f4fbff;
+  outline-offset: 5px;
+}
+/* Original moving archive: thin optical carriers, original photographs and paper. */
+html[data-theme="theme-6"]:root body:has(#preview-map) .film-strip-home {
+  box-sizing: border-box;
+  width: min(1450px, 100%);
+  height: auto;
+  min-height: 285px;
+  margin: 32px auto 0;
+  padding: 12px 0 25px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) .film-strip-track {
+  height: auto;
+  align-items: stretch;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) .film-strip-slide {
+  position: relative;
+  box-sizing: content-box;
+  width: 200px;
+  height: auto;
+  min-height: 235px;
+  padding: 10px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(125deg, #ddedf30c, transparent 55%, #cbd6ed08);
+  box-shadow: inset 1px 0 #d9e7ed33;
+  transform: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) .film-strip-slide img {
+  width: 186px;
+  height: 160px;
+  max-height: 160px;
+  object-fit: contain;
+  filter: none;
+  box-shadow: 0 5px 10px #08162255;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) .film-strip-caption {
+  color: #f4f7fa;
+  background: var(--home-optical-glass);
+  box-shadow: inset 0 1px #e5f6ff33;
+  backdrop-filter: none;
+  font: 400 16px/1.45 Arial, sans-serif;
+  text-shadow: none;
+  white-space: normal;
+  overflow: visible;
+  padding: 10px 6px 6px;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) .film-strip-slide:is(:hover,:focus-visible) {
+  background-color: #c9e6f414;
+}
+/* Three light spatial thresholds. All descriptive text stays with its entry. */
+html[data-theme="theme-6"]:root body:has(#preview-map) #narratives .narratives {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 65px);
+  max-width: 1200px;
+  margin: 35px auto 0;
+  padding: 0;
+  align-items: stretch;
+  background: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #narratives article {
+  position: relative;
+  isolation: isolate;
+  padding: 30px 22px 24px;
+  margin: 0;
+  border: 1px solid #dceffa26;
+  border-radius: 0;
+  background: var(--home-optical-glass);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #narratives article::after {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #narratives article::before {
+  content: none;
+}
+/* Archival images retain their original material without nested glass frames. */
+html[data-theme="theme-6"]:root body:has(#preview-map) #narratives figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #narratives img {
+  display: block;
+  box-sizing: border-box;
+  padding: 10px;
+  width: 100%;
+  height: 155px;
+  margin: 0 auto;
+  object-fit: contain;
+  filter: none;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #narratives h3 {
+  min-height: 0;
+  max-width: none;
+  margin: 24px auto 18px;
+  color: #f2f7fa;
+  font-size: 25px;
+  line-height: 1.25;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) [data-narrative-description] {
+  color: #e8eff3;
+  font: 400 17px/1.7 Arial, sans-serif;
+  padding: 0;
+  margin: 0;
+  background: none;
+  text-shadow: none;
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) [data-narrative-description]::before {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) [data-narrative-description] p {
+  font: inherit;
+  line-height: inherit;
+  margin: 0 0 14px;
+  color: inherit;
+  text-align: left;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #narratives .see-more {
+  margin-top: 20px;
+}
+/* Visitor information reads on a quiet, open optical terminal, not a large prop. */
+html[data-theme="theme-6"]:root body:has(#preview-map) #how-to-visit {
+  width: min(850px, 88%);
+  min-height: 0;
+  margin: 45px auto 0;
+  padding: 45px 55px 60px;
+  text-align: left;
+  border: 1px solid #dceffa26;
+  background: var(--home-optical-glass);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #how-to-visit h2 {
+  color: #f0f6fa;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #how-to-visit::after {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #how-to-visit ol {
+  color: #e9f1f5;
+  padding-left: 24px;
+  margin: 28px 0 0;
+  font: 400 18px/1.8 Arial, sans-serif;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) #how-to-visit li {
+  padding: 6px 0;
+  font-family: Arial, sans-serif;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > footer {
+  margin: -20px 0 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: url("../assets/img/themes/future-home-mesh-sunrise-v2.svg") center top / auto max(1100px, 100vh) no-repeat fixed;
+  color: #e1ebf0;
+  text-shadow: none;
+  border: 0;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(#preview-map) > footer :is(p,a,dl) {
+  font-family: Arial, sans-serif;
+}
+@media (max-width: 900px) {
+  html[data-theme="theme-6"]:root body:has(#preview-map) > main > section {
+    padding-inline: 5vw;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) #narratives .narratives {
+    gap: 20px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) #narratives article {
+    padding: 24px 16px;
+  }
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-6"]:root body:has(#preview-map) > main {
+    padding-top: 85px !important;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) > main::before {
+    background-position: center top;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) > main > h1 {
+    width: 86%;
+    font-size: 33px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) > main > p {
+    width: 82%;
+    font-size: 17px;
+    margin-bottom: 90px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) > main > section {
+    padding: 45px 20px 70px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) > main > section > p {
+    font-size: 17px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) > main > section:has(#preview-map) figure {
+    width: 100%;
+    aspect-ratio: 1.65;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) #preview-map {
+    width: 96% !important;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) .film-strip-home {
+    min-height: 290px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) #narratives .narratives {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) #narratives article {
+    padding: 28px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) #narratives img {
+    height: 180px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) #how-to-visit {
+    width: 90%;
+    padding: 30px 25px 40px;
+    margin-top: 15px;
+  }
+  html[data-theme="theme-6"]:root body:has(#preview-map) #how-to-visit ol {
+    font-size: 17px;
+  }
+}
+
+/* Shared Header: transparent optical membrane; original controls and content. */
+html[data-theme="theme-6"]:root body:has(#theme-select) > header {
+  --menu-panel: radial-gradient(ellipse at 25% 24%, #d9e8f01c, transparent 53%), radial-gradient(ellipse at 78% 72%, #d9e8f00b, transparent 60%), linear-gradient(160deg, #30363bcc, #090d11df 45% 78%, #20272ddd);
+  --menu-border: 1px solid #d5e0e54d;
+  --menu-radius: 28px 28px 23px 23px / 24px 24px 18px 18px;
+  --menu-shadow: inset 0 1px #f2f7fa55, inset 0 -1px #000000aa, 0 3px 7px #00000040;
+  --menu-ink: #edf1f3;
+  --menu-accent: #d3e1e9;
+  --menu-rule: #c8d6df26;
+  --menu-hover: #d8e6ee14;
+  --menu-hover-ink: #fff;
+  --control-selected: #d7e4eb14;
+  --control-rest: none;
+  --control-edge: #dce5eb;
+  --layout-header-ink: #edf1f3;
+  --layout-control-ink: #edf1f3;
+  --layout-header-shadow: none;
+  background: radial-gradient(ellipse at 17% 0%, #e1eaf11b, transparent 49%), linear-gradient(174deg, #e1e3e608 0%, #10111312 27% 76%, #e0e2e60a);
+  border-radius: 50% / 8%;
+  filter: none;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header::before {
+  content: "";
+  position: absolute;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: transparent;
+  opacity: 1;
+  transform: none;
+  animation: none;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header::after {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header > .site-title {
+  color: #edf1f3;
+  text-shadow: 0 1px 1px #00000055;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  animation: none;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links::before,
+html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links::after {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links a {
+  text-shadow: none;
+  box-shadow: none;
+  background: transparent;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links a[aria-current="page"] {
+  background: #d7e4eb14;
+  box-shadow: inset 0 -1px #e6eef166;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header #theme-select {
+  color: #edf1f3;
+  text-shadow: none;
+  animation: none;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header details > summary {
+  background: #cadbe40a !important;
+  box-shadow: inset 0 1px #e7f2f333;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header > div:has(> .site-links),
+html[data-theme="theme-6"]:root body:has(#theme-select) > header > div:has(#theme-select) {
+  position: relative;
+  isolation: isolate;
+}
+
+
+html[data-theme="theme-6"]:root body:has(#theme-select) > header > .site-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500 !important;
+  width: auto;
+  font-size: clamp(17px, 1.65vw, 24px) !important;
+  line-height: 1.16;
+  letter-spacing: .035em;
+  text-transform: uppercase !important;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header :is(.site-links, #theme-select) {
+  font-family: Arial, Helvetica, sans-serif;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header :is(a, select, summary):focus-visible {
+  outline: 2px solid #e5e7e9;
+  outline-offset: 3px;
+}
+/* Continue Home's existing world behind the membrane using the same fixed
+   viewport registration as main::before. This is not a new banner scene. */
+html[data-theme="theme-6"]:root body:has(#preview-map) > header {
+  border-color: transparent;
+  box-shadow: none;
+  background: linear-gradient(174deg, #e1e3e608, #10111312 76%, #e0e2e60a),
+    url("../assets/img/themes/future-home-mesh-sunrise-v2.svg") center top / auto max(1100px, 100vh) no-repeat fixed;
+}
+/* About: suspended architecture and one continuous optical reading surface. */
+html[data-theme="theme-6"]:root body:has(> main #documentation) {
+  background: #14191d url("../assets/img/themes/future-about-antigravity-approval-v1.png") center top / cover no-repeat fixed;
+  color: #edf1f3;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(1040px, 100%);
+  max-width: 1040px !important;
+  margin: 0 auto;
+  padding: 70px 70px 65px !important;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  font: 400 18px/1.8 Arial, Helvetica, sans-serif;
+  color: #edf1f3;
+  text-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main::before {
+  content: "";
+  position: absolute;
+  inset: 20px -20px 10px;
+  width: auto;
+  transform: none;
+  background: linear-gradient(110deg, #12171bad, #14191d77 65%, #dfe4e811);
+  border: 1px solid #e4e6e91c;
+  border-radius: 100% 2% 2% 2% / 3% 2% 2% 2%;
+  box-shadow: inset 1px 1px #ffffff18, inset -1px 0 #ffffff0b;
+  filter: none;
+  opacity: 1;
+  mask-image: linear-gradient(transparent, #000 7% 92%, transparent);
+  animation: none;
+  pointer-events: none;
+  z-index: -2;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main::after {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main :is(h1,h2,p,a,nav,ul) {
+  background: none;
+  color: #edf1f3;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+  text-shadow: none;
+  filter: none;
+  background-clip: border-box;
+  letter-spacing: normal;
+  text-transform: none;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main h1 {
+  font: 600 48px/1.15 "Future Display", Arial, sans-serif;
+  margin: 0 0 35px;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main h2 {
+  font: 600 30px/1.25 "Future Display", Arial, sans-serif;
+  margin: 0 0 18px;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main h2::before {
+  content: none;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main :is(p,ul,nav) {
+  font: 400 18px/1.8 Arial, Helvetica, sans-serif;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main > section {
+  margin: 44px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main > nav {
+  padding: 0;
+  border: 0;
+  margin: 0 0 50px;
+  box-shadow: none;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main > nav ul {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 28px;
+  list-style: none;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > main a {
+  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #dce5eb80;
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-6"]:root body:has(> main #documentation) > main {
+    padding: 45px 24px !important;
+  }
+  html[data-theme="theme-6"]:root body:has(> main #documentation) > main h1 {
+    font-size: 38px;
+  }
+  html[data-theme="theme-6"]:root body:has(> main #documentation) > main :is(p,ul,nav) {
+    font-size: 17px;
+  }
+  html[data-theme="theme-6"]:root body:has(> main #documentation) > main::before {
+    inset-inline: 5px;
+  }
+}
+
+/* The address and credits remain secondary to the main reading surface. */
+html[data-theme="theme-6"]:root body:has(> main #documentation) > footer {
+  background: #14191d55;
+  color: #e2e4e6;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+  font: 400 16px/1.6 Arial, Helvetica, sans-serif;
+}
+html[data-theme="theme-6"]:root body:has(> main #documentation) > footer :is(h3,p,a,dl) {
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font-family: inherit;
+  text-shadow: none;
+  animation: none;
+}/* No perimeter rule around Home's transparent Header membrane. */
+html[data-theme="theme-6"]:root body:has(#preview-map) > header::before {
+  border: 0;
+}/* Compact ergonomic visor: curved perimeter and restrained optical highlights. */
+html[data-theme="theme-6"]:root body:has(#theme-select) > header {
+  box-sizing: border-box;
+  height: 160px !important;
+  min-height: 160px !important;
+  padding: 18px 24px !important;
+  border: 1px solid #e1e4e74d;
+  box-shadow: inset 0 2px #ffffff12, inset 0 -2px #ffffff15;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header::before {
+  inset: 5px 7px;
+  border-top: 1px solid #f1f3f55c;
+  border-bottom: 1px solid #f1f3f52e;
+  border-radius: inherit;
+  background: linear-gradient(175deg, #ffffff0c, transparent 26% 74%, #ffffff08);
+}
+
+html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links a {
+  border-radius: 16px 16px 12px 12px;
+}
+@media (min-width: 701px) {
+  html[data-theme="theme-6"]:root body:has(> #map-page) {
+    grid-template-rows: 160px minmax(max(580px, calc(100vh - 280px)), auto) auto;
+  }
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-6"]:root body:has(#theme-select) > header {
+    height: auto !important;
+    min-height: 225px !important;
+    padding: 18px 14px !important;
+    gap: 12px !important;
+  }
+  html[data-theme="theme-6"]:root body:has(#theme-select) > header > .site-title {
+    font-size: 18px !important;
+    text-align: center;
+    justify-self: center;
+  }
+}/* Shared Theme 6 controls: one continuous curved visor with a shallow bridge. */
+html[data-theme="theme-6"]:root body:has(#theme-select) > header > div:is(:has(> .site-links), :has(#theme-select)) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  min-height: 64px !important;
+  padding: 0 20px 11px !important;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header > div:is(:has(> .site-links), :has(#theme-select))::before {
+  content: "" !important;
+  position: absolute;
+  inset: -18px -18px -15px !important;
+  background: url("../assets/img/themes/future-header-vr-lens-v1.svg") center / 100% 100% no-repeat !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  z-index: -1;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links {
+  gap: 14px !important;
+  padding: 0 !important;
+  align-items: center !important;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links a {
+  font-size: 16px !important;
+  padding: 7px 10px !important;
+}
+html[data-theme="theme-6"]:root body:has(#theme-select) > header #theme-select {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+@supports (appearance: base-select) {
+  html[data-theme="theme-6"]:root body:has(#theme-select) > header #theme-select option::before {
+    border-color: #e1e4e6a6;
+    box-shadow: 0 0 3px #dce1e24d, inset 0 1px #ffffff42;
+  }
+  html[data-theme="theme-6"]:root body:has(#theme-select) > header #theme-select option:is(:hover, :focus-visible)::before {
+    box-shadow: 0 0 5px #dce1e266, inset 0 1px #ffffff66;
+  }
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-6"]:root body:has(#theme-select) > header > div:is(:has(> .site-links), :has(#theme-select)) {
+    max-width: calc(100vw - 56px);
+    padding-inline: 12px !important;
+  }
+  html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links {
+    gap: 6px !important;
+  }
+  html[data-theme="theme-6"]:root body:has(#theme-select) > header .site-links a {
+    font-size: 15px !important;
+    padding-inline: 8px !important;
+  }
 }

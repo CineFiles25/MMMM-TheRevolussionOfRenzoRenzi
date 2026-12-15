@@ -1,1361 +1,1112 @@
-/* THEME 05 / COMMEDIA POP / TELEVISIONE E VITA QUOTIDIANA
-   A visual interpretation of late-20th-century television, entertainment print and urban comedy.
-   Pink script, plastic TV surfaces, soda blue, lemon yellow, cars and comic faces.
-   Fantozzi stills reference comedy culture; they do not imply Renzi's involvement.
-   Presentation only; HTML, JavaScript and item data retain their behaviour.
-   Techniques: fonts, pseudo-elements, gradients, Grid, rounded edges, shadows and transitions. */
+/* THEME 05 / BAR SPORT
+   River: an interpretive late-1970s / 1980s Italian neighbourhood cafe.
+   Generated room and appliance materials are reconstructions; film stills,
+   posters and the TV album are authentic sourced images (see SOURCES.md).
+   This file changes presentation only. The shared stylesheet owns geometry,
+   wrapping thumbnails, responsive stacking and the team's live controls.
+
+   Layer order: room < television glass < live map < appliance shell.
+   Decorative surfaces never receive pointer events. */
+/* Reading guide: docs/WORK-CSS-AND-VISUAL-DESIGN.md. Layout, materials, then responsive rules. */
 
 @font-face {
-  font-family: "Commedia Pacifico";
-  src: url("../assets/fonts/Pacifico-Regular.ttf") format("truetype");
-  font-weight: 400;
+  font-family: "Bar Condensed";
+  src: url("../assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Commedia Lilita";
-  src: url("../assets/fonts/LilitaOne-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
+/* 1. One material and typography vocabulary across all four pages.
+   :root raises theme-variable specificity above the shared defaults. */
+html[data-theme="theme-5"]:root {
+  --layout-surface: #ede3cb;
+  --layout-ink: #32271b;
+  --layout-accent: #9c542f;
+  --layout-controls: #292b23;
+  --layout-control-ink: #f4e9c9;
+  --layout-header-ink: #f4e9c9;
+  --layout-header-shadow: 0 1px 3px #160e09;
+  --map-accent: #b1482b;
+  --page-ink: #f5e8ca;
+  --page-font: Arial, Helvetica, sans-serif;
+  --page-heading: "Bar Condensed", Arial, sans-serif;
+  --page-text-shadow: 0 1px 2px #24170c;
+  --reading-face: Arial, Helvetica, sans-serif;
+  --navigation-face: "Bar Condensed", Arial, sans-serif;
+  --masthead-title-face: "Bar Condensed", Arial, sans-serif;
+  --masthead-title-size: 24px;
+  --poster-title-width: 22cqw;
+  --poster-title-size: clamp(18px, 2.4cqw, 33px);
+  --menu-panel: repeating-linear-gradient(#292b2a 0 2px, #121514 2px 3px, #1d201f 3px 6px);
+  --menu-border: 2px solid #aeb3ae;
+  --menu-radius: 1px;
+  --menu-shadow: inset 0 1px 0 #f1f1e655, inset 0 0 0 1px #080a09, 0 2px 3px #10151077;
+  --menu-ink: #f4eedc;
+  --menu-accent: #f4eedc;
+  --menu-rule: #aeb3ae44;
+  --menu-hover: #ffffff10;
+  --menu-hover-ink: #fff5dc;
+  --menu-size: 18px;
+  --control-rest: none;
+  --control-selected: transparent;
+  --control-edge: #f0e8d1;
+  --picker-bg: #1c211e;
+  --picker-ink: #f6ecd4;
+  --picker-accent: #d6cfb7;
+  --picker-hover-ink: #251b10;
+  --footer-rule: #b5a27b66;
+  --footer-ink: #e3d3b2;
+  --room-card-bg: #f2e7d0;
+  --room-card-text: #30291f;
+  --room-card-title: #783e23;
+  --room-card-border: #8c7657;
+  --room-card-radius: 4px;
+  --room-card-shadow: 0 4px 18px #24190d77;
 }
-
 * {
   box-sizing: border-box;
 }
-
-html {
-  height: 100%;
-}
-
-body {
-  height: 100%;
+html[data-theme="theme-5"] body {
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background-color: #c5f1ef;
-  background-image: url("../assets/img/themes/commedia-sparse-sparkles.svg"), linear-gradient(135deg, #d5f3f1, #c5e9ed 62%, #f5dce8);
-  background-size: 480px 360px, cover;
-  background-repeat: repeat, no-repeat;
-  color: #352447;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+  background: linear-gradient(#18201794, #241b1277),
+    url("../assets/img/themes/commedia-bar-wall.svg") center top / 100% 1100px repeat-y;
+  color: #f5e8ca;
+  font: 16px/1.65 Arial, Helvetica, sans-serif;
 }
-
 a {
-  color: #963465;
-  text-underline-offset: 4px;
+  color: #f4d493;
+  text-underline-offset: 3px;
 }
-
 a:hover {
-  color: #352447;
+  color: #fff4d8;
 }
-
 ::selection {
-  background-color: #d83885;
-  color: #fff;
+  background: #d9b469;
+  color: #201c13;
 }
-
-a:focus-visible,
-
-button:focus-visible,
-.museum-button:focus-visible,
-select:focus-visible,
-input:focus-visible {
-  outline: 3px solid #963465;
+a:focus-visible, button:focus-visible, select:focus-visible,
+summary:focus-visible, input:focus-visible, label:has(input:focus-visible) {
+  outline: 3px solid #e8ba6e;
   outline-offset: 3px;
 }
 
-/* 1. Real film and actor photographs join pink-blue areas through irregular television outlines.
-   Original footage frames are retained rather than generated or redrawn; see SOURCES.md. */
-
-body > header {
-  position: relative;
-  flex-shrink: 0;
-  border: 1px solid #b46b97;
-  background: #f6b6d2;
-}
-
-/* Header artwork preserves real faces, film grain and photographic detail.
-   Wide and narrow screens use suitable compositions to avoid cropping important faces. */
-
-body > header::before {
-  content: "";
-  position: absolute;
-  background: url("../assets/img/themes/commedia-tv-hero-v6.png") center / 100% 100% no-repeat;
-  pointer-events: none;
-}
-
-body > header::after {
-  content: none;
-}
-
-body > header .info-panel {
-  background-color: #d52b81;
-  color: #fffced;
-}
-
-body > header .site-title {
-  margin: 0;
-  white-space: pre-line;
-  position: absolute;
-  top: 12px;
-  left: 16px;
-  text-align: left;
-  font-size: 1.25em;
-  color: #d52b81;
-  font-family: "Commedia Pacifico", cursive;
-  text-align: center;
-  text-shadow: 2px 2px 0 #fff, 3px 4px 0 #93617f;
-  transform: rotate(-3deg);
-  pointer-events: none;
-}
-
-header nav {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 15px;
-  background-color: #fffced;
-}
-
-/* Actor names describe the decorative image only. */
-
-header nav::before {
-  content: "";
-  position: absolute;
-  left: 2%;
-  width: 20%;
-  text-align: center;
-  color: #79415f;
-  font-family: Arial, sans-serif;
-  letter-spacing: .7px;
-  pointer-events: none;
-}
-
-header label {
-  color: #963465;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-#theme-select {
-  flex: 1;
-  min-width: 0;
-  padding: 5px;
-  border: 0;
-  background-color: #fffced;
-  color: #352447;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-}
-
-/* 2. The map becomes a rounded plastic television. Layered shadows suggest highlights and depth.
-   Real interactions remain the map markers and route inputs, not decorative controls. */
-
-body #map-page {
-  display: grid;
-  min-height: 0;
-}
-
-#map-page #map-stage {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  min-width: 0;
-  /* Small ornaments occupy the title corners while the films and map remain the main focus. */
-}
-
-#map-stage::before {
-  content: "";
-  flex-shrink: 0;
-  padding: 0 5px 10px;
-  color: #963465;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  text-align: center;
-}
-
-#map-stage #map-svg {
-  border-radius: 19px;
-  mix-blend-mode: multiply;
-}
-
-/* A television performance scene sits below the screen in normal flex flow, not above map markers. */
-
-/* The shallow film-memory strip leaves sufficient space for the map. */
-
-#map-stage::after {
-  flex: 0 0 clamp(43px, 4.5vw, 85px);
-  margin-top: 8px;
-  border: 2px solid #f4bdd8;
-  border-radius: 9px;
-  background: #b9eeee url("../assets/img/themes/commedia-tv-strip-v6.png") center / 100% 100% no-repeat;
-}
-
-/* 3. The sidebar resembles a plastic remote and a television magazine.
-   A light-to-blue gradient suggests plastic; :has(input:checked) shows the real selected state. */
-
-#map-page #map-side {
-  min-height: 0;
-  min-width: 0;
-  max-width: none;
-  background-color: #fffced;
-  overflow-y: auto;
-  overflow-wrap: break-word;
-}
-
-#map-side::before {
-  content: "";
-  display: block;
-  margin-bottom: 10px;
-  color: #963465;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-}
-
-#map-page #map-side h1 {
-  margin: 0 0 20px;
-  color: #d52b81;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-#map-page #map-side h2 {
-  margin: 25px 0 12px;
-  color: #963465;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-#map-side h3 {
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  font-weight: 400;
-}
-
-#map-page #itinerary-choice {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-#itinerary-choice legend {
-  margin-bottom: 10px;
-  color: #573474;
-  font-size: 10px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-#map-page #itinerary-choice label,
-#map-page #room-choice label {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  border: 1px solid #a57a9b;
-  border-radius: 14px;
-  background-color: #a4e9ed;
-  font-weight: bold;
-  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-}
-
-#map-page #itinerary-choice label:hover,
-#map-page #room-choice label:hover {
-  background-image: none;
-  background-color: #fff17c;
-}
-
-#map-page #itinerary-choice label:has(input:checked),
-#map-page #room-choice label:has(input:checked) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #963465;
-  background-image: none;
-  background-color: #f8b2d1;
-}
-
-input[type="radio"] {
-  flex-shrink: 0;
-  accent-color: #963465;
-}
-
-#map-side a {
-  color: #573474;
-  text-decoration: none;
-}
-
-#map-side a:hover {
-  color: #963465;
-  text-decoration: underline;
-}
-
-#map-page #map-side li {
-  margin: 0;
-  padding: 10px 0;
-  border-bottom: 2px dotted #dbbed4;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-#map-side li::marker {
-  color: #963465;
-  font-weight: bold;
-}
-
-#map-page #start-link {
-  display: block;
-  border: 1px solid #a57a9b;
-  border-radius: 22px;
-  background-color: #fff17c;
-  color: #573474;
-  box-shadow: 0 4px 0 #d6a740;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  font-weight: 400;
-  text-align: center;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-#map-page #start-link:hover {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #d6a740;
-}
-
-/* An authentic Fantozzi driving still closes the sidebar. */
-
-#map-side::after {
-  content: "";
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  margin-top: 26px;
-  padding: 8px;
-  border: 5px solid #f8dce8;
-  border-radius: 12px;
-  background: #ddbdcc url("../assets/img/themes/commedia-fantozzi-sidebar.png") center 38% / cover no-repeat;
-  color: #fff;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  font-size: 13px;
-  text-shadow: 0 1px 4px #352447;
-}
-
-#map-svg .marker-dot {
-  fill: #ae347d;
-  stroke: #fff;
-  transition: fill 180ms ease, stroke-width 180ms ease;
-}
-
-#map-svg .route-line {
-  stroke: #257a94;
-  stroke-width: 12;
-}
-
-#map-svg .marker:hover .marker-dot,
-#map-svg .marker:focus .marker-dot {
-  fill: #573474;
-  stroke: #fff17c;
-  stroke-width: 16;
-}
-
-#map-svg .marker:hover .marker-num,
-#map-svg .marker:focus .marker-num {
-  fill: #fff;
-}
-
-/* 4. Item pages resemble entertainment features; original item images retain their colours. */
-
-#item-main {
-  flex: 1;
-  min-height: 0;
-  padding: 24px;
-  overflow-y: auto;
-}
-
-#item-layout {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 28px;
-  border: 1px solid #b18bab;
-  border-radius: 25px;
-  background-color: #fffced;
-  box-shadow: 6px 7px 0 #ed91bd;
-  overflow: auto;
-}
-
-#item-main h1 {
-  margin: 0 0 20px;
-  color: #b52b76;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1.1;
-  overflow-wrap: break-word;
-}
-
-#item-context {
-  margin: 0 0 26px;
-  padding-bottom: 16px;
-  border-bottom: 4px solid #fff17c;
-  color: #573474;
-  font-size: 14px;
-}
-
-#item-media img {
-  padding: 9px;
-  border: 1px solid #a57a9b;
-  border-radius: 13px;
-  background-color: #fff;
-  box-shadow: 5px 6px 0 #f6add0;
-  transition: transform 300ms ease, box-shadow 300ms ease;
-}
-
-#item-text {
-  font-size: 17px;
-  line-height: 1.8;
-  overflow-wrap: break-word;
-}
-
-.item-rights {
-  clear: both;
-  margin-top: 24px;
-  padding-top: 15px;
-  border-top: 2px dotted #dbbed4;
-  color: #746276;
-}
-
-#item-media iframe {
-  display: block;
-  width: 100%;
-  margin: 20px 0;
-  border: 1px solid #a57a9b;
-  border-radius: 13px;
-}
-
-body > footer {
-  flex-shrink: 0;
-  padding: 11px 24px;
-  border-top: 3px solid #573474;
-  background-color: #f8b2d1;
-}
-
-footer nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-button,
-.museum-button {
-  min-height: 44px;
-  padding: 8px 22px;
-  border: 1px solid #a57a9b;
-  border-radius: 20px;
-  background-color: #fff17c;
-  color: #573474;
-  box-shadow: 0 3px 0 #c58f38;
-  font-family: "Commedia Lilita", Arial, sans-serif;
-  font-size: 17px;
-  cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-
-button:hover:not(:disabled),
-.museum-button:hover:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #c58f38;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-/* Small everyday objects are backgrounds or pseudo-elements and do not intercept navigation clicks. */
-
-header nav::after {
-  content: "";
-  position: absolute;
-  right: 18px;
-  top: -23px;
-  width: 24px;
-  height: 32px;
-  background: url("../assets/img/themes/commedia-gelato-doodle.svg") center / contain no-repeat;
-  transform: rotate(9deg);
-  pointer-events: none;
-}
-
-#map-side::before {
-  min-height: 30px;
-  padding: 5px 29px;
-  background-image: url("../assets/img/themes/commedia-coffee-doodle.svg"), url("../assets/img/themes/commedia-gelato-doodle.svg");
-  background-size: 25px 25px, 22px 28px;
-  background-position: left center, right center;
-  background-repeat: no-repeat;
-}
-
-@media (max-width: 700px) {
-  header nav::after {
-    right: 10px;
-    top: -17px;
-    width: 18px;
-    height: 24px;
-  }
-}
-
-/* 5. Gentle pointer feedback straightens stickers and lifts photographs; no laughter audio is played. */
-
-@media (hover: hover) {
-  #item-media img:hover {
-    transform: rotate(0);
-    box-shadow: 8px 9px 0 #f6add0;
-  }
-}
-
-@media (max-width: 700px) {
-  body > header::after {
-    text-shadow: 1px 1px 0 #fff;
-  }
-
-  header nav {
-    gap: 6px;
-    padding: 5px;
-  }
-
-  header nav::before {
-    left: 2%;
-    width: 20%;
-    letter-spacing: 0;
-  }
-
-  header label {
-    font-size: 10px;
-    letter-spacing: 0;
-  }
-
-  #theme-select {
-    width: 0;
-    max-width: none;
-    font-size: 10px;
-  }
-
-  #map-stage::after {
-    flex-basis: 43px;
-    margin-top: 4px;
-    padding: 3px;
-    font-size: 7px;
-    border-width: 2px;
-    background-size: 100% 100%;
-    background-image: url("../assets/img/themes/commedia-tv-strip-v6-mobile.png");
-  }
-
-  #map-page #map-side h1 {
-    margin-bottom: 16px;
-  }
-
-  #item-main {
-    padding: 12px;
-  }
-
-  #item-layout {
-    padding: 18px;
-  }
-
-  #item-main h1 {
-    font-size: 34px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #map-page #itinerary-choice label,
-  #map-page #room-choice label,
-  #map-page #start-link,
-  #map-svg .marker-dot,
-  #item-media img,
-  button,
-    .museum-button {
-    transition: none;
-  }
-
-  #item-media img:hover {
-    transform: rotate(-1deg);
-  }
-}
-
-/* River: match the team's current HTML IDs (HTML-IDS.md).
-   Preserve the two-column layout and independently scrolling media/text.
-   CSS changes selectors and presentation only, not HTML or interaction logic. */
-
-body > header {
-  display: block;
-}
-
-header nav {
-  width: 100%;
-}
-
-#item-main {
-  overflow: hidden;
-}
-
-#item-main #item-layout {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  min-height: 0;
-  margin: 0;
-  overflow: hidden;
-}
-
-#item-media, #item-info {
-  min-width: 0;
-  min-height: 0;
-  overflow: auto;
-}
-
-#item-info {
-  padding: 0 12px 16px;
-}
-
-#item-media img {
-  float: none;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0;
-  flex-shrink: 0;
-  transform: none;
-}
-
-#item-media.multi img {
-  max-height: none;
-}
-
-#item-media iframe {
-  height: auto;
-  aspect-ratio: 16 / 9;
-  max-height: 100%;
-}
-
-@media (max-width: 700px) {
-  #item-main #item-layout {
-    padding: 12px;
-    gap: 12px;
-  }
-
-  #item-info {
-    padding: 0 6px 12px;
-  }
-
-  #item-media img {
-    max-width: 100%;
-  }
-}
-
-/* River / compact television magazine layout.
-   Original film stills remain photographic; CSS frames and reading cards
-   share the pink/cyan toy-market identity. No HTML or JS changes. */
-
-body > header {
-  height: 190px;
-  margin: 14px 20px 0;
-  padding: 137px 10px 7px;
-  border-radius: 20px;
-  box-shadow: 0 4px 0 #d9b1ca;
-}
-
-body > header::before {
-  inset: 0 0 45px;
-  border-radius: 19px 19px 0 0;
-  background-image: url("../assets/img/themes/commedia-compact-hero-v7.png");
-  background-size: 100% 100%;
-}
-
-body > header::after {
-  top: 15px;
-  left: 2%;
-  width: 20%;
-  font-size: 30px;
-  line-height: 1.4;
-}
-
-header nav::before {
-  bottom: 47px;
-  font-size: 7px;
-}
-
-body > header nav {
-  background: #fffced9c;
-  border: 0;
-  padding: 5px 10px;
-  box-shadow: 0 1px 4px #82577619;
-}
-
-body > header #theme-select {
-  background: transparent;
-  font-size: 11px;
-}
-
-#theme-select option {
-  background: #fffced;
-  color: #352447;
-}
-
-body #map-page {
-  grid-template-columns: minmax(0, 1fr) clamp(370px, 30vw, 530px);
-  gap: 20px;
-  padding: 18px 20px;
-}
-
-#map-page #map-stage {
-  padding: 13px 16px;
-  border: 8px solid #e9a0c4;
-  border-radius: 26px;
-  outline: 1px solid #a5769a;
-  background-color: #f2fffb;
-  background-image: url("../assets/img/themes/commedia-map-memory-vortex.svg?v=20261116-reactions"), url("../assets/img/themes/commedia-phone-live.svg"), url("../assets/img/themes/commedia-coffee-live.svg"), radial-gradient(ellipse at 3% 95%, #fff1b766, transparent 45%), radial-gradient(ellipse at 95% 5%, #edc3df44, transparent 45%);
-  background-size: 100% 100%, 29px 27px, 29px 27px, 100% 100%, 100% 100%;
-  background-position: center, left 10px top 4px, right 10px top 4px, center, center;
-  background-repeat: no-repeat;
-  box-shadow: inset 0 0 0 2px #fff, 0 4px 0 #cba4c4;
-}
-
-#map-stage::before {
-  padding-bottom: 10px;
-  font-size: 13px;
-  letter-spacing: .7px;
-}
-
-#map-stage::after {
-  content: none;
-  display: none;
-}
-
-#map-stage #map-svg {
-  flex: 1 1 0;
-  min-height: 0;
-  height: 100%;
-  width: 100%;
-}
-
-/* Like a readable television magazine: soft shell, clean paper pages. */
-
-#map-page #map-side {
-  padding: 20px 24px;
-  border: 2px solid #b87aa5;
-  border-radius: 24px 7px 24px 7px;
-  background: linear-gradient(155deg, #f7d5e5, #d4f1ed 70%);
-  box-shadow: 0 4px 0 #bfcfd2;
-  scrollbar-color: #ae6c9c #edf8ef;
-}
-
-#map-page #map-side h1 {
-  font-size: 32px;
-  text-align: left;
-  border-bottom: 3px solid #fff29b;
-  padding-bottom: 14px;
-}
-
-#map-side::before {
-  text-align: left;
-  font-size: 9px;
-  letter-spacing: .8px;
-}
-
-#map-page #itinerary-choice label,
-#map-page #room-choice label {
-  padding: 12px;
-  margin: 0 0 10px;
-  font-size: 15px;
-  line-height: 1.5;
-  border-color: #b39bb2;
-  background-image: linear-gradient(#f7ffff, #ceeff0);
-  box-shadow: 0 2px 0 #9ebfc9;
-}
-
-#map-page #itinerary-choice label:has(input:checked),
-#map-page #room-choice label:has(input:checked) {
-  background: #f5b7d2;
-  color: #573474;
-  border-color: #a56a97;
-}
-
-#map-side #route-info, #map-side .room-section {
-  margin: 23px 0 19px;
-  padding: 18px;
-  border: 1px solid #c4a8bd;
-  border-top: 5px solid #df9ac0;
-  border-radius: 5px 20px 5px 16px;
-  background: #fffdf2;
-  color: #43344e;
-  box-shadow: 3px 4px 0 #c8acc52e;
-}
-
-#map-page #route-info h2 {
-  margin: 0 0 14px;
-  padding-bottom: 13px;
-  border-bottom: 2px solid #f1d2df;
-  font-size: 27px;
-  color: #b22d76;
-}
-
-#map-side #route-description {
-  color: #49424c;
-  font-size: 16px;
-  line-height: 1.75;
-}
-
-#map-side #route-info > p {
-  color: #6c576e;
-}
-
-#map-page #start-link {
-  margin: 18px 0;
-  font-size: 16px;
-  padding: 11px;
-}
-
-/* Existing ordered stops become small channel cards; numbering is visual CSS. */
-
-#map-side #route-stops {
-  padding: 0;
-  margin: 22px 0 0;
-  list-style: none;
-  counter-reset: channel;
-}
-
-#map-page #route-stops li {
-  position: relative;
-  counter-increment: channel;
-  margin: 0 0 11px;
-  padding: 13px 10px 13px 46px;
-  border: 1px solid #d5bed0;
-  border-bottom: 3px solid #d5bed0;
-  border-radius: 13px 5px 13px 5px;
-  background: #fffefa;
-  font-size: 16px;
-  line-height: 1.55;
-  transition: background-color 160ms ease, border-color 160ms ease;
-}
-
-#route-stops li::before {
-  content: "";
-  position: absolute;
-  left: 9px;
-  top: 14px;
-  width: 27px;
-  padding: 3px 0;
-  border: 1px solid #b881a8;
-  border-radius: 8px;
-  background: #f6bdd7;
-  color: #7d356c;
-  font: 13px/1.6 "Commedia Lilita", Arial, sans-serif;
-  text-align: center;
-}
-
-#route-stops li:nth-child(even)::before {
-  background: #b9eeee;
-}
-
-#map-side #route-stops a {
-  display: block;
-  color: #523b59;
-  text-decoration: none;
-}
-
-#map-page #route-stops li:hover, #map-page #route-stops li:focus-within {
-  background: #fff5c7;
-  border-color: #b79365;
-}
-
-#map-side #route-stops a:hover {
-  color: #a52f70;
-  text-decoration: underline;
-}
-
-#map-side .room-section h3 {
-  margin: 0 0 14px;
-  padding-bottom: 12px;
-  border-bottom: 2px dotted #dbb6ca;
-  color: #8f396f;
-  font-size: 22px;
-  line-height: 1.3;
-}
-
-#map-side .room-section > p:not(.room-intro):first-of-type {
-  font-weight: 700;
-  font-style: italic;
-}
-
-#map-side .room-section p {
-  color: #5e5262;
-  font-size: 15px;
-  line-height: 1.75;
-}
-
-#map-page #map-side .room-section li {
-  font-size: 16px;
-  line-height: 1.65;
-  border-bottom: 1px solid #e7d6df;
-}
-
-#map-side .room-transition {
-  padding: 0 8px;
-  font-size: 15px;
-  line-height: 1.7;
-  color: #73566c;
-  font-style: italic;
-}
-
-#map-side::after {
-  height: 215px;
-  border-color: #fffdf2;
-  outline: 2px solid #b67ea4;
-  box-shadow: 4px 4px 0 #c4e5e4;
-}
-
-/* The former static TV ribbon becomes a backdrop to the real moving objects. */
-
-body .film-strip {
-  flex: 0 0 132px;
-  height: 132px;
-  min-height: 0;
-  margin: 0 20px 12px;
-  padding: 0;
-  border: 3px solid #b481a4;
-  border-bottom: 5px solid #d58db6;
-  border-radius: 18px 6px 18px 6px;
-  background-color: #d3eeeb;
-  background-image: linear-gradient(90deg, #f6b6d2c9, #b9eeeed4), url("../assets/img/themes/commedia-tv-strip-v6.png");
-  background-size: 100% 100%, cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: #573474;
-  box-shadow: 0 3px 0 #bdd8de;
-}
-
-.film-strip .film-strip-track {
-  height: 100%;
-  padding-top: 0;
-  align-items: stretch;
-}
-
-.film-strip .film-strip-slide {
-  width: 220px;
-  height: 100%;
-  padding: 6px 12px;
-  border-right: 1px solid #aa7e9e66;
-  background: #fffdf133;
-}
-
-.film-strip .film-strip-slide img {
-  min-height: 0;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.film-strip .film-strip-caption {
-  padding: 3px 6px;
-  margin-top: 4px;
-  border-radius: 6px;
-  background: #fffcedd9;
-  color: #7d356c;
-  font: 11px/1.3 "Commedia Lilita", Arial, sans-serif;
-}
-
-.film-strip .film-strip-slide:hover, .film-strip .film-strip-slide:focus-visible {
-  background: #fff4a388;
-  color: #8f396f;
-}
-
-@media (min-width: 701px) and (max-width: 1600px) {
-  body > header::before {
-    background-image: url("../assets/img/themes/commedia-compact-hero-v7-medium.png");
-  }
-}
-
-@media (max-width: 1100px) and (min-width: 701px) {
-  body #map-page {
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 16px;
-  }
-
-  #map-page #map-side {
-    padding: 16px;
-  }
-
-  body > header::after {
-    font-size: 26px;
-  }
-}
-
-@media (max-width: 700px) {
-  body > header {
-    height: 158px;
-    margin: 10px 12px 0;
-    padding: 103px 6px 6px;
-    border-radius: 16px;
-  }
-
-  body > header::before {
-    inset: 0 0 45px;
-    border-radius: 15px 15px 0 0;
-    background-image: url("../assets/img/themes/commedia-tv-hero-v6-mobile.png");
-  }
-
-  body > header::after {
-    top: 20px;
-    font-size: 16px;
-    line-height: 1.5;
-  }
-
-  header nav::before {
-    bottom: 43px;
-    font-size: 5px;
-  }
-
-  body > header nav {
-    padding: 4px 6px;
-  }
-
-  body > header #theme-select {
-    font-size: 10px;
-  }
-
-  body #map-page {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(140px, 42%) minmax(0, 1fr);
-    gap: 12px;
-    padding: 12px;
-  }
-
-  #map-page #map-stage {
-    border-width: 5px;
-    padding: 10px;
-    border-radius: 20px;
-    background-size: 100% 100%, 22px 22px, 22px 22px, 100% 100%, 100% 100%;
-  }
-
-  #map-stage::before {
-    font-size: 10px;
-    padding-bottom: 8px;
-  }
-
-  #map-page #map-side {
-    padding: 16px;
-  }
-
-  #map-page #map-side h1 {
-    font-size: 28px;
-  }
-
-  #map-side #route-info, #map-side .room-section {
-    padding: 14px;
-  }
-
-  #map-page #route-info h2 {
-    font-size: 24px;
-  }
-
-  #map-page #route-stops li {
-    font-size: 15px;
-  }
-
-  body .film-strip {
-    flex-basis: 100px;
-    height: 100px;
-    margin: 0 12px 10px;
-    border-width: 2px;
-  }
-
-  .film-strip .film-strip-slide {
-    padding: 4px 10px;
-  }
-}
-
-@media (max-height: 650px) and (min-width: 701px) {
-  body > header {
-    height: 156px;
-    padding-top: 103px;
-    margin-top: 10px;
-  }
-
-  body > header::after {
-    top: 12px;
-    font-size: 24px;
-  }
-
-  body .film-strip {
-    flex-basis: 108px;
-    height: 108px;
-  }
-
-  body #map-page {
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #map-page #route-stops li {
-    transition: none;
-  }
-}
-
-/* River / alternate map layout: one left visual column and one full-height
-   reading column. The neutral #map-page wrapper uses display:contents so
-   existing elements can share the body grid without changing team HTML. */
-
-@media (min-width: 901px) {
-  body:has(> #map-page) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 530px);
-    grid-template-rows: 190px minmax(0, 1fr) 132px;
-    grid-template-areas: "masthead reading" "plan reading" "collection collection";
-    gap: 18px 20px;
-    padding: 14px 20px 12px;
-  }
-
-  body:has(> #map-page) > header {
-    grid-area: masthead;
-    min-width: 0;
-    width: 100%;
-    height: 190px;
-    margin: 0;
-    padding: 137px 9px 7px;
-  }
-
-  body:has(> #map-page) > header::before {
-    background-image: url("../assets/img/themes/commedia-left-header-v8-wide.png");
-  }
-
-  body:has(> #map-page) > header::after {
-    left: 1.8%;
-    width: 21%;
-    font-size: clamp(22px, 2vw, 30px);
-    top: 19px;
-  }
-
-  body:has(> #map-page) > header nav::before {
-    left: 1%;
-    width: 22%;
-    font-size: 6px;
-  }
-
-  body:has(> #map-page) #theme-select {
-    font-size: 10px;
-  }
-
-  body:has(> #map-page) #map-page {
-    display: contents;
-  }
-
-  body:has(> #map-page) #map-stage {
-    grid-area: plan;
-    min-height: 0;
-    min-width: 0;
-  }
-
-  body:has(> #map-page) #map-side {
-    grid-area: reading;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-    max-width: none;
-    margin: 0;
-    overflow-y: auto;
-  }
-
-  body:has(> #map-page) > .film-strip {
-    grid-area: collection;
-    min-width: 0;
-    height: 132px;
-    margin: 0;
-  }
-}
-
-@media (min-width: 901px) and (max-width: 1600px) {
-  body:has(> #map-page) > header::before {
-    background-image: url("../assets/img/themes/commedia-left-header-v8-medium.png");
-  }
-}
-
-@media (min-width: 901px) and (max-width: 1200px) {
-  body:has(> #map-page) {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 16px;
-  }
-
-  body:has(> #map-page) > header::before {
-    background-image: url("../assets/img/themes/commedia-left-header-v8-small.png");
-  }
-
-  body:has(> #map-page) > header::after {
-    font-size: 21px;
-  }
-
-  body:has(> #map-page) #map-side {
-    padding: 17px;
-  }
-}
-
-@media (max-height: 650px) and (min-width: 901px) {
-  body:has(> #map-page) {
-    grid-template-rows: 160px minmax(0, 1fr) 108px;
-    gap: 12px 18px;
-    padding-top: 10px;
-  }
-
-  body:has(> #map-page) > header {
-    height: 160px;
-    padding-top: 107px;
-  }
-
-  body:has(> #map-page) > .film-strip {
-    height: 108px;
-  }
-}
-
-/* River / a short laugh on entering theme 5, then a steady reading view.
-   Animate only the first background position: all five original layers remain.
-   Map image, routes and markers move together so their coordinates stay aligned. */
-
-body:has(> #map-page) #map-stage {
-  animation: commedia-character-laugh 1.7s ease-in-out 1;
-}
-
-body:has(> #map-page) #map-svg {
-  transform-origin: 50% 65%;
-  animation: commedia-map-laugh 1.7s ease-in-out 1;
-}
-
-body:has(> #map-page) > header::before {
-  transform-origin: center;
-  animation: commedia-photo-laugh 1.6s ease-in-out 1;
-}
-
-body:has(> #map-page) > .film-strip .film-strip-slide img {
-  transform-origin: 50% 80%;
-  animation: commedia-map-laugh 1.5s ease-in-out 1;
-}
-
-@keyframes commedia-character-laugh {
-  0%, 100% {
-    background-position: center, left 10px top 4px, right 10px top 4px, center, center;
-  }
-
-  12%, 36% {
-    background-position: calc(50% - 6px) center, left 10px top 4px, right 10px top 4px, center, center;
-  }
-
-  24%, 48% {
-    background-position: calc(50% + 6px) center, left 10px top 4px, right 10px top 4px, center, center;
-  }
-
-  62% {
-    background-position: calc(50% - 3px) center, left 10px top 4px, right 10px top 4px, center, center;
-  }
-
-  76% {
-    background-position: calc(50% + 2px) center, left 10px top 4px, right 10px top 4px, center, center;
-  }
-}
-
-@keyframes commedia-map-laugh {
-  0%, 100% {
-    transform: translateX(0) rotate(0deg);
-  }
-
-  12%, 36% {
-    transform: translateX(-3px) rotate(-.65deg);
-  }
-
-  24%, 48% {
-    transform: translateX(3px) rotate(.65deg);
-  }
-
-  62% {
-    transform: translateX(-2px) rotate(-.3deg);
-  }
-
-  76% {
-    transform: translateX(1px) rotate(.2deg);
-  }
-}
-
-@keyframes commedia-photo-laugh {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-
-  12%, 36% {
-    transform: rotate(-.35deg);
-  }
-
-  24%, 48% {
-    transform: rotate(.35deg);
-  }
-
-  62% {
-    transform: rotate(-.15deg);
-  }
-
-  76% {
-    transform: rotate(.1deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body:has(> #map-page) #map-stage,
-  body:has(> #map-page) #map-svg,
-  body:has(> #map-page) > header::before,
-  body:has(> #map-page) > .film-strip .film-strip-slide img {
-    animation: none;
-  }
-}
-
-/* River: the existing ::after carries only moving pastel light.
-   Scene memories and dialogue live in the first map background layer.
-   Keep all five map background layers and the original map interactions. */
-
-body:has(> #map-page) #map-stage {
-  position: relative;
-  isolation: isolate;
-}
-
-body:has(> #map-page) #map-stage::after {
+/* 2. Cinema programme letter boards fitted into the storefront masthead.
+   Existing title/navigation/picker positions and dimensions are shared. */
+html[data-theme="theme-5"] body:has(#theme-select) > header {
+  border: 1px solid #afb6b4;
+  border-radius: 1px;
+  background: #20211f;
+  box-shadow: 0 2px 4px #11171466;
+}
+@media (min-width: 701px) {
+  html[data-theme="theme-5"] body:has(> #map-page) {
+    grid-template-rows: min-content minmax(max(580px, calc(100vh - 280px)), auto) auto;
+  }
+  html[data-theme="theme-5"] body:has(#theme-select) > header {
+    height: 170px;
+    min-height: 170px;
+  }
+}
+html[data-theme="theme-5"] body:has(#theme-select) > header::before {
   content: "";
   display: block;
   position: absolute;
   inset: 0;
+  z-index: -1;
+  background: url("../assets/img/themes/commedia-cinema-stills-header.svg") center / cover no-repeat;
+  border-radius: inherit;
+  pointer-events: none;
+}
+html[data-theme="theme-5"] body:has(#theme-select) > header::after,
+html[data-theme="theme-5"] body:has(#theme-select) > header nav::before,
+html[data-theme="theme-5"] body:has(#theme-select) > header nav::after {
+  content: none;
+}
+html[data-theme="theme-5"]:root body:has(#theme-select) > header > .site-title {
+  color: #f5eedb;
+  text-transform: uppercase;
+  font-family: "Bar Condensed", Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: .035em;
+  text-shadow: 0 1px 0 #fff8, 1px 2px 0 #aaa591, 2px 3px 2px #050706;
+  background: transparent;
+  border: 0;
+  border-left: 3px solid #b63b31;
+  padding: 5px 8px;
+  transform: none;
+}
+@media (max-width: 700px) {
+  /* The stacked header can place pale prints behind the title; keep its sign legible. */
+  html[data-theme="theme-5"]:root body:has(#theme-select) > header > .site-title {
+    background: #20211fed;
+  }
+}
+/* The shared header wrappers are the two slim aluminium letter-board frames.
+   Links and the native select stay live; removable lettering adds no new content. */
+html[data-theme="theme-5"]:root body:has(#theme-select) > header .site-links {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+html[data-theme="theme-5"]:root body:has(#theme-select) > header .site-links a[href] {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f4eedc !important;
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  text-shadow: 0 1px 0 #fff8, 1px 1px 0 #aba795, 1px 3px 1px #000;
+  transition: color .15s, text-shadow .15s;
+}
+html[data-theme="theme-5"]:root body:has(#theme-select) > header .site-links a[href]::before {
+  content: none;
+}
+/* Slight baseline variation suggests hand-set letters without moving hit areas. */
+html[data-theme="theme-5"]:root body:has(#theme-select) > header .site-links a:nth-child(2) {
+  rotate: -.4deg;
+}
+html[data-theme="theme-5"]:root body:has(#theme-select) > header .site-links a:nth-child(3) {
+  rotate: .3deg;
+}
+html[data-theme="theme-5"]:root body:has(#theme-select) > header .site-links a[href]:is(:hover, :focus-visible) {
+  color: #fffcef !important;
+  text-shadow: 0 1px #fff8, 1px 2px 1px #000, 0 0 5px #fff3;
+}
+html[data-theme="theme-5"]:root body:has(#theme-select) > header #theme-select {
+  padding-right: 10px;
+  font-family: "Bar Condensed", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+  text-shadow: 0 1px #fff8, 1px 1px #aba795, 1px 3px 1px #000;
+}
+html[data-theme="theme-5"]:root body:has(#theme-select) > header #theme-select::picker-icon {
+  content: "▾";
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #f4eedc;
+  transform: none;
+}
+html[data-theme="theme-5"]:root body:has(#theme-select) > header details > summary {
+  border-radius: 1px !important;
+  background: transparent;
+  box-shadow: none;
+  font-family: "Bar Condensed", Arial, sans-serif;
+}
+html[data-theme="theme-5"] body > header .info-panel {
+  right: 0;
+  left: auto !important;
+  z-index: 20;
+}
+@supports (appearance: base-select) {
+  html[data-theme="theme-5"] body:has(#theme-select) > header #theme-select option::before {
+    border: 1px solid #bfc2b8;
+    border-radius: 1px;
+    background: var(--stock-code);
+    box-shadow: none;
+  }
+  html[data-theme="theme-5"] body:has(#theme-select) > header #theme-select option:checked::before {
+    outline: 1px solid #f4eedc;
+    outline-offset: 2px;
+  }
+}
+
+/* 3. Left viewing room: a map-specific crop of the family living room.
+   Keep the outer padding/border allocation and match the live map to the
+   photographed CRT glass. Image, route and markers share one coordinate system. */
+html[data-theme="theme-5"] #map-page #map-stage {
+  min-width: 0;
+  min-height: 0;
+  padding: 13px 16px;
+  border: 8px solid transparent;
+  border-radius: 5px;
+  background: linear-gradient(#e9d8b222, #5b3e2544),
+    url("../assets/img/themes/commedia-family-wall.svg") center / 100% 100% no-repeat;
+  box-shadow: none;
+  outline: 0;
+}
+html[data-theme="theme-5"] #map-page #map-stage::before {
+  content: "";
+  padding: 0 5px 10px;
+  pointer-events: none;
+}
+html[data-theme="theme-5"]:root #map-page #map-stage::after {
+  content: "";
+  display: block;
+  border: 0;
+  border-radius: 2px;
+  aspect-ratio: 1300 / 730;
+  height: auto;
+  align-self: center;
+  /* Only the photographed CRT glass receives the programme; map stays above it.
+     The self-contained SVG uses CSS fades, scanlines and reduced-motion fallback. */
+  background: url("../assets/img/themes/commedia-map-crt-programme.svg") center / contain no-repeat,
+    url("../assets/img/themes/commedia-family-map-room-v1.webp") center / contain no-repeat;
+  box-shadow: none;
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-theme="theme-5"]:root #map-page #map-stage #map-svg {
+  /* Match the photographed screen, not the full room. Vertical percentages
+     in CSS padding use width: 10.4% / 36.6% of the 730px room height. */
+  aspect-ratio: 1300 / 730;
+  height: auto !important;
+  min-height: 0;
+  align-self: center;
+  padding: 5.85% 35.9% 20.55% 11.55%;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+  filter: contrast(1.05);
+  animation: bar-screen-settle .6s ease-out both;
+}
+html[data-theme="theme-5"] #map-svg .marker-dot {
+  fill: #ae4028;
+  stroke: #fff8df;
+}
+html[data-theme="theme-5"] #map-svg .route-line {
+  stroke: #287b78;
+}
+html[data-theme="theme-5"] #map-svg .marker-num {
+  font-family: "Bar Condensed", Arial, sans-serif;
+  font-size: 72px;
+}
+html[data-theme="theme-5"] #map-svg .marker:is(:hover, :focus) .marker-dot {
+  fill: #194841;
+  stroke: #f0c768;
+  stroke-width: 14;
+}
+@keyframes bar-screen-settle {
+  from { opacity: .7; filter: contrast(.92); }
+  to { opacity: 1; filter: contrast(1.05); }
+}
+
+/* 4. Collection cabinet. Real thumbnail pixels are not dimmed or tinted.
+   The same cabinet surface works for both wrapping rows and SHOW ITEMS. */
+html[data-theme="theme-5"] #map-page #map-stage #route-stops,
+html[data-theme="theme-5"] body .film-strip {
+  background: url("../assets/img/themes/commedia-bar-shelf.svg") center / 100% 100% no-repeat;
+  border: 1px solid #8e7653;
+  border-radius: 2px;
+  box-shadow: inset 0 1px #dcc39644, 0 5px 9px #1c120d55;
+}
+html[data-theme="theme-5"] #map-page #map-stage #route-stops a,
+html[data-theme="theme-5"] body .film-strip a {
+  color: #fff0cc;
+  font-family: "Bar Condensed", Arial, sans-serif;
+  text-shadow: 0 1px 2px #21170d;
+  font-weight: 600;
+}
+html[data-theme="theme-5"] body .film-strip {
+  padding: 14px 8px;
+  overflow: hidden;
+}
+html[data-theme="theme-5"] body .film-strip .film-strip-slide {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-theme="theme-5"] body .film-strip img {
+  border: 0;
+  background: transparent;
+  box-shadow: 0 2px 4px #130e0866;
+}
+html[data-theme="theme-5"] body .film-strip-caption {
+  background: transparent;
+}
+
+/* 5. Adjacent cafe. The photographed furniture belongs to the lower room.
+   The three small authentic papers occupy the upper wall. Reading panels
+   receive a quiet laminate surface, so decoration never runs through text. */
+html[data-theme="theme-5"] #map-page #map-side {
+  padding: 20px 24px;
+  border: 2px solid #786d51;
+  border-radius: 3px;
+  background: linear-gradient(#1b201366, #171d1344),
+    url("../assets/img/themes/commedia-bar-room-v1.webp") right bottom / cover no-repeat;
+  color: #fff0cd;
+  box-shadow: inset 2px 0 8px #19120c66;
+  scrollbar-color: #b08a55 #383a29;
+}
+html[data-theme="theme-5"] #map-page #map-side::before {
+  content: none;
+}
+html[data-theme="theme-5"] #map-page #map-side::after {
+  content: "";
+  display: block;
+  height: 215px;
+  margin: 28px -5px 0;
+  background: url("../assets/img/themes/commedia-bar-wall-papers.svg") center top / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+html[data-theme="theme-5"] #map-page #map-side:has(.tab-input:checked)::after {
+  content: none;
+}
+html[data-theme="theme-5"] #map-side h1,
+html[data-theme="theme-5"] #map-side h2,
+html[data-theme="theme-5"] #map-side h3 {
+  font-family: "Bar Condensed", Arial, sans-serif;
+  font-weight: 600;
+  color: #fff0cc;
+  text-shadow: 0 1px 3px #252018;
+}
+html[data-theme="theme-5"] #map-side #map-heading {
+  border-bottom: 1px solid #d5bd85;
+  padding-bottom: 14px;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+html[data-theme="theme-5"] #map-side .map-tab > label {
+  border-radius: 2px;
+  background: linear-gradient(#e8dfc7, #c9bc9e);
+  color: #342d20;
+  font: 600 18px/1.4 "Bar Condensed", Arial, sans-serif;
+  box-shadow: inset 0 1px #fff2cf, 0 2px 3px #1b150e66;
+}
+html[data-theme="theme-5"] #map-side .map-tab > label:hover {
+  background: #f6e8c5;
+}
+html[data-theme="theme-5"] #map-side .map-tab:has(> input:checked) > label {
+  box-shadow: inset 0 -3px #b84928;
+}
+html[data-theme="theme-5"] #map-side :is(#panel-room, #panel-narrative) {
+  background: #ede3cc;
+  color: #32271b;
+  padding: 8px 12px;
+  margin-top: 6px;
+  border: 1px solid #ac9771;
+}
+html[data-theme="theme-5"] #map-side :is(#panel-room, #panel-narrative) :is(h2,h3,p,a) {
+  color: #32271b;
+  text-shadow: none;
+}
+html[data-theme="theme-5"] #map-side #route-description,
+html[data-theme="theme-5"] #map-side .room-section p {
+  color: #32271b;
+  font: 16px/1.75 Arial, sans-serif;
+  text-shadow: none;
+}
+html[data-theme="theme-5"] #map-side li {
+  padding: 8px 0;
+  border-bottom: 1px solid #9c896b55;
+}
+html[data-theme="theme-5"] #map-side a {
+  text-decoration: underline;
+}
+html[data-theme="theme-5"] #itinerary-choice,
+html[data-theme="theme-5"] #room-choice {
+  border: 0 !important;
+}
+html[data-theme="theme-5"] #itinerary-choice label,
+html[data-theme="theme-5"] #room-choice label {
+  display: block;
+  margin: 4px 0;
+  padding: 7px;
+  border: 1px solid #bcaa83;
+  background: #f5ecd7;
+  color: #32271b;
+  border-radius: 2px;
+  cursor: pointer;
+}
+html[data-theme="theme-5"] label:has(input:checked) {
+  box-shadow: inset 3px 0 #a44c2e;
+}
+input[type="radio"] {
+  accent-color: #a44c2e;
+}
+
+/* 6. Reading pages: warm Formica and television typography, not comic bubbles.
+   Solid text avoids the broad gradient/shadow rules flagged in CSS-REVIEW. */
+html[data-theme="theme-5"] #item-layout {
+  padding: 28px;
+  border: 1px solid #938264;
+  border-radius: 3px;
+  background: #ede3cc;
+  color: #32271b;
+  box-shadow: 0 4px 12px #20160c66;
+}
+html[data-theme="theme-5"] #item-info h1 {
+  color: #7d3e25;
+  font: 600 clamp(28px, 3vw, 46px)/1.12 "Bar Condensed", Arial, sans-serif;
+}
+html[data-theme="theme-5"] #item-info :is(p, #item-text, #item-context) {
+  color: #32271b;
+  text-shadow: none;
+  font: 16px/1.8 Arial, sans-serif;
+}
+html[data-theme="theme-5"] #item-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid #9a8c71;
+  padding: 5px;
+  background: #f8efdb;
+  box-shadow: 0 2px 4px #2b1d0f44;
+}
+html[data-theme="theme-5"] #item-media.multi img {
+  max-height: none;
+}
+html[data-theme="theme-5"] body button,
+html[data-theme="theme-5"] body .museum-button,
+html[data-theme="theme-5"] #map-side #start-link {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #7d6a48;
+  border-radius: 3px;
+  background: linear-gradient(#f0dfb8, #c0a475);
+  color: #30281a;
+  box-shadow: inset 0 1px #fff7d5, 0 2px 2px #25190e66;
+  font: 600 18px/1.4 "Bar Condensed", Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+html[data-theme="theme-5"] body button:hover:not(:disabled),
+html[data-theme="theme-5"] body .museum-button:hover {
+  background: #f5dfa9;
+  color: #211b13;
+}
+html[data-theme="theme-5"] body button:active,
+html[data-theme="theme-5"] body .museum-button:active {
+  box-shadow: inset 0 2px 3px #39281655;
+}
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main::before {
+  animation: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main :is(h1,h2) {
+  font-family: "Bar Condensed", Arial, sans-serif;
+  color: #f6dfa6;
+  text-shadow: 0 1px 2px #22190e;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main h1 {
+  font-size: clamp(32px, 4vw, 50px);
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main h2 {
+  font-size: 32px;
+}
+html[data-theme="theme-5"] #team ul {
+  font: 600 22px/1.5 "Bar Condensed", Arial, sans-serif;
+}
+html[data-theme="theme-5"] body > footer {
+  color: #e3d3b2;
+}
+
+@media (max-width: 700px) {
+  html[data-theme="theme-5"]:root #map-page #map-stage #map-svg {
+    padding: 5.85% 35.9% 20.55% 11.55%;
+  }
+  html[data-theme="theme-5"] #map-svg .marker-num {
+    font-size: 84px;
+  }
+  html[data-theme="theme-5"] #map-svg .marker-dot {
+    r: 52px;
+  }
+  html[data-theme="theme-5"] #map-page #map-side {
+    padding: 18px;
+  }
+  html[data-theme="theme-5"] #item-layout {
+    padding: 12px;
+  }
+  html[data-theme="theme-5"] #item-info {
+    padding: 0 6px 12px;
+  }
+  html[data-theme="theme-5"] body:has(#theme-select) > header .site-links a::before {
+    display: none;
+  }
+  html[data-theme="theme-5"] #map-page #map-side::after {
+    height: 165px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-5"]:root #map-page #map-stage #map-svg {
+    animation: none;
+  }
+  html[data-theme="theme-5"] :is(a,button,select) {
+    transition: none;
+  }
+}
+
+
+/* ABOUT ONLY / a working television studio, with live announcement typography.
+   Scenic photography stays behind the reading layer; monitors are decorative. */
+@font-face {
+  font-family: "Studio Mono";
+  src: url("../assets/fonts/SpaceMono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) {
+  background: #192638;
+  color: #f5f2e7;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(230px, 31vw, 410px) 25% 80px !important;
+  background: transparent;
+  color: #f5f2e7;
+  font: 400 18px/1.8 Arial, Helvetica, sans-serif;
+  text-shadow: none;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(90deg, transparent 10%, #15243b55 30% 70%, transparent 90%),
+    url("../assets/img/themes/commedia-about-studio-v1.webp") center top / 100% auto no-repeat;
+  opacity: 1;
+  mask-image: none;
+  animation: none;
+  pointer-events: none;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+  background: linear-gradient(#192638, #19263822),
+    url("../assets/img/themes/commedia-about-studio-floor.svg") center / cover;
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main :is(h1,h2) {
+  color: #fff6d8;
+  font-family: "Studio Mono", monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  text-shadow: none;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main h1 {
+  font-size: clamp(25px, 2.8vw, 38px);
+  line-height: 1.3;
+  margin: 0 0 30px;
+  border-bottom: 3px solid #d5b457;
+  padding-bottom: 14px;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main h2 {
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.4;
+  margin: 0 0 18px;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main > section {
+  position: relative;
+  margin: 44px 0 0;
+  padding: 24px 0 8px;
+  border: 0;
+  border-top: 1px solid #abc8d36b;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main :is(p,li,a) {
+  color: #f5f2e7;
+  text-shadow: none;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main p {
+  font: 400 18px/1.8 Arial, Helvetica, sans-serif;
+  margin: 0 0 16px;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main > nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font: 400 14px/1.7 "Studio Mono", monospace;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > main a:hover {
+  color: #ffdc79;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) #team ul {
+  font: 400 18px/1.7 Arial, Helvetica, sans-serif;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) #documentation::after,
+html[data-theme="theme-5"]:root body:has(> main #documentation) #team::after {
+  content: "";
+  position: absolute;
+  width: clamp(145px, 17vw, 235px);
+  aspect-ratio: 3 / 2;
+  top: 10px;
+  right: calc(100% + 50px);
+  background: url("../assets/img/themes/commedia-about-monitor-left.svg") center / contain no-repeat;
+  filter: drop-shadow(0 8px 7px #080f1c99);
+  pointer-events: none;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) #team::after {
+  left: calc(100% + 40px);
+  right: auto;
+  top: -50px;
+  width: clamp(135px, 15vw, 205px);
+  background-image: url("../assets/img/themes/commedia-about-monitor-right.svg");
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > footer {
+  margin: 0;
+  border: 0;
+  background: linear-gradient(#192638aa, #101c2cbb),
+    url("../assets/img/themes/commedia-about-studio-floor.svg") center / cover;
+  color: #f5f2e7;
+  text-shadow: none;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > footer :is(p,a,h3,dl) {
+  color: inherit;
+  text-shadow: none;
+}
+html[data-theme="theme-5"]:root body:has(> main #documentation) > hr {
+  margin: 0;
+  opacity: .2;
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-5"]:root body:has(> main #documentation) > main {
+    padding: 235px 24px 100px !important;
+  }
+  html[data-theme="theme-5"]:root body:has(> main #documentation) > main::before {
+    background-size: auto, 700px auto;
+  }
+  html[data-theme="theme-5"]:root body:has(> main #documentation) #documentation,
+  html[data-theme="theme-5"]:root body:has(> main #documentation) #team {
+    padding-bottom: 125px;
+  }
+  html[data-theme="theme-5"]:root body:has(> main #documentation) #documentation::after,
+  html[data-theme="theme-5"]:root body:has(> main #documentation) #team::after {
+    top: auto;
+    bottom: 6px;
+    left: auto;
+    right: 0;
+    width: 155px;
+  }
+}
+
+/* 7. HOME ONLY / urban glazing first, cinema press merchandise second.
+   Architecture and furniture are photographic material modules, not a room
+   photograph stretched over the page. Existing HTML sections own the content.
+   Exhibition and other themes do not match these selectors. */
+html[data-theme="theme-5"] body:has(#preview-map) {
+  /* Quiet urban reflections belong to the glazing, not to the printed stock. */
+  background: linear-gradient(90deg, #e1e4d333, #eef0e033 45%, #e1e4d333),
+    url("../assets/img/themes/commedia-kiosk-reflected-glazing.svg") center / cover fixed;
+  color: #382d20;
+  padding-bottom: 0;
+}
+html[data-theme="theme-5"] body:has(#preview-map)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  border: 8px solid transparent;
+  border-image: url("../assets/img/themes/commedia-kiosk-glass-v1.webp") 35 / 8px;
+  pointer-events: none;
+}
+/* Home keeps its original five publicity images, in the same flat glass system. */
+html[data-theme="theme-5"] body:has(#preview-map) > header::before {
+  background-image: url("../assets/img/themes/commedia-cinema-publicity-header.svg");
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main {
+  --home-tv-width: min(84cqw, 920px);
+  /* The CRT sits on a press counter; coloured design accents stay minor. */
+  --home-cabinet-width: min(96cqw, 1100px);
+  --home-cabinet-height: calc(var(--home-cabinet-width) * .341);
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0;
+  /* Upright film stock sits behind retaining lips beside the television. */
+  background: url("../assets/img/themes/commedia-kiosk-adverts-left.svg") left 24px / 12% auto no-repeat,
+    url("../assets/img/themes/commedia-kiosk-adverts-right.svg") right 24px / 12% auto no-repeat;
+  color: #382d20;
+  font: 17px/1.75 Arial, sans-serif;
+  text-shadow: none;
+}
+/* The live introduction sits inside the existing CRT; the podium is separate. */
+html[data-theme="theme-5"] body:has(#preview-map) > main::before {
+  content: "";
+  position: absolute;
+  inset: 20px auto auto 50%;
+  width: var(--home-tv-width);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%);
+  background: url("../assets/img/themes/commedia-home-tv-subtitles.svg") center / contain no-repeat,
+    url("../assets/img/themes/commedia-bar-crt-shell.svg") center / contain no-repeat;
+  filter: drop-shadow(0 3px 2px #281b1266);
+  opacity: 1;
+  mask-image: none;
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--home-tv-width) / 2 - 8px) auto auto 50%;
+  width: var(--home-cabinet-width);
+  height: var(--home-cabinet-height);
+  transform: translateX(-50%);
+  background: url("../assets/img/themes/commedia-kiosk-counter-stocked.svg") center top / 100% auto no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 3px #34231666);
+  z-index: -2;
+  pointer-events: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > h1,
+html[data-theme="theme-5"] body:has(#preview-map) > main > p {
+  position: absolute;
+  left: calc(50% - var(--home-tv-width) * .365);
+  width: calc(var(--home-tv-width) * .60);
   margin: 0;
   padding: 0;
+  color: #293d2d;
+  text-shadow: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > h1 {
+  top: calc(var(--home-tv-width) * .1 + 20px);
+  font: 600 clamp(23px, 2.8vw, 36px)/1.08 "Bar Condensed", Arial, sans-serif;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > p {
+  top: calc(var(--home-tv-width) * .22 + 20px);
+  font: 400 18px/1.55 Arial, sans-serif;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > hr {
+  height: 0;
+  margin: 0;
   border: 0;
-  border-radius: inherit;
-  background: url("../assets/img/themes/commedia-map-story-atmosphere.svg") center / 100% 100% no-repeat;
+  background: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > hr:first-of-type {
+  height: calc(var(--home-tv-width) / 2 + var(--home-cabinet-height) + 65px);
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > section {
+  position: relative;
+  width: 100%;
+  margin: 0 0 60px;
+  padding: 18px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #382d20;
+  text-shadow: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > section :is(h2,h3,p) {
+  color: #382d20;
+  text-shadow: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives article p {
+  color: #2f352b;
+}
+/* A soft reflection clears only the reading lines, without fogging the stock. */
+html[data-theme="theme-5"] body:has(#preview-map) > main > section > :is(h2,p) {
+  background: radial-gradient(ellipse at center, #f1e8cce8 0%, #f1e8cccb 45%, #f1e8cc00 74%);
+  text-shadow: 0 1px 1px #f4edda;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > section > h2 {
+  margin: 0 auto 12px;
+  font: 600 34px/1.2 "Bar Condensed", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > section > p {
+  max-width: 42rem;
+  margin: 12px auto 22px;
+}
+/* Museum: a printed plan in the kiosk's neutral metal display aperture.
+   The original SVG map keeps its coordinates and links. */
+html[data-theme="theme-5"] body:has(#preview-map) > main > section:has(#preview-map) figure {
+  position: relative;
+  width: 78%;
+  margin: 28px auto 0 !important;
+  padding: 18px;
+  border: 18px solid transparent;
+  border-image: url("../assets/img/themes/commedia-kiosk-frame.svg") 35 fill / 18px;
+  background: #dce0d4;
+  box-shadow: 0 5px 12px #24372d33;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #preview-map {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto;
+  margin: 0 auto !important;
+  /* A printed plan sits in the fixture, keeping black map lines readable. */
+  background: #e8e7d0;
+  box-shadow: 0 2px 5px #12170f66;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > section:has(#preview-map)::before,
+html[data-theme="theme-5"] body:has(#preview-map) > main > section:has(#preview-map)::after {
+  content: "";
+  position: absolute;
+  top: 150px;
+  width: 10%;
+  height: 470px;
+  background: url("../assets/img/themes/commedia-kiosk-stock-left.svg") center top / contain no-repeat;
   pointer-events: none;
-  z-index: -1;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > section:has(#preview-map)::before {
+  left: 0;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > main > section:has(#preview-map)::after {
+  right: 0;
+  top: 150px;
+  background-image: url("../assets/img/themes/commedia-kiosk-stock-right.svg");
+}
+/* Items: the existing moving collection sits behind a press display lip.
+   16 x 220px matches the existing 3520px loop shift. Titles wrap in full. */
+html[data-theme="theme-5"] body:has(#preview-map) .film-strip-home {
+  height: auto;
+  min-height: 290px;
+  padding: 18px 12px 24px;
+  position: relative;
+  border: 18px solid transparent;
+  border-image: url("../assets/img/themes/commedia-kiosk-frame.svg") 35 fill / 18px;
+  background: none;
+  border-radius: 0;
+  box-shadow: 0 5px 8px #39261566;
+}
+html[data-theme="theme-5"] body:has(#preview-map) .film-strip-home::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 0;
+  height: 20px;
+  background: url("../assets/img/themes/commedia-kiosk-rail.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) .film-strip-track {
+  height: auto;
+  align-items: stretch;
+}
+html[data-theme="theme-5"] body:has(#preview-map) .film-strip-slide {
+  width: 220px;
+  height: auto;
+  min-height: 232px;
+  padding: 10px 12px;
+  box-shadow: inset -1px 0 #d9ddbd77;
+}
+html[data-theme="theme-5"] body:has(#preview-map) .film-strip-caption {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  color: #283b30;
+  font: 600 16px/1.35 "Bar Condensed", Arial, sans-serif;
+  text-shadow: none;
+}
+/* Narratives: three printed press displays, tucked into individual slots.
+   All original images, descriptions and links remain live. */
+html[data-theme="theme-5"] body:has(#preview-map) #narratives .narratives {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 10px 24px 40px;
+  gap: 28px;
+  align-items: start;
+  background: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives article {
+  padding: 24px 22px 44px;
+  border: 8px solid transparent;
+  border-image: url("../assets/img/themes/commedia-kiosk-frame.svg") 35 / 7px;
+  border-radius: 0;
+  background: url("../assets/img/themes/commedia-home-map-paper.svg") center / cover;
+  color: #2f352b;
+  box-shadow: 4px 3px 4px #3e291955;
+  transform: rotate(-.6deg);
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives article:nth-child(2) {
+  transform: rotate(.45deg);
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives article:nth-child(3) {
+  transform: rotate(-.3deg);
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives article::after {
+  content: "";
+  position: absolute;
+  inset: auto -6px -12px;
+  height: 24px;
+  background: url("../assets/img/themes/commedia-kiosk-rail.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives img {
+  height: 150px;
+  width: 100%;
+  object-fit: contain;
+  margin: 0 auto 18px;
+  filter: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives h3 {
+  color: #293d32;
+  margin: 10px 0;
+  font: 600 27px/1.15 "Bar Condensed", Arial, sans-serif;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives [data-narrative-description] {
+  color: #2f352b;
+  font: 16px/1.6 Georgia, "Times New Roman", serif;
+  text-shadow: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #narratives a.see-more {
+  color: #7d332c;
+  border: 0;
+  border-radius: 0;
+  padding: 6px 8px;
+  text-decoration: underline;
+  font: 600 19px/1.4 "Bar Condensed", Arial, sans-serif;
+}
+/* How to visit: a consumer-catalogue instruction spread on a retail ledge.
+   The original instruction text stays live and readable. */
+html[data-theme="theme-5"] body:has(#preview-map) #how-to-visit {
+  width: min(760px, 78%);
+  margin: 40px auto 70px;
+  text-align: left;
+  padding: 34px 46px 44px;
+  border-left: 4px solid #9a6b75;
+  background: url("../assets/img/themes/commedia-home-map-paper.svg") center / cover;
+  box-shadow: 0 4px 8px #3c291966;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #how-to-visit::before {
+  content: "";
+  position: absolute;
+  inset: auto -24px -24px;
+  height: 28px;
+  background: url("../assets/img/themes/commedia-kiosk-ledge.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #how-to-visit ol {
+  margin: 14px 0 0;
+  padding-left: 26px;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #how-to-visit li {
+  padding: 8px 0;
+  color: #382d20;
+  font: 17px/1.65 Arial, sans-serif;
+}
+html[data-theme="theme-5"] body:has(#preview-map) #how-to-visit::after {
+  content: "";
+  position: absolute;
+  right: -190px;
+  bottom: -65px;
+  width: 170px;
+  height: 300px;
+  background: url("../assets/img/themes/commedia-kiosk-stock-right.svg") center bottom / contain no-repeat;
+  pointer-events: none;
+}
+/* Footer: a quiet metal-framed shop information panel behind the glazing. */
+html[data-theme="theme-5"] body:has(#preview-map) > footer {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 32px 95px !important;
+  border: 0;
+  background: #293b32eb;
+  color: #fff0ce;
+  text-shadow: 0 1px 2px #2b1d11;
+}
+html[data-theme="theme-5"] body:has(#preview-map) > footer::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 55px;
+  background: url("../assets/img/themes/commedia-kiosk-ledge.svg") center bottom / cover no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 1000px) {
+  html[data-theme="theme-5"] body:has(#preview-map) #how-to-visit::after {
+    display: none;
+  }
+}
+/* At tablet widths the introduction takes priority over decorative subtitles. */
+@media (min-width: 701px) and (max-width: 1000px) {
+  html[data-theme="theme-5"] body:has(#preview-map) > main > p {
+    top: calc(var(--home-tv-width) * .205 + 20px);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main::before {
+    background: url("../assets/img/themes/commedia-bar-crt-shell.svg") center / contain no-repeat;
+  }
+}
+@media (max-width: 700px) {
+  /* Mobile uses repeated glazing material instead of a fixed cover image. */
+  html[data-theme="theme-5"] body:has(#preview-map) {
+    background-attachment: scroll;
+    background-size: 100% 100%, auto 700px;
+    background-repeat: no-repeat, repeat-y;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main {
+    background: none;
+    --home-tv-width: min(100cqw, 640px);
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main > h1 {
+    font-size: clamp(17px, 4.8vw, 26px);
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main > p {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 24px);
+    margin: calc(var(--home-tv-width) / 2 + 140px) auto 0;
+    padding: 22px 20px 22px 30px;
+    background: url("../assets/img/themes/commedia-home-paper-module.webp") center / 100% 100%;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main > hr:first-of-type {
+    height: 24px;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main > section {
+    margin-bottom: 36px;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main > section > p {
+    padding: 0 10px;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main > section:has(#preview-map) figure {
+    width: calc(100% - 12px);
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > main > section:has(#preview-map)::before,
+  html[data-theme="theme-5"] body:has(#preview-map) > main > section:has(#preview-map)::after {
+    display: none;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) #narratives .narratives {
+    padding: 8px 12px 32px;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) #narratives article {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) #how-to-visit {
+    width: calc(100% - 24px);
+    padding: 26px 22px 30px 32px;
+  }
+  html[data-theme="theme-5"] body:has(#preview-map) > footer {
+    padding: 26px 18px 90px !important;
+  }
 }
 
-/* Hover feedback has the same keyboard equivalent. The centre stays steady. */
-
-body:has(> #map-page) #map-stage:hover,
-body:has(> #map-page) #map-stage:focus-within {
-  animation: commedia-character-laugh .9s ease-in-out 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body:has(> #map-page) #map-stage:hover,
-  body:has(> #map-page) #map-stage:focus-within {
-    animation: none;
+@media (max-width: 850px) {
+  /* Stacked press displays keep clear space around their retaining lips. */
+  html[data-theme="theme-5"] body:has(#preview-map) #narratives .narratives {
+    gap: 44px;
+    background: none;
   }
 }

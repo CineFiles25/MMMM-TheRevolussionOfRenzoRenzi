@@ -3,6 +3,7 @@
    Photographic paper, black film and red editorial marks distinguish it from Theme 3.
    CSS changes presentation only; HTML, JavaScript, routes and item data retain their behaviour.
    Reading order: fonts, layered images, labels, Grid, contact sheets and responsive rules. */
+/* Reading guide: docs/WORK-CSS-AND-VISUAL-DESIGN.md. Layout, materials, then responsive rules. */
 
 @font-face {
   font-family: "Album Mono";
@@ -85,10 +86,6 @@ body > header {
 }
 
 /* A small archive caption stays secondary to the faces in the contact sheet. */
-
-body > header::before {
-  content: none;
-}
 
 body > header .site-title {
   margin: 0;
@@ -462,7 +459,6 @@ button,
   transition: background-color 200ms ease;
 }
 
-
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background-color: #c74c36;
@@ -493,9 +489,6 @@ button:disabled {
 }
 
 @media (max-width: 700px) {
-  body > header::before {
-    letter-spacing: 0;
-  }
 
   /* On mobile, reserve space for faces; award labels appear on wider screens. */
 
@@ -519,7 +512,6 @@ button:disabled {
     flex-basis: 46px;
     font-size: 7px;
     letter-spacing: 0;
-    padding: 4px;
   }
 
   #map-page #map-side h1 {
@@ -658,13 +650,6 @@ body > header {
   background-position: left top, center, left 30%, 31.43% 45%, 69.33% 25%, right 27%;
 }
 
-body > header::before {
-  top: 9px;
-  left: 24%;
-  padding: 6px 9px;
-  font-size: 17px;
-}
-
 body > header::after {
   display: none;
 }
@@ -678,7 +663,6 @@ body #map-page {
 #map-stage::before {
   padding-bottom: 8px;
 }
-
 
 #map-stage #map-svg {
   flex: 1 1 0;
@@ -767,8 +751,6 @@ body .film-strip {
 
   body > header::before {
     top: 8px;
-    left: 24%;
-    font-size: 11px;
     padding: 4px 6px;
   }
 
@@ -897,7 +879,6 @@ body .film-strip {
   font-size: 10px;
   letter-spacing: 1.2px;
 }
-
 
 /* Side perforations stay outside the reading surface. */
 
@@ -1328,7 +1309,10 @@ body::after {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #map-stage::after { animation: none; opacity: .2; }
+  #map-stage::after {
+    animation: none;
+    opacity: .2;
+  }
 }
 
 /* River / double exposure: the floor plan is projected onto the same film screen.
@@ -1359,7 +1343,10 @@ body::after {
   75% { transform: translate(.25px, .35px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #map-stage #map-svg { animation: none; transform: none; }
+  #map-stage #map-svg {
+    animation: none;
+    transform: none;
+  }
   #map-stage #map-svg > image {
     animation: none;
     opacity: .88;
@@ -1375,4 +1362,65 @@ body::after {
   background-image: url("../assets/img/themes/fellini-film-grain-reading.svg");
   background-size: 240px 240px;
   background-repeat: repeat;
+}
+
+/* River / one dark projection room, with warm screen light falling into the auditorium.
+   Broad, soft spill joins the screen and wrapped collection without a separate lower panel. */
+html[data-theme="theme-4"] #map-page #map-stage {
+  background-color: #111512;
+  background-image: radial-gradient(ellipse at 50% 36%, #d5bd8b26, transparent 78%),
+    radial-gradient(ellipse at 15% 55%, #9aab9a0d, transparent 65%);
+  box-shadow: inset 0 0 55px #0005, 0 5px 24px #0009;
+}
+html[data-theme="theme-4"] #map-page #map-stage::before {
+  border-color: #c4b38d30;
+  text-shadow: none;
+}
+html[data-theme="theme-4"] #map-page #map-stage #map-svg {
+  /* Soft edge falloff blends the projection into the room without blurring the map. */
+  background: linear-gradient(90deg, #181d16, transparent 10px, transparent calc(100% - 10px), #181d16),
+    linear-gradient(0deg, #181d16, transparent 16px, transparent calc(100% - 8px), #181d16),
+    url("../assets/img/themes/fellini-projection-reel.svg") center / cover no-repeat;
+  /* The screen emits light; only the map image blends into its film background. */
+  mix-blend-mode: normal;
+  box-shadow: 0 8px 26px #e8dbb52b,
+    0 38px 80px 8px #f0d7a338,
+    0 95px 140px 12px #d8be8a1f;
+}
+html[data-theme="theme-4"] #map-page #map-stage #map-svg > image {
+  mix-blend-mode: multiply;
+}
+
+/* The existing gentle projector pulse now illuminates both rows of the room.
+   Blurred, overlapping pools suggest reflected light rather than a sharp beam graphic. */
+html[data-theme="theme-4"] #map-page #map-stage::after {
+  grid-area: 2 / 1 / 4 / 2;
+  background: radial-gradient(ellipse at 50% 40%, #ffe1a85c, transparent 70%),
+    radial-gradient(ellipse at 18% 48%, #d3ddc52b, transparent 68%),
+    radial-gradient(ellipse at 82% 55%, #dfc49c38, transparent 72%);
+  filter: blur(20px);
+  mix-blend-mode: screen;
+}
+html[data-theme="theme-4"] #map-page #map-stage #route-stops {
+  background: transparent;
+}
+html[data-theme="theme-4"] #map-page #map-stage #route-stops a {
+  color: #d4cbb6;
+  text-shadow: 0 1px 1px #000;
+  text-decoration-color: #b7ad95;
+}
+html[data-theme="theme-4"] #map-page #map-stage #route-stops img {
+  filter: brightness(.76) saturate(.72);
+  transition: filter .18s ease;
+}
+html[data-theme="theme-4"] #map-page #map-stage #route-stops li:is(:hover, :focus-within) img {
+  filter: brightness(1) saturate(1);
+}
+html[data-theme="theme-4"] #map-page #map-stage #route-stops a:is(:hover, :focus-visible) {
+  color: #fff3d4;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-4"] #map-page #map-stage #route-stops img {
+    transition: none;
+  }
 }

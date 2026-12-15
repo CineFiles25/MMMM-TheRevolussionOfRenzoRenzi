@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <!-- River: original cabinet wear, not paper or newspaper texture.
+       Percentage anchors keep wear at the edges; fixed strokes do not stretch. -->
+  <defs>
+    <radialGradient id="water-mark">
+      <stop offset=".65" stop-color="#a59a74" stop-opacity="0"/>
+      <stop offset=".86" stop-color="#a59a74" stop-opacity=".04"/>
+      <stop offset=".94" stop-color="#a59a74" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#a59a74" stop-opacity="0"/>
+    </radialGradient>
+    <path id="rubbed-edge" d="M0 0h19m4 0h7m9 0h25M3 2h12m34 0h9"/>
+    <path id="fine-scratches" d="M0 0l2 19m4-12 1 9m-4 9 2 6m5-25-1 7"/>
+    <g id="corner-repair">
+      <path d="M0 0h7v35l-2 5H0Z" fill="#c8bea0" fill-opacity=".22"/>
+      <path d="M2 3v30m3-27v14" stroke="#ded5b4" stroke-opacity=".16"/>
+    </g>
+    <g id="pencil-note" fill="none" stroke="#bfc6aa" stroke-width=".65" opacity=".28">
+      <path d="M0 7q3-9 5-2t6-2q3-3 3 3t6-1m4-2q4-6 4 1t6-2m4 3q4-8 5-2t8-2"/>
+      <path d="M1 12q22-4 47-3" stroke-width=".4"/>
+    </g>
+  </defs>
+  <ellipse cx="96%" cy="79%" rx="33" ry="45" fill="url(#water-mark)"/>
+  <ellipse cx="4%" cy="34%" rx="20" ry="34" fill="url(#water-mark)" opacity=".6"/>
+  <g fill="none" stroke="#c6c8ad" stroke-width=".6" opacity=".26">
+    <use href="#rubbed-edge" x="8%" y="1%"/>
+    <use href="#rubbed-edge" x="65%" y="99%"/>
+    <use href="#fine-scratches" x="1%" y="62%"/>
+    <use href="#fine-scratches" x="98%" y="22%"/>
+  </g>
+  <use href="#corner-repair" x="98%" y="89%"/>
+  <use href="#pencil-note" x="5%" y="98%"/>
+  <g fill="#d5cfb1" opacity=".16">
+    <rect x="1%" y="8%" width="2" height="7" rx="1"/>
+    <rect x="99%" y="41%" width="1" height="5"/>
+  </g>
+</svg>

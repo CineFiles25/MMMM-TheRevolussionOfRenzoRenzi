@@ -1,0 +1,9 @@
+# Theme 5 map: quiet analogue television programme
+
+Only the decorative television-screen background of the Theme 5 map changes. `#map-stage::after` now layers `commedia-map-crt-programme.svg` over the existing family-room photograph. Both images have the same 1300×730 coordinate system and use `contain`, so the original CRT, furniture, layout and live map geometry are unchanged. The SVG clips all programme effects to the photographed curved glass. The map and interactive markers remain in their original layer above the room.
+
+Six existing authentic stills are embedded: Fantozzi billiards and tennis, Non ci resta che piangere letter-writing, Verdone family, Borotalco duet and Il bisbetico domato telephone scene. Original provenance remains in SOURCES.md. No AI film stills or video downloads are used.
+
+The self-contained SVG uses CSS keyframes for a 24-second sequence, changing stills every four seconds with a brief soft fade. Maximum image opacity is 0.30; restrained colour saturation and optical softness prevent the pictures from overpowering the map. Fine horizontal scanlines, low-opacity monochrome grain and a quiet glass vignette stay within the screen. Noise opacity is 0.045, without flashes or whole-page flickering. A reduced-motion media query stops both rotation and grain movement, showing the first still statically. No JavaScript, DOM or content edits are required.
+
+Validation: desktop and mobile screenshots retain map/room alignment and no horizontal overflow. A browser check observed the first still at 0.30 opacity, then the second at 0.30 after four seconds. Reduced motion resolves all animations to `none`. Sixteen map links remain present; activating the first with the keyboard opens its original item page. Protected-page comparison: 16 Home/About/item/other-theme cases, 2,442,240 computed properties, zero changes. Header, collection strip and sidebar are untouched.

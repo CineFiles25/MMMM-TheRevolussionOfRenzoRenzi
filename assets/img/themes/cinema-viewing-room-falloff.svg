@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <!-- River: illumination on the wall only. This never masks the map, window,
+       collection images or text. The perimeter recedes into the room's darkness. -->
+  <defs>
+    <radialGradient id="window-spill" cx="50%" cy="26%" r="78%">
+      <stop stop-color="#e1e5df" stop-opacity=".055"/>
+      <stop offset=".32" stop-color="#111d15" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#07110c" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#06100b" stop-opacity=".38"/>
+    </radialGradient>
+    <linearGradient id="lateral-shadow">
+      <stop stop-color="#06100b" stop-opacity=".9"/>
+      <stop offset=".025" stop-color="#06100b" stop-opacity=".42"/>
+      <stop offset=".095" stop-color="#06100b" stop-opacity="0"/>
+      <stop offset=".905" stop-color="#06100b" stop-opacity="0"/>
+      <stop offset=".975" stop-color="#06100b" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#06100b" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="upper-lower-shadow" x2="0" y2="1">
+      <stop stop-color="#06100b" stop-opacity=".88"/>
+      <stop offset=".035" stop-color="#06100b" stop-opacity=".3"/>
+      <stop offset=".12" stop-color="#06100b" stop-opacity="0"/>
+      <stop offset=".77" stop-color="#06100b" stop-opacity="0"/>
+      <stop offset=".94" stop-color="#06100b" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#06100b" stop-opacity=".9"/>
+    </linearGradient>
+  <linearGradient id="edge-alpha-x"><stop stop-color="black"/><stop offset=".07" stop-color="white"/><stop offset=".93" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+<linearGradient id="edge-alpha-y" x2="0" y2="1"><stop stop-color="black"/><stop offset=".065" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+<mask id="wall-alpha-x"><rect width="100%" height="100%" fill="url(#edge-alpha-x)"/></mask>
+<mask id="wall-alpha-y"><rect width="100%" height="100%" fill="url(#edge-alpha-y)"/></mask><radialGradient id="left-window-bounce" cx="5%" cy="28%" r="34%"><stop stop-color="#dce3db" stop-opacity=".065"/><stop offset=".4" stop-color="#c6d1c5" stop-opacity=".025"/><stop offset="1" stop-color="#c6d1c5" stop-opacity="0"/></radialGradient></defs>
+<g mask="url(#wall-alpha-x)"><g mask="url(#wall-alpha-y)">
+  <rect width="100%" height="100%" fill="url(#window-spill)"/>
+  <rect width="100%" height="100%" fill="url(#lateral-shadow)"/>
+  <rect width="100%" height="100%" fill="url(#upper-lower-shadow)"/>
+  <rect width="100%" height="100%" fill="url(#left-window-bounce)"/>
+</g></g></svg>

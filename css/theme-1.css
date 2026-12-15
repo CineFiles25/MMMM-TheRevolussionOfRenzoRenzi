@@ -2,6 +2,7 @@
    Baroque theatre: symmetry, gilded scrollwork, burgundy curtains and stage perspective.
    Presentation only; HTML, JavaScript, item data and map coordinates remain unchanged.
    Main techniques: local fonts, layered backgrounds, pseudo-elements, border images and responsive Grid. */
+/* Reading guide: docs/WORK-CSS-AND-VISUAL-DESIGN.md. Layout, materials, then responsive rules. */
 
 @font-face {
   font-family: "Theatre Cinzel";
@@ -491,7 +492,6 @@ button,
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background-color: #e4ca8e;
@@ -720,18 +720,16 @@ header nav {
 
 #map-page #map-stage {
   padding: 13px;
-  /* Original paper -> left ensemble -> right ensemble -> original veil -> original architecture.
-     Add only the two margin ensembles; preserve all existing layers and their settings. */
+  /* Paper, light veil and architecture cover the whole sheet.
+     Performer ensembles are placed on the independent map row below. */
   background-image:
     url("../assets/img/themes/baroque-laid-paper.svg"),
-    url("../assets/img/themes/baroque-map-stage-left.svg"),
-    url("../assets/img/themes/baroque-map-stage-right.svg"),
     linear-gradient(#fff7e6ed, #efe0bff2),
     url("../assets/img/themes/bibiena-stage-design.jpg");
-  background-size: 320px 320px, auto 56%, auto 56%, 100% 100%, cover;
+  background-size: 320px 320px, 100% 100%, cover;
   background-clip: padding-box;
-  background-position: left top, left 2% center, right 2% center, center, center;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: left top, center, center;
+  background-repeat: repeat, no-repeat, no-repeat;
   box-shadow: 0 5px 16px #14070c88, inset 0 0 24px #ba95522b;
 }
 
@@ -1120,4 +1118,14 @@ body .film-strip .film-strip-slide > img,
 body .film-strip .film-strip-caption {
   position: relative;
   z-index: 1;
+}
+
+/* River / keep the two opera ensembles beside the map, never behind collection rows. */
+html[data-theme="theme-1"] #map-page #map-stage::after {
+  content: "";
+  display: block;
+  padding: 0;
+  border: 0;
+  background: url("../assets/img/themes/baroque-map-stage-left.svg") left 2% center / auto 72% no-repeat,
+    url("../assets/img/themes/baroque-map-stage-right.svg") right 2% center / auto 72% no-repeat;
 }

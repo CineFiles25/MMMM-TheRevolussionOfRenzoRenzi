@@ -1,40 +1,70 @@
 # Six exhibition themes: current layer structure
 
-Background lists run from top to bottom. Keep image, size, position, repeat, origin and clip entries aligned; do not replace the complete list to change one photo.
+Updated 2026-12-15. This describes the current design, not retired design studies. Read [WORK-CSS-AND-VISUAL-DESIGN.md](WORK-CSS-AND-VISUAL-DESIGN.md) for a plain-language introduction. Sources and rights remain in [SOURCES.md](../assets/img/themes/SOURCES.md) and theme-specific source records.
+
+## Responsibilities
+
+- HTML contains the original text, links and controls. JavaScript controls themes, narratives, map targets, reading versions and collection behaviour.
+- The six theme stylesheets define period fonts, colours, materials and environments.
+- `theme-layout.css` loads afterward and adapts those designs to the current markup. Scoped theme rules override shared defaults where necessary.
+- CSS backgrounds paint the first layer above the following layers. Size, position and repeat lists follow the same order.
+- Decorative layers use `pointer-events: none`; live map targets, links and controls remain separate.
+- Responsive rules, feature-query fallbacks, focus states and reduced-motion rules are intentional.
+
+## Shared layout
+
+The map page has a main display zone, wrapping collection and secondary sidebar. The item page has media, text, reading-version controls and navigation. Home keeps the introduction, museum map, items, narratives and visitor instructions. About keeps Documentation, Disclaimer and Team. Environmental framing does not replace these functions.
 
 ## Theme 1: Baroque theatre
 
-Handmade-paper fibres -> pale veil -> Bibiena stage architecture. Gold frame and title ornaments remain. Map and sidebar room swatches share the warm-ink filter and 94% opacity; routes/markers remain clear. Alternating masks belong to collection joins only.
+Handmade paper, architectural stage imagery, warm ink and gold ornament frame the original map. Opera figures and masks are decorative. The Header uses theatrical materials. All pages retain their existing content and responsive layout.
 
-## Theme 2: romantic theatre and paper
+## Theme 2: nineteenth-century melodrama
 
-Map: historical costumes -> quill/ink -> paper fibres -> warm paper edge. Sidebar: binding -> printed paper -> page light; room cards add different figures and sketches. Collection: paper -> thin veil -> writing desk. Mobile retains the same layers.
+Paper, print typography and warm ivory colours connect the theatrical setting to readable text. Real photographed paper textures are distinct from authenticated historical documents. Theme choices retain their existing native controls and coded colour samples.
 
-## Theme 3: white telephones and neorealism (2026-11-15)
+## Theme 3: cinematic fantasy and social reality
 
-- Map shell has 11 layers: four pearl/scroll corner fittings -> original weathered paper -> ivory paper gradient -> four directional enamel profiles -> frame base coat.
-- Sidebar shell has the same structure; its two original paper layers are fine-line wallpaper and aged paper gradient. Paper uses padding-box; fittings and enamel use border-box.
-- Native rounded backgrounds replace border-image on map/sidebar. No clip-path cuts the inner frame. Catalogue and collection keep their separate ivory frame asset.
-- Independent pointer-transparent ::after contains eight static cinema-archive-print SVGs, later prints above earlier prints.
-- Two CSS opacity properties control two four-photo waves over TWO SECONDS. Left photographs ease from the left; right photographs ease from the right. Both waves fade in, slow down, settle and remain.
-- Cross-fade has an explicit unsupported-engine fallback. Reduced-motion cancels travel while preserving progressive fades.
-- The original clickable SVG stays above the photographs. cinema-map-cut-paper.svg shares its exact viewBox, contain alignment and room colours; the original bitmap is hidden visually, not deleted. Map scale is 1.035.
-- Reading top/bottom trim remains fixed at 24px; rain damage, rust, stitches and reading typography remain.
-- Collection retains repaired-paper texture -> dark veil -> three real film images. Header retains the original real-still PNG collage.
-- Old cinema-map-memory.svg and abandoned frame/map experiments are not runtime dependencies and are excluded from this release.
+### Home
 
-## Theme 4: Fellini and Renzi
+A large worn cinema poster sits behind rainy window glass. Dark edges, folds, water wear and quiet street reflections integrate it into the window. The authentic father and child remain part of the imagery. The current composition is `cinema-home-original-father-and-child-v17.svg`; foreground rain is separate. The map, text and collection remain live elements above the environment.
 
-Dark cinema surroundings and a warm map screen. The screen uses twelve dedicated real stills, 1.0-1.8 seconds per shot, 15.4-second loop, subdued contrast and central light. Map exposure and slight gate weave retain real clickable markers. Grain: screen 28%, header/collection 12%, sidebar 3.5%. No full-window grain/dust; body::after is a vignette. Collection retains the premiere image. Reduced-motion uses a static screen.
+### Map
 
-## Theme 5: pastel comedy
+The left side uses the worn shelter environment: peeling grey-green plaster, utilitarian timber, bed, garments, washstand and tracked wooden flooring. Everyday objects remain behind the collection rather than in a separate layout row. The optical viewfinder, original map, windowsill and sill camera are preserved. The right side retains the refined bourgeois salon, telephone, decorative wall and wooden panelling.
 
-Map: cast/symbols -> telephone -> coffee -> yellow light -> pink light. Independent ::after cycles six real comedy stills around the edges, 12 seconds total. Existing cast reactions, receiver movement, steam and entry laugh remain. Map/header/sidebar/collection behaviour unchanged.
+The continuous left wall uses `cinema-shelter-sharp-plaster-v3.png`. The lower room is `cinema-shelter-tracked-floor-room-v7.svg`. The optical film layer is separate from the clickable map. Reduced-motion styling retains a stable film image.
 
-## Theme 6: virtual cinema
+### About
 
-Stage: cyan light -> violet light -> spatial grid -> three subdued VR entry scenes, 21-second dissolve. Holographic map shares the original viewBox; pale gold/mint/ice blue match room legends. Peripheral fireflies and subtle floating remain; no meteors or scanline. Header, sidebar footer and collection scenery retained. Reduced-motion shows static scenes.
+Two different halves cover the full scrolling environment: worn plaster and utilitarian timber on the left, patterned villa wallpaper and finished walnut on the right. Their wall/floor datums align. The active background is `cinema-about-two-worlds-wall-v3.svg`; subtle mortar and fitted-timber joins are part of that artwork.
+
+Four archival photographs appear as slightly uneven posters in `cinema-about-historical-posters-v1.svg`. They are different historical scenes, not one documentary street. Small photographed-paper notices carry the original text. The footer has no opaque panel and uses bright ivory text so the floor remains visible. Photograph identities, dates, adaptations and rights are in `cinema-about-historical-posters-v1-sources.md`.
+
+## Theme 4: Fellini and analogue projection
+
+The map is the brightest surface in a dark cinema environment. Film frames, projection grain and modest movement sit below the live map. The collection and reading text stay readable. Header controls use the projection vocabulary. About retains its end-credit presentation. Reduced-motion rules stop nonessential movement.
+
+## Theme 5: popular comedy and commercial television
+
+Home is an urban shop-window and cinema-newsstand environment. Glazing and subtle city reflections are primary; magazines, authentic film graphics and display racks organise the content. The CRT, map, carousel, narratives and guide remain functional. Small period-design accents do not become the main architecture.
+
+The map page retains the domestic television display on the left and neighbourhood cafe on the right, with walnut, tobacco brown, mustard and olive materials. The live map sits above the CRT imagery. About retains its television studio environment. The shared Header uses cinema signage and letter boards. Theme 5's choice colour is mustard, not the retired pink.
+
+## Theme 6: future memory
+
+The current palette is black, white, graphite, silver and transparent optical materials. Cyan/violet descriptions in older review entries refer to retired directions.
+
+- Home is a continuous unfinished virtual environment: architectural mesh, point cloud, limited resolved scenery and a distant light. Thin optical surfaces hold information without bulky projection equipment.
+- The map page is a memory archive. Planar and slightly varied storage media hold historical documents on the left; a more strongly curved observation surface holds quiet monochrome historical images on the right. The map and collection retain their original interactions.
+- About uses suspended, curved anti-gravity architecture and one broad optical reading surface, rather than extensive storage-plate arrays.
+- The shared Header has no photographic collage. Navigation and Change Theme use `future-header-vr-lens-v1.svg`, a continuous curved visor with subtle lens divisions and a shallow bridge. The links and select remain the original controls. Theme 6's choice colour is silver-grey.
 
 ## Maintenance
 
-Decorative layers never intercept pointer input. Existing JS owns theme persistence, route logic and collection scrolling. This release does not edit HTML/JS/data. Teammate commit da70003 (content-page header hidden) has already been integrated and is preserved. See CSS-REVIEW.md for validation.
+- Change only the intended page and theme selector scope.
+- Edit complete background lists carefully; a shorthand may reset size, repeat and position.
+- Do not age the entire page with body opacity or a global filter: that also weakens text and controls.
+- Preserve source attribution and distinguish generated scenery from historical photographs.
+- Do not delete archived visual studies or approved originals merely because a different export is active.
+- Validation details are in [CSS-REVIEW.md](CSS-REVIEW.md).

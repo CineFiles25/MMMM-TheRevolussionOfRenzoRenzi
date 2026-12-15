@@ -1,7 +1,8 @@
 /* THEME 03 / TELEFONI BIANCHI + NEOREALISMO
-   A black-and-white cinema album: photographic borders, cream paper, deep green and restrained brick red.
+   A grey-green bourgeois villa with authentic cinema imagery and a mechanical optical viewfinder.
    Presentation only; data, routes, HTML and JavaScript retain their behaviour.
-   Reading order: fonts, header, Grid map, frames, tickets, items, responsive rules. */
+   Reading order: base typography/header, reading and item styles, compatibility rules, optical room, Home/About. */
+/* Reading guide: docs/WORK-CSS-AND-VISUAL-DESIGN.md. Layout, materials, then responsive rules. */
 
 /* 1. Local fonts and licences live in assets/fonts; no remote font service is required.
    Bodoni provides large headings; Barlow Condensed provides cinema-poster and section lettering. */
@@ -196,14 +197,13 @@ body #map-page {
   padding: 20px 26px 22px;
 }
 
-/* 4. Album pages share paper colours, fine borders and spacing. */
+/* 4. Base panel geometry. The optical-room material rules below supply current map surfaces. */
 
 #map-page #map-stage {
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border: 1px solid #b8b3a3;
 }
 
 #map-stage::before {
@@ -216,8 +216,7 @@ body #map-page {
   font-family: "Cinema Condensed", Arial, sans-serif;
 }
 
-/* River: original plan silhouette, with narrow irregular paper remnants.
-   Transparent outside the cut edge; original live markers and routes remain above it. */
+/* The original SVG map retains its scale and clickable coordinates. */
 
 #map-stage #map-svg {
   flex: 1;
@@ -229,24 +228,10 @@ body #map-page {
   padding: 0;
   box-sizing: border-box;
   border: 0;
-  background-image: url("../assets/img/themes/cinema-map-cut-paper.svg");
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  mix-blend-mode: normal;
   transform: rotate(-.8deg) scale(1.035);
 }
 
-#map-stage #map-svg > image {
-  opacity: 0;
-}
-
-/* Cut-paper rendering uses the exact original viewBox; markers remain interactive. */
-
-/* The father-and-son image echoes the header's human relationships without repeating its photograph. */
-
-/* Three film stills fill the strip: three 33.34% background layers occupy left, centre and right.
-   A low dark gradient helps the caption remain readable. */
+/* Base typography for the optical map surface. */
 
 #map-stage::after {
   align-items: flex-end;
@@ -265,7 +250,6 @@ body #map-page {
   max-width: none;
   min-width: 0;
   min-height: 0;
-  border: 1px solid #b8b3a3;
   border-top: 4px solid #942f27;
   overflow-y: auto;
   overflow-wrap: break-word;
@@ -274,15 +258,11 @@ body #map-page {
 #map-page #map-side h1 {
   margin: 0 0 18px;
   color: #213a30;
-  text-transform: uppercase;
 }
 
 #map-page #map-side h2 {
   margin: 23px 0 12px;
-  font-family: "Cinema Condensed", Impact, sans-serif;
   font-size: 30px;
-  font-weight: 600;
-  line-height: 1.1;
 }
 
 #map-page #itinerary-choice {
@@ -347,12 +327,6 @@ input[type="radio"] {
 
 /* Film-title headings and serif paragraphs recreate the hierarchy of cinema publicity. */
 
-#map-page #map-side h3 {
-  font-family: "Cinema Condensed", Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .6px;
-}
-
 #map-page #map-side li a {
   font-family: "Cinema Bodoni", Georgia, serif;
   font-weight: 400;
@@ -411,7 +385,6 @@ input[type="radio"] {
   max-width: 1100px;
   margin: 0 auto;
   padding: 30px;
-  border: 1px solid #b9a783;
   border-top: 6px solid #213a30;
   background-color: #f5eedf;
   overflow: auto;
@@ -488,7 +461,6 @@ button,
   font-size: 16px;
   cursor: pointer;
 }
-
 
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
@@ -761,14 +733,9 @@ body > header::before {
   #map-stage::after {
     flex-basis: 65px;
     margin-top: 4px;
-    padding: 4px;
     border-width: 3px;
     font-size: 8px;
     letter-spacing: 0;
-  }
-
-  #map-page #map-side h1 {
-    margin-bottom: 14px;
   }
 
   #item-main {
@@ -919,8 +886,7 @@ header nav {
 /* River: shared map layout, with an Art Deco cinema programme for theme 3.
    Existing HTML, route order and links are unchanged. */
 
-/* River: animate static archive prints in the document, not inside a cached SVG.
-   Each print opens and settles once; the final eight-print desk remains in place. */
+/* Pointer-transparent optical artwork sits behind the original live map. */
 
 #map-page #map-stage {
   position: relative;
@@ -940,29 +906,7 @@ header nav {
   flex: none;
   width: auto;
   height: auto;
-  background-color: transparent;
-  background-image:
-    url("../assets/img/themes/cinema-archive-print-08.svg"),
-    url("../assets/img/themes/cinema-archive-print-07.svg"),
-    url("../assets/img/themes/cinema-archive-print-06.svg"),
-    url("../assets/img/themes/cinema-archive-print-05.svg"),
-    url("../assets/img/themes/cinema-archive-print-04.svg"),
-    url("../assets/img/themes/cinema-archive-print-03.svg"),
-    url("../assets/img/themes/cinema-archive-print-02.svg"),
-    url("../assets/img/themes/cinema-archive-print-01.svg");
-  background-size:
-    0% 0%,
-    0% 0%,
-    0% 0%,
-    0% 0%,
-    0% 0%,
-    0% 0%,
-    0% 0%,
-    0% 0%;
-  background-position: center;
-  background-repeat: no-repeat;
   pointer-events: none;
-  animation: cinema-archive-build 2s linear both;
 }
 
 #map-stage::before,
@@ -980,10 +924,6 @@ header nav {
   padding: 20px;
 }
 
-#map-page #map-side h1 {
-  line-height: 1.05;
-}
-
 #map-side #route-info,
 #map-side .room-section {
   margin: 22px 0;
@@ -997,11 +937,6 @@ header nav {
   margin: 0 0 14px;
   font-size: 29px;
   line-height: 1.2;
-}
-
-#map-side #route-description {
-  font-size: 16px;
-  line-height: 1.75;
 }
 
 #map-page #itinerary-choice label,
@@ -1064,17 +999,11 @@ header nav {
   padding-bottom: 12px;
   border-bottom: 3px double #d9ded2;
   font-size: 22px;
-  line-height: 1.3;
 }
 
 #map-side .room-section > p:not(.room-intro):first-of-type {
   font-weight: 700;
   font-style: italic;
-}
-
-#map-side .room-section p {
-  font-size: 15px;
-  line-height: 1.75;
 }
 
 #map-side .room-section ul {
@@ -1268,10 +1197,7 @@ body .film-strip .film-strip-caption {
   padding: 12px 5px;
   margin-bottom: 18px;
   border-bottom: 4px double #bcc9be;
-  font-family: "Cinema Bodoni", Georgia, serif;
   font-size: 32px;
-  font-weight: 700;
-  letter-spacing: .5px;
 }
 
 #map-side #route-info {
@@ -1395,7 +1321,6 @@ body .film-strip .film-strip-caption {
 
 @media (max-width: 700px) {
   #map-page #map-stage {
-    border-width: 15px;
     padding: 5px;
   }
 
@@ -1407,15 +1332,8 @@ body .film-strip .film-strip-caption {
 /* Layered backgrounds: map, sidebar, reading page and collection. Lists run from top to bottom.
    When replacing one image, retain the paper, ink and edge layers in the same list. */
 
-/* Theme 3 background layers, from top to bottom.
-   Map: weathered paper and ivory colour. Sidebar: fine rules and aged paper.
-   Collection: repaired texture, reading veil and three historical stills.
-   Size, position and repeat lists correspond to the image layers. */
-
-#map-page #map-stage {
-  background-color: #eee9d9;
-  /* River: paper desk base; photo prints live on the independent ::after layer. */
-}
+/* Base reading and collection materials. Final room and page-scoped surfaces
+   appear below; keep background list entries aligned when editing one layer. */
 
 #map-page #map-side {
   background-color: #e4dfd0;
@@ -1524,17 +1442,8 @@ html[data-theme="theme-3"] #map-page #map-side {
 /* River / period publicity: dramatic poster headings and readable Bodoni prose.
    Keep Exhibition Map, masthead typography, all paper textures and repairs unchanged. */
 
-#map-side #route-info h2,
-#map-side .room-section h3 {
-  font-family: "Cinema Bodoni", Georgia, serif;
-  font-weight: 600;
-  letter-spacing: .1px;
-  text-transform: none;
-}
-
 #map-side #route-info h2 {
   font-size: 25px;
-  line-height: 1.25;
 }
 
 #map-side #route-description,
@@ -1556,12 +1465,6 @@ html[data-theme="theme-3"] #map-page #map-side {
   line-height: 1.75;
 }
 
-#item-info #item-text h2,
-#item-info #item-text h3 {
-  font-family: "Cinema Bodoni", Georgia, serif;
-  font-weight: 600;
-}
-
 @media (max-width: 700px) {
   #map-stage #map-svg {
     width: 94%;
@@ -1570,421 +1473,69 @@ html[data-theme="theme-3"] #map-page #map-side {
   }
 }
 
-/* Archive visibility is independent of legacy decorative-strip breakpoints. */
+/* Keep the optical surface visible at the legacy decorative-strip breakpoints. */
 
 #map-page #map-stage::after {
   display: block;
 }
 
-@keyframes cinema-archive-build {
-  0% {
-    --archive-a: 0;
-    --archive-b: 0;
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-    background-position:
-      calc(50% - 28px) 0px,
-      calc(50% + 28px) 0px,
-      calc(50% - 28px) 0px,
-      calc(50% - 28px) 0px,
-      calc(50% + 28px) 0px,
-      calc(50% - 28px) 0px,
-      calc(50% + 28px) 0px,
-      calc(50% - 28px) 0px;
-    animation-timing-function: cubic-bezier(.16,1,.3,1);
-  }
-
-  50% {
-    --archive-a: 1;
-    --archive-b: 0;
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-    background-position:
-      calc(50% - 28px) 0px,
-      calc(50% + 28px) 0px,
-      calc(50% - 28px) 0px,
-      calc(50% - 28px) 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px;
-    animation-timing-function: cubic-bezier(.16,1,.3,1);
-  }
-
-  100% {
-    --archive-a: 1;
-    --archive-b: 1;
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-    background-position:
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px;
-  }
+/* The surrounding villa wall is decorative; it contributes no layout geometry. */
+html[data-theme="theme-3"] body:has(> #map-page) {
+  background-color: #06100b;
+  background-image: radial-gradient(ellipse at 1% 40%, #d9e1d706 0%, #d9e1d700 32%),
+    radial-gradient(ellipse at 34% 43%, #dce4e018 0%, #aebcb008 20%, #07120d70 60%, #030806c9 100%),
+    url("../assets/img/themes/cinema-salon-ambient-surround.svg?v=20261210-scroll-coherent-room");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
 }
-
-@media (prefers-reduced-motion:reduce) {
-  #map-page #map-stage::after {
-    animation: cinema-archive-build-soft 2s linear both;
-  }
-}
-
-@keyframes cinema-archive-build-soft {
-  0% {
-    --archive-a: 0;
-    --archive-b: 0;
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-    background-position:
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px;
-  }
-
-  50% {
-    --archive-a: 1;
-    --archive-b: 0;
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-    background-position:
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px;
-  }
-
-  100% {
-    --archive-a: 1;
-    --archive-b: 1;
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-    background-position:
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px,
-      center 0px;
-  }
-}
-
-/* River: native rounded paint shell; no clipping of the inner frame or fittings.
-   Original paper layers stay intact, with a small enamel scroll fitting at each corner. */
-
+/* River / dark integrated viewing furniture. Keep existing border widths, padding,
+   layout; wear belongs to rubbed lacquer and an archive viewing cabinet. */
 #map-page #map-stage {
   border-image: none;
   border-color: transparent;
-  border-radius: 32px;
+  border-radius: 4px;
   clip-path: none;
+  background-color: transparent;
   background-image:
-    url("../assets/img/themes/cinema-enamel-corner-tl.svg"),
-    url("../assets/img/themes/cinema-enamel-corner-tr.svg"),
-    url("../assets/img/themes/cinema-enamel-corner-br.svg"),
-    url("../assets/img/themes/cinema-enamel-corner-bl.svg"),
-    url("../assets/img/themes/cinema-weathered-paper.svg"),
-    radial-gradient(ellipse at top left, #fffaf0, #e6dfce),
-    linear-gradient(to bottom, #928875 0%, #d6cdbb 8%, #fffdf5 18%, #ffffff 25%, #f7efdd 40%, #e1d5bc 68%, #fffdf0 83%, #b8aa90 100%),
-    linear-gradient(to right, #928875 0%, #d6cdbb 8%, #fffdf5 18%, #ffffff 25%, #f7efdd 40%, #e1d5bc 68%, #fffdf0 83%, #b8aa90 100%),
-    linear-gradient(to left, #928875 0%, #d6cdbb 8%, #fffdf5 18%, #ffffff 25%, #f7efdd 40%, #e1d5bc 68%, #fffdf0 83%, #b8aa90 100%),
-    linear-gradient(to top, #928875 0%, #d6cdbb 8%, #fffdf5 18%, #ffffff 25%, #f7efdd 40%, #e1d5bc 68%, #fffdf0 83%, #b8aa90 100%),
-    linear-gradient(#fffaf0, #e6d9be);
-  background-size:
-    28px 28px,
-    28px 28px,
-    28px 28px,
-    28px 28px,
-    100% 100%,
-    100% 100%,
-    100% 23px,
-    23px 100%,
-    23px 100%,
-    100% 23px,
-    100% 100%;
-  background-position:
-    left top,
-    right top,
-    right bottom,
-    left bottom,
-    center,
-    center,
-    center top,
-    left center,
-    right center,
-    center bottom,
-    center;
-  background-repeat:
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat;
-  background-origin:
-    border-box,
-    border-box,
-    border-box,
-    border-box,
-    padding-box,
-    padding-box,
-    border-box,
-    border-box,
-    border-box,
-    border-box,
-    border-box;
-  background-clip:
-    border-box,
-    border-box,
-    border-box,
-    border-box,
-    padding-box,
-    padding-box,
-    border-box,
-    border-box,
-    border-box,
-    border-box,
-    border-box;
-  box-shadow: 0 4px 12px #30271929, inset 0 1px 0 #fffdf2, inset 0 -1px 0 #a99c83;
+    url("../assets/img/themes/cinema-viewing-room-falloff.svg?v=20261210-readable-walnut-low-bounce"),
+    url("../assets/img/themes/cinema-cabinet-patina.svg"),
+    url("../assets/img/themes/cinema-viewing-room-wall.svg?v=20261210-readable-walnut-feather");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-origin: border-box, padding-box, border-box;
+  background-clip: border-box, padding-box, border-box;
+  background-blend-mode: normal, normal, normal;
+  box-shadow: none;
 }
-
 #map-page #map-side {
   border-image: none;
   border-color: transparent;
-  border-radius: 23px;
+  border-radius: 4px;
   clip-path: none;
   background-image:
-    url("../assets/img/themes/cinema-enamel-corner-tl.svg"),
-    url("../assets/img/themes/cinema-enamel-corner-tr.svg"),
-    url("../assets/img/themes/cinema-enamel-corner-br.svg"),
-    url("../assets/img/themes/cinema-enamel-corner-bl.svg"),
-    linear-gradient(90deg, #b59b6626 1px, transparent 1px),
-    linear-gradient(#faf6e9, #e4dfd0 45%, #d1c7b3),
-    linear-gradient(to bottom, #928875 0%, #d6cdbb 8%, #fffdf5 18%, #ffffff 25%, #f7efdd 40%, #e1d5bc 68%, #fffdf0 83%, #b8aa90 100%),
-    linear-gradient(to right, #928875 0%, #d6cdbb 8%, #fffdf5 18%, #ffffff 25%, #f7efdd 40%, #e1d5bc 68%, #fffdf0 83%, #b8aa90 100%),
-    linear-gradient(to left, #928875 0%, #d6cdbb 8%, #fffdf5 18%, #ffffff 25%, #f7efdd 40%, #e1d5bc 68%, #fffdf0 83%, #b8aa90 100%),
-    linear-gradient(to top, #928875 0%, #d6cdbb 8%, #fffdf5 18%, #ffffff 25%, #f7efdd 40%, #e1d5bc 68%, #fffdf0 83%, #b8aa90 100%),
-    linear-gradient(#fffaf0, #e6d9be);
-  background-size:
-    28px 28px,
-    28px 28px,
-    28px 28px,
-    28px 28px,
-    9px 100%,
-    100% 100%,
-    100% 10px,
-    10px 100%,
-    10px 100%,
-    100% 10px,
-    100% 100%;
-  background-position:
-    left top,
-    right top,
-    right bottom,
-    left bottom,
-    left top,
-    center,
-    center top,
-    left center,
-    right center,
-    center bottom,
-    center;
-  background-repeat:
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat;
-  background-origin:
-    border-box,
-    border-box,
-    border-box,
-    border-box,
-    padding-box,
-    padding-box,
-    border-box,
-    border-box,
-    border-box,
-    border-box,
-    border-box;
-  background-clip:
-    border-box,
-    border-box,
-    border-box,
-    border-box,
-    padding-box,
-    padding-box,
-    border-box,
-    border-box,
-    border-box,
-    border-box,
-    border-box;
-  box-shadow: 0 4px 12px #30271929, inset 0 1px 0 #fffdf2, inset 0 -1px 0 #a99c83;
+    radial-gradient(ellipse at 0% 37%, #dce0db08 0%, #07110e55 35%, #020805b0 100%),
+    url("../assets/img/themes/cinema-cabinet-patina.svg"),
+    url("../assets/img/themes/cinema-salon-interior-wall.svg?v=20261210-silk-walnut-floor"),
+    linear-gradient(#2d3e33, #25352c),
+    linear-gradient(#1b251c00, #1b251c00);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-origin: border-box, padding-box, border-box, padding-box, border-box;
+  background-clip: border-box, padding-box, border-box, padding-box, border-box;
+  background-blend-mode: normal, normal, normal, normal, normal;
+  box-shadow: none;
 }
-
 @media (max-width:700px) {
   #map-page #map-stage {
     border-width: 23px;
-    border-radius: 27px;
+    border-radius: 22px;
   }
 
   #map-page #map-side {
-    border-radius: 23px;
-  }
-}
-
-@property --archive-a {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --archive-b {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@supports (background-image: -webkit-cross-fade(url("a"), url("b"), .5)) {
-  #map-page #map-stage::after {
-    background-image:
-      -webkit-cross-fade(url("../assets/img/themes/cinema-archive-print-08.svg"), url("../assets/img/themes/cinema-transparent.svg"), calc(1 - var(--archive-b))),
-      -webkit-cross-fade(url("../assets/img/themes/cinema-archive-print-07.svg"), url("../assets/img/themes/cinema-transparent.svg"), calc(1 - var(--archive-b))),
-      -webkit-cross-fade(url("../assets/img/themes/cinema-archive-print-06.svg"), url("../assets/img/themes/cinema-transparent.svg"), calc(1 - var(--archive-b))),
-      -webkit-cross-fade(url("../assets/img/themes/cinema-archive-print-05.svg"), url("../assets/img/themes/cinema-transparent.svg"), calc(1 - var(--archive-b))),
-      -webkit-cross-fade(url("../assets/img/themes/cinema-archive-print-04.svg"), url("../assets/img/themes/cinema-transparent.svg"), calc(1 - var(--archive-a))),
-      -webkit-cross-fade(url("../assets/img/themes/cinema-archive-print-03.svg"), url("../assets/img/themes/cinema-transparent.svg"), calc(1 - var(--archive-a))),
-      -webkit-cross-fade(url("../assets/img/themes/cinema-archive-print-02.svg"), url("../assets/img/themes/cinema-transparent.svg"), calc(1 - var(--archive-a))),
-      -webkit-cross-fade(url("../assets/img/themes/cinema-archive-print-01.svg"), url("../assets/img/themes/cinema-transparent.svg"), calc(1 - var(--archive-a)));
-  }
-}
-
-/* Fallback for engines without image cross-fade: preserve the two-wave reveal. */
-
-@supports not (background-image: -webkit-cross-fade(url("a"), url("b"), .5)) {
-  #map-page #map-stage::after {
-    animation: cinema-archive-fallback 2s ease-out both;
-  }
-}
-
-@keyframes cinema-archive-fallback {
-  0% {
-    opacity: 0;
-    background-size:
-      0% 0%,
-      0% 0%,
-      0% 0%,
-      0% 0%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-  }
-
-  49.9% {
-    opacity: 1;
-    background-size:
-      0% 0%,
-      0% 0%,
-      0% 0%,
-      0% 0%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-  }
-
-  50% {
-    opacity: .82;
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
-  }
-
-  100% {
-    opacity: 1;
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      100% 100%;
+    border-radius: 22px;
   }
 }
 
@@ -2013,4 +1564,647 @@ body {
 #item-info p {
   font-weight: 400;
   line-height: 1.75;
+}
+/* River / Theme 3 optical eyepiece: matte peripheral shade, ground-glass image
+   and etched framing guides. No sizing, spacing or grid overrides are applied here.
+   This is an optical-finder interpretation, not a particular camera replica. */
+html[data-theme="theme-3"] #map-page #map-stage::after {
+  --cinema-sill-layer: url("../assets/img/themes/cinema-sill-camera-placement.svg?v=20261210-subdued-camera#sill-object");
+  background-image:
+    url("../assets/img/themes/cinema-optical-viewfinder.svg?v=20261210-clear-optical-field"),
+    radial-gradient(ellipse at center, #e5e7e4b3 12%, #abb3ae42 55%, #1d2925a6 100%),
+    url("../assets/img/themes/cinema-finder-two-worlds.svg?v=20261210-portal-clarity");
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #24342a;
+  border: 0;
+  /* The real window reveal is painted outside the live grid row. The original
+     enamel body remains inside the optical SVG; neither changes layout geometry. */
+  border-image-source: url("../assets/img/themes/cinema-window-recess-balanced.svg?v=20261210-wall-led-frame-exposure");
+  border-image-slice: 16% 12.5% 20% 12.5%;
+  border-image-width: 28px;
+  border-image-outset: 28px;
+  border-image-repeat: stretch;
+  border-radius: 18px;
+  /* The outer casing contacts the wall; only the inner optical recess stays shaded. */
+  box-shadow: inset 0 2px 6px #07140db3;
+  box-sizing: border-box;
+  filter: brightness(1.09) contrast(1.04) var(--cinema-sill-layer);
+  opacity: 1;
+  /* Only the third background (the stills) moves; glass and live markers stay fixed. */
+  animation: cinema-finder-focus 1.4s ease-out both,
+    cinema-street-handheld 4.6s ease-in-out 1.4s infinite;
+}
+html[data-theme="theme-3"] #map-page #map-stage #map-svg {
+  background: none;
+  mix-blend-mode: multiply;
+  filter: none;
+}
+html[data-theme="theme-3"] #map-page #map-stage #map-svg > image {
+  opacity: .9;
+  mix-blend-mode: multiply;
+  filter: grayscale(.85) contrast(1.05);
+}
+@keyframes cinema-finder-focus {
+  from { filter: blur(1.5px) brightness(.9) contrast(1.02) var(--cinema-sill-layer); opacity: .65; }
+  to { filter: blur(0) brightness(1.09) contrast(1.04) var(--cinema-sill-layer); opacity: 1; }
+}
+@keyframes cinema-street-handheld {
+  0%, 100% { background-position: center, center, center; }
+  14% { background-position: center, center, calc(50% + 2px) calc(50% - 1px); }
+  29% { background-position: center, center, calc(50% - 1px) calc(50% + 2px); }
+  43% { background-position: center, center, calc(50% + 1px) calc(50% + 1px); }
+  61% { background-position: center, center, calc(50% - 2px) calc(50% - 1px); }
+  78% { background-position: center, center, calc(50% + 1px) calc(50% - 2px); }
+  90% { background-position: center, center, center; }
+}
+/* A secondary optical window: retain its real image and exact box dimensions. */
+/* Scoped reading palette: header and other themes retain their own variables. */
+html[data-theme="theme-3"] #map-page {
+  --layout-surface: #293b30;
+  --layout-ink: #e2e6d5;
+  --layout-accent: #9caa90;
+  color: #e2e6d5;
+}
+html[data-theme="theme-3"] #map-page #map-side :is(h1, h2, h3, p, a, legend, label, li),
+html[data-theme="theme-3"] #map-page #map-stage ol#route-stops a {
+  color: #e2e6d5;
+  text-shadow: none;
+}
+html[data-theme="theme-3"] #map-page #map-stage::before,
+html[data-theme="theme-3"] #map-page #map-side::before,
+html[data-theme="theme-3"] #map-page #map-side h1 {
+  color: #d3dac6;
+  border-color: #9ba98b40;
+  text-shadow: none;
+}
+html[data-theme="theme-3"] #map-page #map-side :is(#route-info, .room-section, .room-transition) {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: #e2e6d5;
+}
+html[data-theme="theme-3"] #map-page #map-side :is(#route-info, .room-section)::before {
+  background-image: url("../assets/img/themes/cinema-cabinet-patina.svg");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .55;
+}
+/* Wall notices occupy only the unused space beneath the closed sidebar's image.
+   Opening either reading panel restores the plain wall; mobile has no spare area.
+   Furniture silhouettes share this spare area, in front of the real wall traces.
+   All original background layers retain their order and geometry. */
+@media (min-width: 901px) {
+  html[data-theme="theme-3"] #map-page #map-side:not(:has(.tab-input:checked)) {
+    background-image:
+      radial-gradient(ellipse at 0% 37%, #dce0db08 0%, #07110e55 35%, #020805b0 100%),
+      url("../assets/img/themes/cinema-villa-room-objects.svg?v=20261210-chair-floor-contact"),
+      url("../assets/img/themes/cinema-villa-wall-notices.svg?v=20261210-horizontal-papers"),
+      url("../assets/img/themes/cinema-cabinet-patina.svg"),
+      url("../assets/img/themes/cinema-salon-interior-wall.svg?v=20261210-silk-walnut-floor"),
+      linear-gradient(#2d3e33, #25352c),
+      linear-gradient(#1b251c00, #1b251c00);
+    background-size: 100% 100%, calc(100% - 34px) auto, calc(100% - 34px) auto,
+      100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: center, center bottom 24px, center bottom 310px, center, center, center, center;
+    background-repeat: no-repeat;
+    background-origin: border-box, padding-box, padding-box, padding-box, border-box, padding-box, border-box;
+    background-clip: border-box, padding-box, padding-box, padding-box, border-box, padding-box, border-box;
+    background-blend-mode: normal, normal, normal, normal, normal, normal, normal;
+  }
+}
+/* A small repaired index sleeve replaces the conspicuous stitched poster patch. */
+html[data-theme="theme-3"] #map-page #map-side .room-section:nth-of-type(even)::after {
+  border-color: transparent;
+  background: linear-gradient(110deg, #b9b39430, #d2ccb13d, #ada98a20);
+  box-shadow: inset 0 1px 0 #e2ddbd24;
+  transform: rotate(-2deg);
+  opacity: .7;
+}
+html[data-theme="theme-3"] #map-page #map-side :is(#itinerary-choice, #room-choice) label {
+  background-color: #304337;
+  border-color: #8e9f7d66;
+  color: #e2e6d5;
+}
+html[data-theme="theme-3"] #map-page #map-side :is(#itinerary-choice, #room-choice) label:has(input:checked) {
+  background-color: #43563e;
+  border-color: #c1ccab;
+}
+html[data-theme="theme-3"] #map-page #map-side :is(#itinerary-choice, #room-choice) label:hover {
+  background-color: #3a5040;
+}
+html[data-theme="theme-3"] #map-page #map-side a:hover,
+html[data-theme="theme-3"] #map-page #map-stage ol#route-stops a:hover {
+  color: #fff7da;
+  text-decoration: underline;
+}
+html[data-theme="theme-3"] #map-page :is(a, input, label):focus-visible {
+  outline-color: #dddcc0;
+}
+html[data-theme="theme-3"] #map-page #map-side::after {
+  border-color: #35493a;
+  border-radius: 13px;
+  outline-color: #a4ae98;
+  box-shadow: inset 0 0 16px #172b2566, 0 1px 0 #b7c1a540;
+  background-image:
+    url("../assets/img/themes/cinema-photo-mount.svg?v=20261210-no-caption"),
+    linear-gradient(0deg, #101815e6, transparent 65%),
+    url("../assets/img/themes/roma-street-still.jpg");
+  background-size: 100% 100%, cover, cover;
+}
+/* Sparse mounts suggest filed photographs, without enclosing the collection. */
+html[data-theme="theme-3"] #map-page #map-stage ol#route-stops li:nth-child(4n+2)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: calc(50% - 13px);
+  top: 2px;
+  width: 26px;
+  height: 7px;
+  background: linear-gradient(100deg, #c6bea14d, #e0d7b85c, #b4b09540);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+/* Existing sidebar controls become shallow mechanical selectors, not new props. */
+html[data-theme="theme-3"] #map-page #map-side .map-tab > label {
+  position: relative;
+  border-color: #5b6b56 !important;
+  border-radius: 5px;
+  color: #f5f2df;
+  background: linear-gradient(#3f5141, #2b3d30);
+  box-shadow: inset 0 1px 0 #c6ccab44, inset 0 -1px 0 #15251c;
+}
+html[data-theme="theme-3"] #map-page #map-side .map-tab > label::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #8b9879;
+  box-shadow: 0 0 0 1px #17291d;
+  pointer-events: none;
+}
+html[data-theme="theme-3"] #map-page #map-side .map-tab > label:hover {
+  background: linear-gradient(#4b5e49, #354937);
+}
+html[data-theme="theme-3"] #map-page #map-side .map-tab:has(> input:checked) > label {
+  box-shadow: inset 0 2px 3px #15251c99, inset 0 -2px 0 #bcc6a5;
+}
+html[data-theme="theme-3"] #map-page #map-side .map-tab:has(> input:checked) > label::before {
+  background: #e4e6bc;
+}
+html[data-theme="theme-3"] #map-page #map-side .map-tab:has(> input:focus-visible) > label {
+  outline: 2px solid #942f27;
+  outline-offset: 3px;
+}
+/* Pointer approach or keyboard focus briefly refocuses the photographic layer.
+   No click interception or delayed navigation; the live map never blurs. */
+html[data-theme="theme-3"] #map-page #map-stage:has(#markers .marker:hover, #markers .marker:focus)::after {
+  animation: cinema-node-refocus .35s ease-out both,
+    cinema-street-handheld 4.6s ease-in-out infinite;
+}
+@keyframes cinema-node-refocus {
+  from { filter: blur(.5px) brightness(1.08) contrast(1.02) var(--cinema-sill-layer); }
+  to { filter: blur(0) brightness(1.11) contrast(1.06) var(--cinema-sill-layer); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="theme-3"] #map-page #map-stage::after,
+  html[data-theme="theme-3"] #map-page #map-stage:has(#markers .marker:hover, #markers .marker:focus)::after {
+    animation: none;
+    /* A static first pair also handles live preference changes in SVG use trees. */
+    background-image:
+      url("../assets/img/themes/cinema-optical-viewfinder.svg?v=20261210-clear-optical-field"),
+      radial-gradient(ellipse at center, #e5e7e4b3 12%, #abb3ae42 55%, #1d2925a6 100%),
+      url("../assets/img/themes/cinema-finder-static.svg?v=20261210-portal-clarity");
+  }
+}
+
+/* River: two independently scrolling rooms. The stationary jamb belongs to the
+   body grid, not either scroll container; its paint occupies only the existing gap. */
+@media (min-width: 901px) {
+  html[data-theme="theme-3"] body:has(> #map-page) {
+    position: relative;
+  }
+  html[data-theme="theme-3"] body:has(> #map-page)::after {
+    content: "";
+    position: absolute;
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    inset: 0 -17px 0 auto;
+    width: 14px;
+    pointer-events: none;
+    background: linear-gradient(90deg, #030805b3, #111b1370 45%, #030805c2),
+      url("../assets/img/themes/cinema-salon-silk-walnut-v1.png") -210px top / 600px 100% no-repeat;
+    border-inline: 1px solid #10170f;
+    box-shadow: -2px 0 4px #01050370, 2px 0 4px #01050370;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Keep the same opening on a narrow screen, clear of the collection captions. */
+  html[data-theme="theme-3"] #map-page #map-stage::after {
+    --cinema-sill-layer: url("../assets/img/themes/cinema-sill-camera-placement-mobile.svg?v=20261210-subdued-camera#sill-object");
+    border-image-width: 20px;
+    border-image-outset: 20px;
+  }
+}
+
+@media (min-width: 1400px) {
+  /* A wider salon must not enlarge the wall papers underneath its film window. */
+  html[data-theme="theme-3"] #map-page #map-side:not(:has(.tab-input:checked)) {
+    background-size: 100% 100%, calc(100% - 34px) auto, calc(100% - 34px) auto,
+      100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: center, center bottom 24px, center top 450px,
+      center, center, center, center;
+  }
+}
+/* A low-contrast environmental shadow under the browsing objects, not a new
+   card or frame. It stays with the collection viewport during horizontal scrolling. */
+html[data-theme="theme-3"] #map-page #map-stage #route-stops {
+  background-image: radial-gradient(ellipse at center, #040b060d, #040b0600 75%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+@media (max-width: 900px) {
+  /* Short itineraries retain the team's horizontal scrolling. Feather only the
+     viewport's clipped ends, so moving photographs enter the room softly. */
+  html[data-theme="theme-3"] #map-page #map-stage #route-stops:not(:has(li:nth-child(8))) {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+}
+/* River: Home and About inhabit the same villa as the viewing room.
+   These selectors deliberately exclude the exhibition and item layouts. */
+html[data-theme="theme-3"] body:has(#theme-select):is(:has(#preview-map), :has(> main #documentation)) {
+  --page-ink: #e7e8dc;
+  --page-text-shadow: none;
+  background-color: #0b1510;
+  background-image:
+    radial-gradient(ellipse at 48% 32%, #dce5d51c, #06100b24 55%, #02080599),
+    url("../assets/img/themes/cinema-salon-ambient-surround.svg");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+html[data-theme="theme-3"] body:has(#theme-select):is(:has(#preview-map), :has(> main #documentation)) > main {
+  isolation: isolate;
+  color: #e7e8dc;
+  text-shadow: none;
+  background: none;
+}
+/* One finished wet-paper poster carries authentic stills, real fibres and full-sheet relief. */
+html[data-theme="theme-3"] body:has(#theme-select):has(#preview-map) > main::before {
+  inset: 20px 2%;
+  background-image: url("../assets/img/themes/cinema-home-wall-print-real-v10.webp?v=20261210-lower-paper-relief"),
+    radial-gradient(ellipse at 30% 45%, #c9ac7617, transparent 70%);
+  background-position: center;
+  background-size: min(100%, 1536px) auto, 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 1;
+  filter: none;
+  mask-image: none;
+}
+/* Wainscoting belongs to the lower room, not to an extra content card. */
+html[data-theme="theme-3"] body:has(#theme-select):is(:has(#preview-map), :has(> main #documentation)) > main::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc((100% - (100vw - 40px)) / 2);
+  z-index: -2;
+  pointer-events: none;
+  background: url("../assets/img/themes/cinema-salon-interior-wall.svg") center / 100% 100% no-repeat;
+  opacity: .75;
+  mask-image: linear-gradient(transparent, #000 18%, #000 88%, transparent);
+}
+/* The document room is quieter: faces stay at the margins of the reading field. */
+html[data-theme="theme-3"] body:has(#theme-select):has(> main #documentation) > main::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc((100% - (100vw - 40px)) / 2);
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/img/themes/cinema-about-poster.png") center top / cover no-repeat;
+  opacity: .10;
+  mask-image: radial-gradient(ellipse, transparent 20%, #000 68%, transparent 100%);
+}
+html[data-theme="theme-3"] body:has(#theme-select):is(:has(#preview-map), :has(> main #documentation)) > main :is(p, li, a) {
+  color: #e7e8dc;
+  text-shadow: none;
+}
+html[data-theme="theme-3"] body:has(#theme-select):is(:has(#preview-map), :has(> main #documentation)) > main :is(h1, h2) {
+  color: #f0eddd;
+  text-shadow: 0 2px 3px #050c08;
+}
+html[data-theme="theme-3"] body:has(#theme-select):has(> main #documentation) > main {
+  line-height: 1.8;
+}
+html[data-theme="theme-3"] body:has(#theme-select):has(#preview-map) #preview-map {
+  filter: drop-shadow(0 2px 1px #e2e8d55c);
+}
+html[data-theme="theme-3"] body:has(#theme-select):is(:has(#preview-map), :has(> main #documentation)) > main a:focus-visible {
+  outline: 2px solid #e8dbab;
+  outline-offset: 4px;
+}
+@media (max-width: 560px) {
+  html[data-theme="theme-3"] body:has(#theme-select):has(#preview-map) > main::before {
+    inset: 12px 0;
+    background-size: contain, 100% 100%;
+  }
+  html[data-theme="theme-3"] body:has(#theme-select):has(> main #documentation) > main::before {
+    background-size: auto 100%;
+    opacity: .07;
+  }
+}
+/* Home only / the historical print is seen behind the cinema window glass.
+   The original poster file is retained; the right street remains the original plate. */
+html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) {
+  background: #070d10;
+}
+html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) > main::after {
+  background: url("../assets/img/themes/cinema-home-original-father-and-child-v17.svg") center top / 100% auto no-repeat;
+  inset: 0 calc((100% - (100vw - 40px)) / 2);
+  opacity: 1;
+  mask-image: linear-gradient(#000 0%, #000 calc(100vw * 1.25), transparent calc(100vw * 1.5));
+}
+html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) > main::before {
+  /* Rain passes in front of the scene; it is not another glass water-film layer. */
+  content: "";
+  grid-area: auto;
+  inset: 0 calc((100% - (100vw - 40px)) / 2);
+  width: auto;
+  height: auto;
+  background: url("../assets/img/themes/cinema-home-foreground-rain-v1.svg") center top / 100% auto repeat-y;
+  opacity: .24;
+  transform: none;
+  filter: none;
+  mask-image: linear-gradient(#000 0%, #000 calc(100vw * 1.25), transparent calc(100vw * 1.5));
+  pointer-events: none;
+  z-index: -1;
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) > main::after {
+    background-size: auto 1500px;
+    background-position: 35% top;
+    mask-image: linear-gradient(#000 0 1200px, transparent 1500px);
+  }
+  html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) > main::before {
+    background-size: auto 1500px;
+    mask-image: linear-gradient(#000 0 1200px, transparent 1500px);
+  }
+}
+
+/* Exhibition only: a shared aid-room environment around the preserved optical
+   apparatus. Furnishings and floor belong to the entire left room, rather than
+   a separate rectangular photograph attached to the item list;
+   existing panel dimensions, map geometry and the right salon are unchanged. */
+html[data-theme="theme-3"] #map-page #map-stage {
+  background-image:
+    url("../assets/img/themes/cinema-viewing-room-falloff.svg?v=20261210-readable-walnut-low-bounce"),
+    url("../assets/img/themes/cinema-cabinet-patina.svg"),
+    url("../assets/img/themes/cinema-shelter-tracked-floor-room-v7.svg"),
+    url("../assets/img/themes/cinema-shelter-sharp-plaster-v3.png");
+  /* The 1254px material is displayed at 900px: no enlargement or anisotropic stretch. */
+  background-size: 100% 100%, 100% 100%, 100% auto, 900px 900px;
+  background-position: center, center, center bottom, 0 -450px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-origin: border-box;
+  background-clip: border-box;
+}
+html[data-theme="theme-3"] #map-stage ol#route-stops {
+  position: relative;
+}
+html[data-theme="theme-3"] #map-stage ol#route-stops::after {
+  content: none;
+}
+/* A single architectural wall spans the masthead and viewing room. Its texture
+   no longer restarts at the map panel's top edge. The right salon is separate. */
+@media (min-width: 901px) {
+  html[data-theme="theme-3"] body:has(> #map-page) {
+    isolation: isolate;
+  }
+  html[data-theme="theme-3"] body:has(> #map-page)::before {
+    content: "";
+    position: absolute;
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 48% 46%, #07120c00 22%, #07120c75 76%, #07120cbb),
+      url("../assets/img/themes/cinema-shelter-sharp-plaster-v3.png") 0 -450px / 900px 900px repeat;
+  }
+  html[data-theme="theme-3"] #map-page #map-stage {
+    background-image:
+      url("../assets/img/themes/cinema-viewing-room-falloff.svg?v=20261210-readable-walnut-low-bounce"),
+      url("../assets/img/themes/cinema-cabinet-patina.svg"),
+      url("../assets/img/themes/cinema-shelter-tracked-floor-room-v7.svg");
+    background-size: 100% 100%, 100% 100%, 100% auto;
+    background-position: center, center, center bottom;
+    background-repeat: no-repeat;
+  }
+}
+/* About only: historical prints on two materially distinct walls.
+   See cinema-about-historical-posters-v1-sources.md for photograph identities. */
+html[data-theme="theme-3"] body:has(> main #documentation) {
+  isolation: isolate;
+  height: auto !important;
+  min-height: 100vh;
+  position: relative;
+  background: url("../assets/img/themes/cinema-about-two-worlds-wall-v3.svg") center top / 100% 100% no-repeat,
+    url("../assets/img/themes/cinema-shelter-sharp-plaster-v3.png") left top / 900px 900px repeat !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation)::before {
+  content: "";
+  position: absolute;
+  inset: 240px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/img/themes/cinema-about-historical-posters-v1.svg") center top / min(100%, 1440px) auto no-repeat;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main {
+  width: 380px;
+  max-width: calc(100% - 40px) !important;
+  min-height: 1000px !important;
+  position: relative;
+  padding: 0 !important;
+  margin: 30px auto 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #293429;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main::before,
+html[data-theme="theme-3"] body:has(> main #documentation) > main::after {
+  content: none !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main :is(h1, nav, section) {
+  position: relative;
+  box-sizing: border-box;
+  background: linear-gradient(115deg, #c1bba330, #e1dcc944 55%, #a7a48a33),
+    url("../assets/img/themes/melodrama-fine-writing-paper.jpg") 0 0 / 480px auto, #cbc7b5 !important;
+  border: 0 !important;
+  border-radius: 1px 0 2px 0;
+  outline: 1px solid #c9c4ae66;
+  outline-offset: -2px;
+  box-shadow: 0 1px 2px #1119, 2px 3px 4px #1113 !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main :is(h1, h2, p, a, li) {
+  color: #293429 !important;
+  text-shadow: none !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main h1 {
+  width: 374px;
+  font-size: 29px !important;
+  line-height: 1.15;
+  padding: 14px 10px;
+  margin: 0 0 16px !important;
+  transform: translateX(-22px) rotate(-1.2deg);
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main nav {
+  width: 342px;
+  padding: 9px 10px;
+  margin: 0 0 32px 19px;
+  transform: rotate(.8deg);
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main nav a {
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main section {
+  padding: 17px 22px;
+  margin: 0 0 40px;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main h2 {
+  font-size: 23px !important;
+  line-height: 1.2 !important;
+  margin: 0 0 8px !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main p {
+  font-size: 16.5px;
+  line-height: 1.45;
+  margin: 0 !important;
+  text-align: left;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main #documentation {
+  width: 260px;
+  padding: 13px 15px;
+  margin-bottom: 34px;
+  transform: translateX(64px) rotate(1.3deg);
+  clip-path: polygon(0 .8%,36% 0,74% .5%,99.7% 0,100% 44%,99.5% 99%,62% 100%,25% 99.3%,.4% 100%);
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main #documentation p {
+  text-align: center;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main #disclaimer {
+  width: 370px;
+  transform: translateX(-17px) rotate(-.9deg);
+  clip-path: polygon(.3% 0,31% .3%,63% 0,100% .6%,99.6% 36%,100% 80%,99.5% 100%,67% 99.7%,33% 100%,0 99.6%,.4% 52%);
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main #team {
+  width: 330px;
+  padding: 15px 20px;
+  margin-top: 127px;
+  transform: translateX(12px) rotate(1.1deg);
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main #team ul {
+  margin: 0 !important;
+  justify-content: center;
+  gap: 10px 18px !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main #team a {
+  font-size: 16px;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > main section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(91deg,transparent 46.5%,#534e3615 47.1%,#fff8df28 47.5%,transparent 48%),
+    linear-gradient(178deg,transparent 73%,#4c493311 73.6%,#fffbea22 74%,transparent 74.4%);
+  border-top: 1px solid #f6edd650;
+  border-bottom: 1px solid #635f421f;
+}
+@media (max-width: 700px) {
+  html[data-theme="theme-3"] body:has(> main #documentation)::before {
+    inset-block-start: 280px;
+    background-size: 900px auto;
+    opacity: .8;
+  }
+  html[data-theme="theme-3"] body:has(> main #documentation) > main {
+    min-height: 1000px !important;
+    max-width: calc(100% - 36px) !important;
+  }
+  html[data-theme="theme-3"] body:has(> main #documentation) > main :is(h1,nav,#documentation,#disclaimer,#team) {
+    max-width: 100%;
+    margin-inline: auto;
+    transform: rotate(-.35deg);
+  }
+  html[data-theme="theme-3"] body:has(> main #documentation) > main h1 {
+    font-size: 26px !important;
+  }
+  html[data-theme="theme-3"] body:has(> main #documentation) > main p {
+    font-size: 17px;
+  }
+  html[data-theme="theme-3"] body:has(> main #documentation) > main #team {
+    margin-top: 70px;
+  }
+}
+
+html[data-theme="theme-3"] body:has(> main #documentation) > main nav li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-theme="theme-3"]:has(body > main #documentation) {
+  background: #30362c !important;
+}
+/* The About footer sits directly in the room; it does not cover the floor with a panel. */
+html[data-theme="theme-3"] body:has(> main #documentation) > footer {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 18px 20px 24px !important;
+  font-size: 15px;
+  line-height: 1.4 !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > footer :is(p, a, h3, dl) {
+  font-size: 15px !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > footer h3 {
+  font-size: 19px !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > footer section {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+/* Higher-contrast footer lettering without reintroducing an opaque floor panel. */
+html[data-theme="theme-3"] body:has(> main #documentation) > footer,
+html[data-theme="theme-3"] body:has(> main #documentation) > footer :is(p,a,h3,dl,dt,dd,abbr,time) {
+  color: #fff8df !important;
+  text-shadow: 0 1px 2px #090e08, 0 0 4px #090e08cc !important;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > footer a {
+  text-decoration-color: #fff8df !important;
+  text-underline-offset: .17em;
+  text-decoration-thickness: 1px;
+}
+html[data-theme="theme-3"] body:has(> main #documentation) > footer a:is(:hover,:focus-visible) {
+  color: #fff !important;
+  text-decoration-thickness: 2px;
 }

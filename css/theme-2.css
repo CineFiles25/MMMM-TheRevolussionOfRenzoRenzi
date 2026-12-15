@@ -3,6 +3,7 @@
    This theme uses printed materials rather than the gilded architecture of Theme 1.
    CSS changes presentation only; HTML, JavaScript and item data retain their behaviour.
    Reading order: fonts, header, Grid desk, programme sidebar, items, responsive rules. */
+/* Reading guide: docs/WORK-CSS-AND-VISUAL-DESIGN.md. Layout, materials, then responsive rules. */
 
 @font-face {
   font-family: "Playbill Rye";
@@ -222,20 +223,12 @@ body #map-page {
 #map-side::before {
   white-space: pre-line;
   display: block;
-  margin-bottom: 13px;
-  border-bottom: 4px double #705446;
   font-weight: 400;
   text-align: center;
 }
 
 #map-page #map-side h1 {
   margin: 0 0 18px;
-  padding: 0;
-  color: #302a22;
-  font-family: "Libretto Bodoni", Georgia, serif;
-  font-weight: 700;
-  font-style: italic;
-  line-height: 1.2;
   text-align: center;
 }
 
@@ -243,11 +236,6 @@ body #map-page {
   margin: 24px 0 12px;
   padding-top: 15px;
   border-top: 3px double #705446;
-  color: #7c322b;
-  font-family: "Playbill Rye", Georgia, serif;
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1.3;
   text-align: center;
 }
 
@@ -494,7 +482,6 @@ button,
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-
 button:hover:not(:disabled),
 .museum-button:hover:not(:disabled) {
   background-color: #302a22;
@@ -575,10 +562,6 @@ button:disabled {
 
   #map-page #map-side {
     border-width: 9px;
-  }
-
-  #map-page #map-side h1 {
-    margin-bottom: 16px;
   }
 
   #item-main {
@@ -719,18 +702,11 @@ header nav {
   border-top: 4px double #705446;
 }
 
-#map-page #map-side h1 {
-  font-size: 22px;
-}
-
 #map-side #route-info,
 #map-side .room-section {
   position: relative;
   margin: 24px 0;
   padding: 18px;
-  border: 1px solid #b19a75;
-  border-top: 4px double #826449;
-  box-shadow: 3px 4px 0 #8d73552b;
 }
 
 #map-page #route-info h2 {
@@ -774,7 +750,6 @@ header nav {
   padding: 13px 10px 13px 44px;
   border: 1px solid #baa17b;
   border-bottom: 3px double #baa17b;
-  background: #f8edcf;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -795,7 +770,6 @@ header nav {
 }
 
 #map-page #route-stops li:nth-child(4n/**/+2) {
-  background: #eaddbf;
   border-bottom: 1px dotted #b9a78b;
 }
 
@@ -807,8 +781,6 @@ header nav {
 #map-side .room-section h3 {
   margin-top: 0;
   padding-bottom: 12px;
-  font-size: 20px;
-  line-height: 1.5;
 }
 
 #map-side .room-section > p:not(.room-intro):first-of-type {
@@ -828,14 +800,6 @@ header nav {
 #map-page #map-side .room-section li {
   padding: 12px 0;
   font-size: 16px;
-}
-
-#map-side .room-section:nth-of-type(even) {
-  border-left: 3px solid #a0845b;
-}
-
-#map-side .room-section:nth-of-type(even)::after {
-  content: none;
 }
 
 #map-side .room-transition {
@@ -994,10 +958,6 @@ body .film-strip .film-strip-caption {
   font-display: swap;
 }
 
-#map-side::before {
-  padding: 15px 5px 20px;
-}
-
 #map-page #map-side h1,
 #map-page #map-side h2,
 #map-side .room-section h3 {
@@ -1009,10 +969,6 @@ body .film-strip .film-strip-caption {
 #map-side .room-section,
 #map-side .room-section:nth-of-type(even) {
   border-left: 1px solid #c5b292;
-}
-
-#map-side .room-section:nth-of-type(even) {
-  padding-bottom: 46px;
 }
 
 body .film-strip .film-strip-slide:nth-child(4n/**/+2) {
@@ -1084,7 +1040,6 @@ html[data-theme="theme-2"] #map-page #map-side {
 #map-side .room-section,
 #map-side .room-section:nth-of-type(even) {
   border-color: #d0c1a7;
-  box-shadow: 1px 2px 0 #c8b99e1a;
 }
 
 #map-page #route-stops li,
@@ -1145,9 +1100,7 @@ body .film-strip .film-strip-caption {
 }
 
 @media (max-width: 700px) {
-  #map-side .room-section, #map-side .room-section:nth-of-type(even) {
-    padding-bottom: 86px;
-  }
+
 }
 
 /* River / more visible theatrical pen studies and watercolour accents.
@@ -1234,9 +1187,7 @@ body .film-strip .film-strip-caption {
 #map-side .room-section:nth-of-type(even),
 #map-side .room-section:nth-of-type(4n/**/+3),
 #map-side .room-section:nth-of-type(4n/**/+4) {
-  padding-bottom: 77px;
   border-color: #c9b99b;
-  box-shadow: 2px 3px 0 #a58d701a;
 }
 
 @media (max-width: 700px) {
@@ -1254,10 +1205,10 @@ body .film-strip .film-strip-caption {
 
 #map-page #map-stage {
   background-color: #f8f0df;
-  background-image: url("../assets/img/themes/melodrama-small-costumes-v5.png"), url("../assets/img/themes/melodrama-quill-ink.svg"), url("../assets/img/themes/melodrama-laid-paper-v6.svg"), linear-gradient(90deg, #d7c5a14d 0%, #fffbf0 7%, #fffbf0 93%, #d7c5a14d 100%);
-  background-size: 100% 100%, 78px 52px, 180px 180px, 100% 100%;
-  background-position: center, right 15px bottom 10px, center, center;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-image: url("../assets/img/themes/melodrama-quill-ink.svg"), url("../assets/img/themes/melodrama-laid-paper-v6.svg"), linear-gradient(90deg, #d7c5a14d 0%, #fffbf0 7%, #fffbf0 93%, #d7c5a14d 100%);
+  background-size: 78px 52px, 180px 180px, 100% 100%;
+  background-position: right 15px bottom 10px, center, center;
+  background-repeat: no-repeat, repeat, no-repeat;
   box-shadow: inset 0 0 27px #a58a5526, 2px 3px 0 #9b836533;
 }
 
@@ -1338,6 +1289,17 @@ body .film-strip {
 
 @media (max-width: 700px) {
   #map-page #map-stage {
-    background-size: 100% 100%, 48px 32px, 180px 180px, 100% 100%;
+    background-size: 48px 32px, 180px 180px, 100% 100%;
   }
+}
+
+/* River / costumes belong to the shared map row, not the wrapping collection.
+   Width-only sizing preserves their proportions; paper, quill and frame stay separate. */
+html[data-theme="theme-2"] #map-page #map-stage::after {
+  content: "";
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: url("../assets/img/themes/melodrama-small-costumes-v5.png") center bottom / 100% auto no-repeat;
 }
