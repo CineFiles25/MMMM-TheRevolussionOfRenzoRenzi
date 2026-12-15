@@ -725,3 +725,9 @@ The active Theme 6 Home environment is `future-home-mesh-sunrise-v2.svg`; About 
 ### Theme 3 About - real worn wooden floor, 2026-12-15
 
 The left floor in `cinema-about-two-worlds-wall-v3.svg` uses [Old Wood Floor](https://polyhaven.com/a/old_wood_floor), Guillaume Monsergent / Poly Haven, [CC0](https://polyhaven.com/license). The native 2K diffuse texture is embedded and projected within the existing left-floor zone. No AI footprints or generated dirt are added. It is a modern material source, not a historical location photograph. Full source URL and checksum are in [the About source record](cinema-about-historical-posters-v1-sources.md).
+
+### Theme 3 Home - foreground rain overlay retired, 2026-12-15
+
+The separate `cinema-home-foreground-rain-v1.svg` overlay is no longer referenced by the Home CSS. Its conspicuous streaks were removed. The active `cinema-home-original-father-and-child-v17.svg` retains the established poster imagery and paper treatment, with local exposure adjustments for the authentic father and child, layered street/person reflections and softened glass-contact masks. The rainy street and optical reflections already in that composition provide the atmosphere. The retired rain asset is retained as a prior source record, not an active layer.
+
+The lower sill and generated water highlights are subdued with a responsive CSS gradient behind the live content. The rejected raw woman/telephone replacement is not included: the existing textured poster remains, with only a restrained local exposure adjustment. No new historical people or documents were generated in this revision.

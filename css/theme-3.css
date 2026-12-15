@@ -1928,36 +1928,31 @@ html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) {
   background: #070d10;
 }
 html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) > main::after {
-  background: url("../assets/img/themes/cinema-home-original-father-and-child-v17.svg") center top / 100% auto no-repeat;
+  /* Dim the lower sill and generated water highlights, below the live content. */
+  background-image:
+    linear-gradient(to bottom, transparent 0, transparent calc(100vw * .75), #03070966 calc(100vw * .95), #030709c9 calc(100vw * 1.2), #030709e0 calc(100vw * 1.45)),
+    url("../assets/img/themes/cinema-home-original-father-and-child-v17.svg");
+  background-size: 100% 100%, 100% auto;
+  background-position: center, center top;
+  background-repeat: no-repeat;
   inset: 0 calc((100% - (100vw - 40px)) / 2);
   opacity: 1;
   mask-image: linear-gradient(#000 0%, #000 calc(100vw * 1.25), transparent calc(100vw * 1.5));
 }
 html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) > main::before {
-  /* Rain passes in front of the scene; it is not another glass water-film layer. */
-  content: "";
-  grid-area: auto;
-  inset: 0 calc((100% - (100vw - 40px)) / 2);
-  width: auto;
-  height: auto;
-  background: url("../assets/img/themes/cinema-home-foreground-rain-v1.svg") center top / 100% auto repeat-y;
-  opacity: .24;
-  transform: none;
-  filter: none;
-  mask-image: linear-gradient(#000 0%, #000 calc(100vw * 1.25), transparent calc(100vw * 1.5));
-  pointer-events: none;
-  z-index: -1;
+  /* The window artwork already contains rain. No separate foreground streaks. */
+  content: none;
 }
 @media (max-width: 700px) {
   html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) > main::after {
-    background-size: auto 1500px;
-    background-position: 35% top;
+    background-image:
+      linear-gradient(to bottom, transparent 0 760px, #03070966 1000px, #030709c9 1250px, #030709e0 1450px),
+      url("../assets/img/themes/cinema-home-original-father-and-child-v17.svg");
+    background-size: 100% 100%, auto 1500px;
+    background-position: center, 35% top;
     mask-image: linear-gradient(#000 0 1200px, transparent 1500px);
   }
-  html[data-theme="theme-3"]:root body:has(#theme-select):has(#preview-map) > main::before {
-    background-size: auto 1500px;
-    mask-image: linear-gradient(#000 0 1200px, transparent 1500px);
-  }
+
 }
 
 /* Exhibition only: a shared aid-room environment around the preserved optical

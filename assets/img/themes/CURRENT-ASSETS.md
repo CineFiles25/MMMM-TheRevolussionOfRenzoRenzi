@@ -1,6 +1,6 @@
 # Current stylesheet asset dependencies
 
-Updated 2026-12-15. These 140 local resources are reachable from the seven theme stylesheets, including conditional and fallback rules. Files may embed photographic sources inside SVG; their embedded source images do not require separate uploads. Preview/approval words in an active filename do not imply that the current resource is unused.
+Updated 2026-12-15. These 139 local resources are reachable from the seven theme stylesheets, including conditional and fallback rules. Files may embed photographic sources inside SVG; their embedded source images do not require separate uploads. Preview/approval words in an active filename do not imply that the current resource is unused.
 
 Provenance and rights remain in [SOURCES.md](SOURCES.md) and the About photo source record. This list excludes editor settings, private revision notes, screenshots, unused generations and alternate visual studies.
 
@@ -34,7 +34,6 @@ Provenance and rights remain in [SOURCES.md](SOURCES.md) and the About photo sou
 - [assets/img/themes/cinema-deco-wallpaper.svg](cinema-deco-wallpaper.svg)
 - [assets/img/themes/cinema-finder-static.svg](cinema-finder-static.svg)
 - [assets/img/themes/cinema-finder-two-worlds.svg](cinema-finder-two-worlds.svg)
-- [assets/img/themes/cinema-home-foreground-rain-v1.svg](cinema-home-foreground-rain-v1.svg)
 - [assets/img/themes/cinema-home-original-father-and-child-v17.svg](cinema-home-original-father-and-child-v17.svg)
 - [assets/img/themes/cinema-home-two-worlds.png](cinema-home-two-worlds.png)
 - [assets/img/themes/cinema-home-wall-print-real-v10.webp](cinema-home-wall-print-real-v10.webp)

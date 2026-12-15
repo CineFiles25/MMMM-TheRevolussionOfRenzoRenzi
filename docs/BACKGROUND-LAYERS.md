@@ -27,7 +27,7 @@ Paper, print typography and warm ivory colours connect the theatrical setting to
 
 ### Home
 
-A large worn cinema poster sits behind rainy window glass. Dark edges, folds, water wear and quiet street reflections integrate it into the window. The authentic father and child remain part of the imagery. The current composition is `cinema-home-original-father-and-child-v17.svg`; foreground rain is separate. The map, text and collection remain live elements above the environment.
+A large worn cinema poster sits behind rainy window glass. Dark edges, folds, water wear and quiet street reflections integrate it into the window. The authentic father and child remain part of the imagery. The current composition is `cinema-home-original-father-and-child-v17.svg`; the extra foreground-rain overlay is disabled because the window artwork already contains the rainy scene. The map, text and collection remain live elements above the environment.
 
 ### Map
 
